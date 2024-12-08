@@ -1,0 +1,81 @@
+**Introduction to Data Cleaning**:
+
+This section is the data cleaning section. This section is very important in the project because this is where the datasets used for the analysis are prepared. This section includes two datasets: the first dataset is the uniform crime dataset which contains arrest records of crimes of different types and the second dataset contains arrest records of crimes that can be characterised as white collar crime data. Although this phase is complete as of now but the data cleaning phase may be revited as the project evolves to address various analytical needs. 
+
+Uniform Crime Dataset
+
+The following steps were taken to clean this dataset: 
+- The dataset was read in using Pandas library
+- The dataset was subseted based on the state of Maryland because it analysis was only interested on the counties of Maryland 
+- The value 19 was replaced in the dataset as Maryland and the metropolitan division of geography of 5 was also replaced as South Atlantic 
+- 'ASR_ID', 'CONTENTS', 'ORI', 'REPORT', 'ADJUST', 'SEQNO', 'AGENCNT', 'CARD1', 'CARD2', 'CARD3', 'JN', 'AN', 'STNAME', 'GROUP' were dropped from the dataset simply because they would not be used in the analysis. 
+- Columns were renamed as follows; 'MSA':'METROPOLITAN_STATISTICAL_AREA', 'SUB': 'SURBURBAN', 'CORE':'CORE_CITY', 'DIV': 'Georgraphic_Division_of_State'
+- Columns that contained information on gender and age were manipulated to become two columns age and gender to ensure tidyness of the dataset 
+- Columns that contained information on race and age categories were manipulated to become two columns age and gender to ensure tidyness of the dataset 
+- The race columns were renamed to provide more information to the audience. 
+- The offense values were replaced by their true values based on the Uniform Report. 
+- The county numbers were replaced by the real county names in the dataset.
+- The uniform_count_offense were calculated by dividing the sum of the offense values by the sum of the population and the population that contain a 0 had a uniform_count_offense as 0
+
+White Collar Crime Dataset 
+- The dataset was also read in using Pandas library
+- The 'name' column was split into county and state columns so the dataset can be tidy
+- The word 'county' was stripped from the column 'County' because it is redundant 
+- The choro_label column was dropped from the dataset because it will not be used in the analysis 
+- The est_count was renamed to white_collar_est_crime_count for a more detailed name 
+- The white_collar_crime_count_per_capita was calculated by dividing the white_collar_est_crime_count by the population 
+
+Merged Uniform and White Collar Crime Dataset 
+- Both datasets were merged based on their respective 'county' columns.
+
+
+**Managing Missing Data**:
+
+- **Identify Missing Values**:
+To check for missing for missing valuse in the dataset, the function isnull() from Pandas was used. This function provides a boolean value based on whether or not there are empty rows in the dataset. The True values are then summed and that is used to provide the count of missing values in the dataset. As can be seen below there were no empty rows in this dataset so, there were handling of missing values needed for this analysis.
+
+
+- **Handling Missing Data**: Describe how missing values were addressed (e.g., imputation, removal of rows/columns).
+
+No handling was needed for the datasets because there were no missing values . 
+
+- **Visualize Missing Data**: Include visualizations (e.g., heatmaps) showing missing values before and after handling them.
+
+Using a bar plot from the Matplotlib library, the empty values are plotted so they can be further visualized. The Count of missing values in the dataset are placed on the y axes and the name of the columns are placed on the x axis. This plot is empty because as can be seen above there were no missing values in the dataset. 
+
+
+
+**Outlier Detection and Treatment**:
+
+- **Identify Outliers**: Describe the methods you used to detect outliers in the dataset.
+The outliers were identified using the z scores for the offense values. 
+
+- **Addressing Outliers**: Explain how outliers were treated (e.g., removal, transformation, or retaining them for analysis).
+
+ Offense Values having a z scores greater than 3 were dropped.
+
+- **Visualize Outliers**: Use visualizations (e.g., box plots) to show how outliers were managed.
+Using a boxplot from Seaborn library, the outliers were visualized
+
+
+
+**Data Type Correction and Formatting**:
+
+- **Review Data Types**: Summarize the types of variables (numerical, categorical, date-time, etc.) and ensure they are correctly formatted.
+All of the had the correct data types for the uniform dataset.
+
+- **Transformation**: Document any transformations performed, such as converting date formats, handling categorical variables, or encoding labels.
+- **Impact of Changes**: Briefly explain why these changes were necessary for accurate analysis.
+
+**Normalization and Scaling**:
+
+- **Data Distribution Analysis**: Check and discuss the distribution of numerical variables (e.g., skewness).
+- **Normalization Techniques**: Describe any normalization or scaling techniques used (e.g., min-max scaling, z-score normalization).
+- **Before-and-After Visualizations**: Provide visualizations comparing the data before and after scaling or normalization.
+
+**Subsetting the Data**:
+
+- **Data Filtering**: Explain any subsetting or filtering of the data (e.g., selecting quantitative or qualitative columns).
+- **Rationale**: Justify why you chose to work with a particular subset of the data.
+
+

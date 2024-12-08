@@ -1,64 +1,69 @@
-# Instructions 
-
-`Note`: You should remove these instructions once you have read and understood them. They should not be included in your final submission.
-
-`Remember:` Exactly what do you on this page will be specific you your project and data. Some things might "make more sense" on other pages, depending on your workflow, for example, you might feel that normalization and scaling should be included in a later section, dealing with machine learning, rather than here, that is totally fine. Organize your project in the way that makes the most sense to you.  
-
-## Suggested page structure
-
-Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:
-
-`Audience`:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts. 
-
-- **Introduction and Motivation:** Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.
-- **Overview of Methods:** Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.
-- **Code:** Include the code you used to implement your workflow.
-- **Summary and Interpretation of Results:** Summarize your findings, interpret the results, and discuss their technical implications.
-
-## General comments:
-
-- **Iterative Process**: Data cleaning is often not a one-time process. As your analysis progresses, you may need to revisit the cleaning phase, and re-run the code, to adjust to new insights or requirements.
-- **Clarity and Reproducibility**: Ensure your documentation is clear and thorough. Others should be able to follow your steps and achieve the same results.
-- **Visualizations**: Use before-and-after visualizations to illustrate the impact of your cleaning steps, making the process more intuitive and transparent.
-
-By the end of this phase, your cleaned data should be well-documented and ready for further stages, such as **Exploratory Data Analysis (EDA)** and **Machine Learning**.
-
-## What to address 
-
-The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.
-
-The **Data Cleaning** page of your portfolio is where you document the process of transforming your raw data into a usable format. Data cleaning is essential for ensuring the quality of your analysis, and this page should serve as a clear and reproducible guide for anyone reviewing your work. It also provides transparency, allowing others to trace the steps you took to prepare your data.
-
-The following is a guide to help you get started with possible thing to address on this page .
-
-- **Description of the Data Cleaning Process**: Explain the steps you took to clean and preprocess the data.
-- **Code Documentation**: Provide the code used in the data cleaning process (link to GitHub or embed the code directly).
-- **Provide examples of data before and after cleaning**: e.g. with df.head() or df.describe()
-- **Raw and Cleaned Data Links**: Ensure your page links to both the original (raw) dataset and the cleaned dataset. (please keep organized and store the cleaned data in `data/processed-data`, or similar location which doesn't get synced to GitHub)
-
-Possible things to include:
-
 **Introduction to Data Cleaning**:
 
-- Provide a brief explanation of the data cleaning phase, its importance in preparing the data for further analysis (EDA, modeling), and its iterative nature.
-- Mention that data cleaning may need to be revisited as the project evolves and analysis goals change.
+This section is the data cleaning section. This section is very important in the project because this is where the datasets used for the analysis are prepared. This section includes two datasets: the first dataset is the uniform crime dataset which contains arrest records of crimes of different types and the second dataset contains arrest records of crimes that can be characterised as white collar crime data. Although this phase is complete as of now but the data cleaning phase may be revited as the project evolves to address various analytical needs. 
+
+Uniform Crime Dataset
+
+The following steps were taken to clean this dataset: 
+- The dataset was read in using Pandas library
+- The dataset was subseted based on the state of Maryland because it analysis was only interested on the counties of Maryland 
+- The value 19 was replaced in the dataset as Maryland and the metropolitan division of geography of 5 was also replaced as South Atlantic 
+- 'ASR_ID', 'CONTENTS', 'ORI', 'REPORT', 'ADJUST', 'SEQNO', 'AGENCNT', 'CARD1', 'CARD2', 'CARD3', 'JN', 'AN', 'STNAME', 'GROUP' were dropped from the dataset simply because they would not be used in the analysis. 
+- Columns were renamed as follows; 'MSA':'METROPOLITAN_STATISTICAL_AREA', 'SUB': 'SURBURBAN', 'CORE':'CORE_CITY', 'DIV': 'Georgraphic_Division_of_State'
+- Columns that contained information on gender and age were manipulated to become two columns age and gender to ensure tidyness of the dataset 
+- Columns that contained information on race and age categories were manipulated to become two columns age and gender to ensure tidyness of the dataset 
+- The race columns were renamed to provide more information to the audience. 
+- The offense values were replaced by their true values based on the Uniform Report. 
+- The county numbers were replaced by the real county names in the dataset.
+- The uniform_count_offense were calculated by dividing the sum of the offense values by the sum of the population and the population that contain a 0 had a uniform_count_offense as 0
+
+White Collar Crime Dataset 
+- The dataset was also read in using Pandas library
+- The 'name' column was split into county and state columns so the dataset can be tidy
+- The word 'county' was stripped from the column 'County' because it is redundant 
+- The choro_label column was dropped from the dataset because it will not be used in the analysis 
+- The est_count was renamed to white_collar_est_crime_count for a more detailed name 
+- The white_collar_crime_count_per_capita was calculated by dividing the white_collar_est_crime_count by the population 
+
+Merged Uniform and White Collar Crime Dataset 
+- Both datasets were merged based on their respective 'county' columns.
+
 
 **Managing Missing Data**:
 
-- **Identify Missing Values**: Explain how you identified missing data and where it occurred.
+- **Identify Missing Values**:
+To check for missing for missing valuse in the dataset, the function isnull() from Pandas was used. This function provides a boolean value based on whether or not there are empty rows in the dataset. The True values are then summed and that is used to provide the count of missing values in the dataset. As can be seen below there were no empty rows in this dataset so, there were handling of missing values needed for this analysis.
+
+
 - **Handling Missing Data**: Describe how missing values were addressed (e.g., imputation, removal of rows/columns).
+
+No handling was needed for the datasets because there were no missing values . 
+
 - **Visualize Missing Data**: Include visualizations (e.g., heatmaps) showing missing values before and after handling them.
+
+Using a bar plot from the Matplotlib library, the empty values are plotted so they can be further visualized. The Count of missing values in the dataset are placed on the y axes and the name of the columns are placed on the x axis. This plot is empty because as can be seen above there were no missing values in the dataset. 
+
+
 
 **Outlier Detection and Treatment**:
 
 - **Identify Outliers**: Describe the methods you used to detect outliers in the dataset.
+The outliers were identified using the z scores for the offense values. 
+
 - **Addressing Outliers**: Explain how outliers were treated (e.g., removal, transformation, or retaining them for analysis).
+
+ Offense Values having a z scores greater than 3 were dropped.
+
 - **Visualize Outliers**: Use visualizations (e.g., box plots) to show how outliers were managed.
+Using a boxplot from Seaborn library, the outliers were visualized
+
 
 
 **Data Type Correction and Formatting**:
 
 - **Review Data Types**: Summarize the types of variables (numerical, categorical, date-time, etc.) and ensure they are correctly formatted.
+All of the had the correct data types for the uniform dataset.
+
 - **Transformation**: Document any transformations performed, such as converting date formats, handling categorical variables, or encoding labels.
 - **Impact of Changes**: Briefly explain why these changes were necessary for accurate analysis.
 
