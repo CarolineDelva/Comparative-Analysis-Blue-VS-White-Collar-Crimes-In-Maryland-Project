@@ -29,7 +29,10 @@ Here are suggestions for things to include on this page
 
 - **Numerical Variables**:
     - Provide summary statistics (mean, median, standard deviation).
+First, the Maryland Crime Data was the cleaned dataset from the the data cleaning step. It only contains one numerical value which was the offense value. The mean, median and standard deviation were calculated for this column.  
     - Visualize distributions using histograms or density plots.
+The historgram of the offense value was plotted which shows an extreme right skew that shows values that are mostly less than 200.
+
 - **Categorical Variables**:
     - Present frequency counts and visualize distributions using bar charts or pie charts.
 - **Key Insights**:
