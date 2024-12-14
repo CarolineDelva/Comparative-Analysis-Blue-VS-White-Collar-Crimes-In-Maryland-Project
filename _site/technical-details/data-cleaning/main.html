@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.4.554">
+<meta name="generator" content="quarto-1.5.54">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>DSAN-5000: Project - Data Cleaning</title>
+<title>Data Cleaning – DSAN-5000: Project</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -20,10 +20,44 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -67,6 +101,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 </head>
@@ -83,7 +120,7 @@ ul.task-list li input[type="checkbox"] {
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -101,7 +138,7 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Report</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-technical-details" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-technical-details" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Technical details</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-technical-details">    
@@ -137,7 +174,7 @@ ul.task-list li input[type="checkbox"] {
   </li>
 </ul>
           </div> <!-- /navcollapse -->
-          <div class="quarto-navbar-tools">
+            <div class="quarto-navbar-tools">
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -151,13 +188,20 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instructions" id="toc-instructions" class="nav-link active" data-scroll-target="#instructions">Instructions</a>
+  <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link active" data-scroll-target="#data-cleaning">Data Cleaning</a>
   <ul class="collapse">
-  <li><a href="#suggested-page-structure" id="toc-suggested-page-structure" class="nav-link" data-scroll-target="#suggested-page-structure">Suggested page structure</a></li>
-  <li><a href="#general-comments" id="toc-general-comments" class="nav-link" data-scroll-target="#general-comments">General comments:</a></li>
-  <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link" data-scroll-target="#what-to-address">What to address</a></li>
+  <li><a href="#uniform-crime-report-dataset" id="toc-uniform-crime-report-dataset" class="nav-link" data-scroll-target="#uniform-crime-report-dataset">Uniform Crime Report Dataset</a>
+  <ul class="collapse">
+  <li><a href="#uniform-crime-report-dataset-handling-of-missing-values" id="toc-uniform-crime-report-dataset-handling-of-missing-values" class="nav-link" data-scroll-target="#uniform-crime-report-dataset-handling-of-missing-values">Uniform Crime Report Dataset Handling of Missing Values</a></li>
+  <li><a href="#uniform-crime-report-dataset-identifying-outliers" id="toc-uniform-crime-report-dataset-identifying-outliers" class="nav-link" data-scroll-target="#uniform-crime-report-dataset-identifying-outliers">Uniform Crime Report Dataset Identifying Outliers</a></li>
+  <li><a href="#uniform-crime-report-data-type-correction-and-formatting" id="toc-uniform-crime-report-data-type-correction-and-formatting" class="nav-link" data-scroll-target="#uniform-crime-report-data-type-correction-and-formatting">Uniform Crime Report Data Type Correction and Formatting</a></li>
   </ul></li>
-  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
+  <li><a href="#white-collar-crime-dataset" id="toc-white-collar-crime-dataset" class="nav-link" data-scroll-target="#white-collar-crime-dataset">White Collar Crime Dataset</a>
+  <ul class="collapse">
+  <li><a href="#white-collar-crime-dataset-handling-of-missing-values" id="toc-white-collar-crime-dataset-handling-of-missing-values" class="nav-link" data-scroll-target="#white-collar-crime-dataset-handling-of-missing-values">White Collar Crime Dataset Handling of Missing Values</a></li>
+  </ul></li>
+  <li><a href="#merged-uniform-crime-data-and-white-collar-crime-dataset" id="toc-merged-uniform-crime-data-and-white-collar-crime-dataset" class="nav-link" data-scroll-target="#merged-uniform-crime-data-and-white-collar-crime-dataset">Merged Uniform Crime Data and White Collar Crime Dataset</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -184,86 +228,2975 @@ ul.task-list li input[type="checkbox"] {
 
 
 <!-- After digesting the instructions, you can delete this cell, these are assignment instructions and do not need to be included in your final submission.  -->
-<section id="instructions" class="level1">
-<h1>Instructions</h1>
-<p><code>Note</code>: You should remove these instructions once you have read and understood them. They should not be included in your final submission.</p>
-<p><code>Remember:</code> Exactly what do you on this page will be specific you your project and data. Some things might “make more sense” on other pages, depending on your workflow, for example, you might feel that normalization and scaling should be included in a later section, dealing with machine learning, rather than here, that is totally fine. Organize your project in the way that makes the most sense to you.</p>
-<section id="suggested-page-structure" class="level2">
-<h2 class="anchored" data-anchor-id="suggested-page-structure">Suggested page structure</h2>
-<p>Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:</p>
-<p><code>Audience</code>:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts.</p>
+<p><strong>Data Cleaning</strong>:</p>
+<p>This section is a crucial step of the project because the datasets are prepared for analysis and modeling. This project includes two datasets the Uniform Crime Report and White Collar Dateset. The Uniform Crime Report dataset contains arrest records of crimes of different types while the White Collar Crime Dataset. Although this phase is complete as of now but the data cleaning phase may be revited as the project evolves to address various analytical needs.</p>
+<p><strong>Data Formatting and Filtering</strong>:</p>
+<p><strong><em>The Uniform Crime Dataset</em></strong></p>
 <ul>
-<li><strong>Introduction and Motivation:</strong> Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.</li>
-<li><strong>Overview of Methods:</strong> Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.</li>
-<li><strong>Code:</strong> Include the code you used to implement your workflow.</li>
-<li><strong>Summary and Interpretation of Results:</strong> Summarize your findings, interpret the results, and discuss their technical implications.</li>
+<li><p>The dataset was read in using Pandas library</p></li>
+<li><p>The dataset was subseted based on the state of Maryland because it analysis was only interested on the counties of Maryland</p></li>
+<li><p>The value 19 was replaced in the dataset as Maryland and the metropolitan division of geography of 5 was also replaced as South Atlantic</p></li>
+<li><p>‘ASR_ID’, ‘CONTENTS’, ‘ORI’, ‘REPORT’, ‘ADJUST’, ‘SEQNO’, ‘AGENCNT’, ‘CARD1’, ‘CARD2’, ‘CARD3’, ‘JN’, ‘AN’, ‘STNAME’, ‘GROUP’ were dropped from the dataset simply because they would not be used in the analysis.</p></li>
+<li><p>Columns were renamed as follows; ‘MSA’:‘METROPOLITAN_STATISTICAL_AREA’, ‘SUB’: ‘SURBURBAN’, ‘CORE’:‘CORE_CITY’, ‘DIV’: ‘Georgraphic_Division_of_State’</p></li>
+<li><p>Columns that contained information on gender and age were manipulated to become two columns age and gender to ensure tidyness of the dataset</p></li>
+<li><p>Columns that contained information on race and age categories were manipulated to become two columns age and gender to ensure tidyness of the dataset</p></li>
+<li><p>The race columns were renamed to provide more information to the audience.</p></li>
+<li><p>The offense values were replaced by their true values based on the Uniform Report.</p></li>
+<li><p>The county numbers were replaced by the real county names in the dataset.</p></li>
+<li><p>The uniform_count_offense were calculated by dividing the sum of the offense values by the sum of the population and the population that contain a 0 had a uniform_count_offense as 0</p></li>
 </ul>
-</section>
-<section id="general-comments" class="level2">
-<h2 class="anchored" data-anchor-id="general-comments">General comments:</h2>
+<p><strong><em>White Collar Crime Dataset </em></strong></p>
 <ul>
-<li><strong>Iterative Process</strong>: Data cleaning is often not a one-time process. As your analysis progresses, you may need to revisit the cleaning phase, and re-run the code, to adjust to new insights or requirements.</li>
-<li><strong>Clarity and Reproducibility</strong>: Ensure your documentation is clear and thorough. Others should be able to follow your steps and achieve the same results.</li>
-<li><strong>Visualizations</strong>: Use before-and-after visualizations to illustrate the impact of your cleaning steps, making the process more intuitive and transparent.</li>
+<li><p>The dataset was also read in using Pandas library</p></li>
+<li><p>The ‘name’ column was split into county and state columns so the dataset can be tidy</p></li>
+<li><p>The word ‘county’ was stripped from the column ‘County’ because it is redundant</p></li>
+<li><p>The choro_label column was dropped from the dataset because it will not be used in the analysis</p></li>
+<li><p>The est_count was renamed to white_collar_est_crime_count for a more detailed name</p></li>
+<li><p>The white_collar_crime_count_per_capita was calculated by dividing the white_collar_est_crime_count by the population</p></li>
 </ul>
-<p>By the end of this phase, your cleaned data should be well-documented and ready for further stages, such as <strong>Exploratory Data Analysis (EDA)</strong> and <strong>Machine Learning</strong>.</p>
-</section>
-<section id="what-to-address" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-address">What to address</h2>
-<p>The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.</p>
-<p>The <strong>Data Cleaning</strong> page of your portfolio is where you document the process of transforming your raw data into a usable format. Data cleaning is essential for ensuring the quality of your analysis, and this page should serve as a clear and reproducible guide for anyone reviewing your work. It also provides transparency, allowing others to trace the steps you took to prepare your data.</p>
-<p>The following is a guide to help you get started with possible thing to address on this page .</p>
+<p><strong><em>Merged Uniform and White Collar Crime Dataset</em></strong></p>
 <ul>
-<li><strong>Description of the Data Cleaning Process</strong>: Explain the steps you took to clean and preprocess the data.</li>
-<li><strong>Code Documentation</strong>: Provide the code used in the data cleaning process (link to GitHub or embed the code directly).</li>
-<li><strong>Provide examples of data before and after cleaning</strong>: e.g.&nbsp;with df.head() or df.describe()</li>
-<li><strong>Raw and Cleaned Data Links</strong>: Ensure your page links to both the original (raw) dataset and the cleaned dataset. (please keep organized and store the cleaned data in <code>data/processed-data</code>, or similar location which doesn’t get synced to GitHub)</li>
+<li>Both datasets were merged based on their respective ‘county’ columns.</li>
 </ul>
-<p>Possible things to include:</p>
-<p><strong>Introduction to Data Cleaning</strong>:</p>
-<ul>
-<li>Provide a brief explanation of the data cleaning phase, its importance in preparing the data for further analysis (EDA, modeling), and its iterative nature.</li>
-<li>Mention that data cleaning may need to be revisited as the project evolves and analysis goals change.</li>
-</ul>
+<p><strong>The following data cleaning steps was performed for both datasets:</strong></p>
 <p><strong>Managing Missing Data</strong>:</p>
 <ul>
-<li><strong>Identify Missing Values</strong>: Explain how you identified missing data and where it occurred.</li>
-<li><strong>Handling Missing Data</strong>: Describe how missing values were addressed (e.g., imputation, removal of rows/columns).</li>
-<li><strong>Visualize Missing Data</strong>: Include visualizations (e.g., heatmaps) showing missing values before and after handling them.</li>
+<li><strong>Identify Missing Values</strong>:</li>
 </ul>
+<p>To check for missing for missing valuse in the dataset, the function isnull() from Pandas was used. This function provides a boolean value based on whether or not there are empty rows in the dataset. The True values are then summed and that is used to provide the count of missing values in the dataset. As can be seen below there were no empty rows in this dataset so, there were handling of missing values needed for this analysis.</p>
+<ul>
+<li><strong>Handling Missing Data</strong>:</li>
+</ul>
+<p>No handling was needed for the datasets because there were no missing values for both datasets so nothing was done in this section .</p>
+<ul>
+<li><strong>Visualize Missing Data</strong>:</li>
+</ul>
+<p>Using a bar plot from the Matplotlib library, the empty values are plotted so they can be further visualized. The Count of missing values in the dataset are placed on the y axes and the name of the columns are placed on the x axis. This plot is empty because as can be seen above there were no missing values in the dataset.</p>
 <p><strong>Outlier Detection and Treatment</strong>:</p>
 <ul>
-<li><strong>Identify Outliers</strong>: Describe the methods you used to detect outliers in the dataset.</li>
-<li><strong>Addressing Outliers</strong>: Explain how outliers were treated (e.g., removal, transformation, or retaining them for analysis).</li>
-<li><strong>Visualize Outliers</strong>: Use visualizations (e.g., box plots) to show how outliers were managed.</li>
+<li><strong>Identify Outliers</strong>:</li>
 </ul>
+<p>The outliers were identified using the z scores for the offense values.</p>
+<ul>
+<li><strong>Addressing Outliers</strong>:</li>
+</ul>
+<p>Offense Values having a z scores greater than 3 were dropped.</p>
+<ul>
+<li><strong>Visualize Outliers</strong>:</li>
+</ul>
+<p>Using a boxplot from Seaborn library, the outliers were visualized</p>
 <p><strong>Data Type Correction and Formatting</strong>:</p>
 <ul>
-<li><strong>Review Data Types</strong>: Summarize the types of variables (numerical, categorical, date-time, etc.) and ensure they are correctly formatted.</li>
-<li><strong>Transformation</strong>: Document any transformations performed, such as converting date formats, handling categorical variables, or encoding labels.</li>
-<li><strong>Impact of Changes</strong>: Briefly explain why these changes were necessary for accurate analysis.</li>
+<li><strong>Review Data Types</strong>:</li>
 </ul>
-<p><strong>Normalization and Scaling</strong>:</p>
-<ul>
-<li><strong>Data Distribution Analysis</strong>: Check and discuss the distribution of numerical variables (e.g., skewness).</li>
-<li><strong>Normalization Techniques</strong>: Describe any normalization or scaling techniques used (e.g., min-max scaling, z-score normalization).</li>
-<li><strong>Before-and-After Visualizations</strong>: Provide visualizations comparing the data before and after scaling or normalization.</li>
-</ul>
-<p><strong>Subsetting the Data</strong>:</p>
-<ul>
-<li><strong>Data Filtering</strong>: Explain any subsetting or filtering of the data (e.g., selecting quantitative or qualitative columns).</li>
-<li><strong>Rationale</strong>: Justify why you chose to work with a particular subset of the data.</li>
-</ul>
-</section>
-</section>
-<section id="code" class="level1">
-<h1>Code</h1>
-<p>Provide the source code used for this section of the project here.</p>
-<p>If you’re using a package for code organization, you can import it at this point. However, make sure that the <strong>actual workflow steps</strong>—including data processing, analysis, and other key tasks—are conducted and clearly demonstrated on this page. The goal is to show the technical flow of your project, highlighting how the code is executed to achieve your results.</p>
-<p>If relevant, link to additional documentation or external references that explain any complex components. This section should give readers a clear view of how the project is implemented from a technical perspective.</p>
-<p>Remember, this page is a technical narrative, NOT just a notebook with a collection of code cells, include in-line Prose, to describe what is going on.</p>
+<p>All of the had the correct data types for the uniform dataset.</p>
+<section id="data-cleaning" class="level1">
+<h1>Data Cleaning</h1>
+<p>The following libraries from Python were imported to perform data cleaning for the two datasets. Pandas was imported using an alias pd and was used to perform data manipulationg on both datasets. Numpy was imported using an alias np and was also used to perform data manipulation on both datasets.</p>
+<div id="cell-3" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># importing the dependencies</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np </span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<section id="uniform-crime-report-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="uniform-crime-report-dataset">Uniform Crime Report Dataset</h2>
+<div id="cell-5" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># reading the raw crime report dataset </span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>uniform_crime_data <span class="op">=</span> pd.read_csv(<span class="st">'../../data/raw-data/uniform_crime_report.tsv'</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>uniform_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/var/folders/86/5f040sy516q4gjdt2zq5d7ph0000gn/T/ipykernel_7819/3566046112.py:2: DtypeWarning: Columns (5) have mixed types. Specify dtype option on import or set low_memory=False.
+  uniform_crime_data = pd.read_csv('../../data/raw-data/uniform_crime_report.tsv', sep="\t")</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
 
 
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ASR_ID</th>
+<th data-quarto-table-cell-role="th">CONTENTS</th>
+<th data-quarto-table-cell-role="th">STATE</th>
+<th data-quarto-table-cell-role="th">ORI</th>
+<th data-quarto-table-cell-role="th">GROUP</th>
+<th data-quarto-table-cell-role="th">DIV</th>
+<th data-quarto-table-cell-role="th">YEAR</th>
+<th data-quarto-table-cell-role="th">MSA</th>
+<th data-quarto-table-cell-role="th">SUB</th>
+<th data-quarto-table-cell-role="th">REPORT</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">JI</th>
+<th data-quarto-table-cell-role="th">JA</th>
+<th data-quarto-table-cell-role="th">JH</th>
+<th data-quarto-table-cell-role="th">JN</th>
+<th data-quarto-table-cell-role="th">AW</th>
+<th data-quarto-table-cell-role="th">AB</th>
+<th data-quarto-table-cell-role="th">AI</th>
+<th data-quarto-table-cell-role="th">AA</th>
+<th data-quarto-table-cell-role="th">AH</th>
+<th data-quarto-table-cell-role="th">AN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>3</td>
+<td>2</td>
+<td>50</td>
+<td>AK00102</td>
+<td>4</td>
+<td>9</td>
+<td>2021</td>
+<td>258</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>3</td>
+<td>2</td>
+<td>50</td>
+<td>AK00102</td>
+<td>4</td>
+<td>9</td>
+<td>2021</td>
+<td>258</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>3</td>
+<td>2</td>
+<td>50</td>
+<td>AK00102</td>
+<td>4</td>
+<td>9</td>
+<td>2021</td>
+<td>258</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>4</td>
+<td>5</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>3</td>
+<td>2</td>
+<td>50</td>
+<td>AK00102</td>
+<td>4</td>
+<td>9</td>
+<td>2021</td>
+<td>258</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>24</td>
+<td>10</td>
+<td>23</td>
+<td>0</td>
+<td>3</td>
+<td>54</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>3</td>
+<td>2</td>
+<td>50</td>
+<td>AK00102</td>
+<td>4</td>
+<td>9</td>
+<td>2021</td>
+<td>258</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>7</td>
+<td>5</td>
+<td>11</td>
+<td>0</td>
+<td>0</td>
+<td>23</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 78 columns</p>
+</div>
+</div>
+</div>
+<p>This analysis was focused on the counties of Maryland so the following code cell subsets the dataset based on the column state. Based on the Uniform Report, Maryland is represented as 19 in this dataset. For that reason, the dataset is subseted using state 19 in the dataset.</p>
+<div id="cell-7" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Subseting the datasaet to only keep Maryland state </span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data <span class="op">=</span> uniform_crime_data[uniform_crime_data[<span class="st">'STATE'</span>]<span class="op">==</span><span class="dv">19</span>]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>maryland_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ASR_ID</th>
+<th data-quarto-table-cell-role="th">CONTENTS</th>
+<th data-quarto-table-cell-role="th">STATE</th>
+<th data-quarto-table-cell-role="th">ORI</th>
+<th data-quarto-table-cell-role="th">GROUP</th>
+<th data-quarto-table-cell-role="th">DIV</th>
+<th data-quarto-table-cell-role="th">YEAR</th>
+<th data-quarto-table-cell-role="th">MSA</th>
+<th data-quarto-table-cell-role="th">SUB</th>
+<th data-quarto-table-cell-role="th">REPORT</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">JI</th>
+<th data-quarto-table-cell-role="th">JA</th>
+<th data-quarto-table-cell-role="th">JH</th>
+<th data-quarto-table-cell-role="th">JN</th>
+<th data-quarto-table-cell-role="th">AW</th>
+<th data-quarto-table-cell-role="th">AB</th>
+<th data-quarto-table-cell-role="th">AI</th>
+<th data-quarto-table-cell-role="th">AA</th>
+<th data-quarto-table-cell-role="th">AH</th>
+<th data-quarto-table-cell-role="th">AN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">61735</td>
+<td>3</td>
+<td>2</td>
+<td>19</td>
+<td>MD00100</td>
+<td>9D</td>
+<td>5</td>
+<td>2021</td>
+<td>196</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">61736</td>
+<td>3</td>
+<td>2</td>
+<td>19</td>
+<td>MD00100</td>
+<td>9D</td>
+<td>5</td>
+<td>2021</td>
+<td>196</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">61737</td>
+<td>3</td>
+<td>2</td>
+<td>19</td>
+<td>MD00100</td>
+<td>9D</td>
+<td>5</td>
+<td>2021</td>
+<td>196</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>13</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">61738</td>
+<td>3</td>
+<td>2</td>
+<td>19</td>
+<td>MD00100</td>
+<td>9D</td>
+<td>5</td>
+<td>2021</td>
+<td>196</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>6</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">61739</td>
+<td>3</td>
+<td>2</td>
+<td>19</td>
+<td>MD00100</td>
+<td>9D</td>
+<td>5</td>
+<td>2021</td>
+<td>196</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 78 columns</p>
+</div>
+</div>
+</div>
+<div id="cell-8" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#printing the length of the dataset </span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(maryland_crime_data))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>1031</code></pre>
+</div>
+</div>
+<p>To ensure data consistencies, some values in the datasets were renamed. For instance, the audience may not know that 19 represents the state of Maryland so that value was replaced in the dataset. The audience may not also know that the metropolitan division of geography of 5 signifies South Atlantic so that was also replaced in the dataset.</p>
+<div id="cell-10" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Replacing values of states and DIV with their appropriate values </span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data[<span class="st">'STATE'</span>] <span class="op">=</span> maryland_crime_data[<span class="st">'STATE'</span>].astype(<span class="st">'object'</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>maryland_crime_data.loc[maryland_crime_data[<span class="st">'STATE'</span>] <span class="op">==</span> <span class="dv">19</span>, <span class="st">'STATE'</span>] <span class="op">=</span> <span class="st">'Maryland'</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>maryland_crime_data.loc[maryland_crime_data[<span class="st">'DIV'</span>] <span class="op">==</span> <span class="st">'5'</span>, <span class="st">'DIV'</span>] <span class="op">=</span> <span class="st">'South Atlantic'</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>maryland_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/var/folders/86/5f040sy516q4gjdt2zq5d7ph0000gn/T/ipykernel_7819/2418510606.py:2: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  maryland_crime_data['STATE'] = maryland_crime_data['STATE'].astype('object')</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ASR_ID</th>
+<th data-quarto-table-cell-role="th">CONTENTS</th>
+<th data-quarto-table-cell-role="th">STATE</th>
+<th data-quarto-table-cell-role="th">ORI</th>
+<th data-quarto-table-cell-role="th">GROUP</th>
+<th data-quarto-table-cell-role="th">DIV</th>
+<th data-quarto-table-cell-role="th">YEAR</th>
+<th data-quarto-table-cell-role="th">MSA</th>
+<th data-quarto-table-cell-role="th">SUB</th>
+<th data-quarto-table-cell-role="th">REPORT</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">JI</th>
+<th data-quarto-table-cell-role="th">JA</th>
+<th data-quarto-table-cell-role="th">JH</th>
+<th data-quarto-table-cell-role="th">JN</th>
+<th data-quarto-table-cell-role="th">AW</th>
+<th data-quarto-table-cell-role="th">AB</th>
+<th data-quarto-table-cell-role="th">AI</th>
+<th data-quarto-table-cell-role="th">AA</th>
+<th data-quarto-table-cell-role="th">AH</th>
+<th data-quarto-table-cell-role="th">AN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">61735</td>
+<td>3</td>
+<td>2</td>
+<td>Maryland</td>
+<td>MD00100</td>
+<td>9D</td>
+<td>South Atlantic</td>
+<td>2021</td>
+<td>196</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">61736</td>
+<td>3</td>
+<td>2</td>
+<td>Maryland</td>
+<td>MD00100</td>
+<td>9D</td>
+<td>South Atlantic</td>
+<td>2021</td>
+<td>196</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">61737</td>
+<td>3</td>
+<td>2</td>
+<td>Maryland</td>
+<td>MD00100</td>
+<td>9D</td>
+<td>South Atlantic</td>
+<td>2021</td>
+<td>196</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>13</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">61738</td>
+<td>3</td>
+<td>2</td>
+<td>Maryland</td>
+<td>MD00100</td>
+<td>9D</td>
+<td>South Atlantic</td>
+<td>2021</td>
+<td>196</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>6</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">61739</td>
+<td>3</td>
+<td>2</td>
+<td>Maryland</td>
+<td>MD00100</td>
+<td>9D</td>
+<td>South Atlantic</td>
+<td>2021</td>
+<td>196</td>
+<td>0</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 78 columns</p>
+</div>
+</div>
+</div>
+<div id="cell-11" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># printing the individual columns of the dataset </span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data.columns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<pre><code>Index(['ASR_ID', 'CONTENTS', 'STATE', 'ORI', 'GROUP', 'DIV', 'YEAR', 'MSA',
+       'SUB', 'REPORT', 'ADJUST', 'SEQNO', 'COUNTY', 'CORE', 'POP', 'AGENCNT',
+       'AGENCY', 'STNAME', 'CARD1', 'CARD2', 'CARD3', 'OFFENSE', 'M0_9',
+       'M10_12', 'M13_14', 'M15', 'M16', 'M17', 'M18', 'M19', 'M20', 'M21',
+       'M22', 'M23', 'M24', 'M25_29', 'M30_34', 'M35_39', 'M40_44', 'M45_49',
+       'M50_54', 'M55_59', 'M60_64', 'M65', 'F0_9', 'F10_12', 'F13_14', 'F15',
+       'F16', 'F17', 'F18', 'F19', 'F20', 'F21', 'F22', 'F23', 'F24', 'F25_29',
+       'F30_34', 'F35_39', 'F40_44', 'F45_49', 'F50_54', 'F55_59', 'F60_64',
+       'F65', 'JW', 'JB', 'JI', 'JA', 'JH', 'JN', 'AW', 'AB', 'AI', 'AA', 'AH',
+       'AN'],
+      dtype='object')</code></pre>
+</div>
+</div>
+<p>Columns like ‘ASR_ID’, ‘CONTENTS’, ‘ORI’, ‘REPORT’, ‘ADJUST’, ‘SEQNO’, ‘AGENCNT’, ‘CARD1’, ‘CARD2’, ‘CARD3’, ‘JN’, ‘AN’, ‘STNAME’, ‘GROUP’ were not used in the analysis so they were dropped.</p>
+<div id="cell-13" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dropping unused columns </span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data <span class="op">=</span> maryland_crime_data.drop([<span class="st">'ASR_ID'</span>, <span class="st">'CONTENTS'</span>, <span class="st">'ORI'</span>, <span class="st">'REPORT'</span>, <span class="st">'ADJUST'</span>, <span class="st">'SEQNO'</span>, <span class="st">'AGENCNT'</span>, <span class="st">'CARD1'</span>, <span class="st">'CARD2'</span>, <span class="st">'CARD3'</span>, <span class="st">'JN'</span>, <span class="st">'AN'</span>, <span class="st">'STNAME'</span>, <span class="st">'GROUP'</span>, <span class="st">'YEAR'</span>], axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>maryland_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">STATE</th>
+<th data-quarto-table-cell-role="th">DIV</th>
+<th data-quarto-table-cell-role="th">MSA</th>
+<th data-quarto-table-cell-role="th">SUB</th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">CORE</th>
+<th data-quarto-table-cell-role="th">POP</th>
+<th data-quarto-table-cell-role="th">AGENCY</th>
+<th data-quarto-table-cell-role="th">OFFENSE</th>
+<th data-quarto-table-cell-role="th">M0_9</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">JW</th>
+<th data-quarto-table-cell-role="th">JB</th>
+<th data-quarto-table-cell-role="th">JI</th>
+<th data-quarto-table-cell-role="th">JA</th>
+<th data-quarto-table-cell-role="th">JH</th>
+<th data-quarto-table-cell-role="th">AW</th>
+<th data-quarto-table-cell-role="th">AB</th>
+<th data-quarto-table-cell-role="th">AI</th>
+<th data-quarto-table-cell-role="th">AA</th>
+<th data-quarto-table-cell-role="th">AH</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">61735</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>40</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">61736</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>50</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">61737</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>60</td>
+<td>0</td>
+<td>...</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>13</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">61738</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>80</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>6</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">61739</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>100</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 63 columns</p>
+</div>
+</div>
+</div>
+<p>Columns like MSA, SUB, CORE and DIV were renamed to maintain consistency throughout the analysis.</p>
+<div id="cell-15" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># renaming the columns that were kept</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data.rename(columns<span class="op">=</span>{<span class="st">'MSA'</span>:<span class="st">'METROPOLITAN_STATISTICAL_AREA'</span>, <span class="st">'SUB'</span>: <span class="st">'SURBURBAN'</span>, <span class="st">'CORE'</span>:<span class="st">'CORE_CITY'</span>, <span class="st">'DIV'</span>: <span class="st">'Georgraphic_Division_of_State'</span>, <span class="st">'POP'</span>:<span class="st">'POPULATION'</span>}, inplace<span class="op">=</span><span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-16" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Resetting the index</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data <span class="op">=</span> maryland_crime_data.reset_index(drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>maryland_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">STATE</th>
+<th data-quarto-table-cell-role="th">Georgraphic_Division_of_State</th>
+<th data-quarto-table-cell-role="th">METROPOLITAN_STATISTICAL_AREA</th>
+<th data-quarto-table-cell-role="th">SURBURBAN</th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">CORE_CITY</th>
+<th data-quarto-table-cell-role="th">POPULATION</th>
+<th data-quarto-table-cell-role="th">AGENCY</th>
+<th data-quarto-table-cell-role="th">OFFENSE</th>
+<th data-quarto-table-cell-role="th">M0_9</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">JW</th>
+<th data-quarto-table-cell-role="th">JB</th>
+<th data-quarto-table-cell-role="th">JI</th>
+<th data-quarto-table-cell-role="th">JA</th>
+<th data-quarto-table-cell-role="th">JH</th>
+<th data-quarto-table-cell-role="th">AW</th>
+<th data-quarto-table-cell-role="th">AB</th>
+<th data-quarto-table-cell-role="th">AI</th>
+<th data-quarto-table-cell-role="th">AA</th>
+<th data-quarto-table-cell-role="th">AH</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>40</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>50</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>60</td>
+<td>0</td>
+<td>...</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>13</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>80</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>6</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>100</td>
+<td>0</td>
+<td>...</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 63 columns</p>
+</div>
+</div>
+</div>
+<p>To ensure that the dataset is tidy, there were a few columns that representes both gender and age groups which were manipulated so that there would be two columns age and gender. It was important that each column only contain one piece of information so that the dataset can be considered tidy.</p>
+<div id="cell-18" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Subsetting the gender columns in the dataset</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>age_gender_subset <span class="op">=</span> maryland_crime_data[[<span class="st">'M0_9'</span>, <span class="st">'M10_12'</span>, <span class="st">'M13_14'</span>, <span class="st">'M15'</span>, <span class="st">'M16'</span>, <span class="st">'M17'</span>, <span class="st">'M18'</span>, <span class="st">'M19'</span>, <span class="st">'M20'</span>, <span class="st">'M21'</span>, <span class="st">'M22'</span>, <span class="st">'M23'</span>, </span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">'M24'</span>, <span class="st">'M25_29'</span>, <span class="st">'M30_34'</span>, <span class="st">'M35_39'</span>, <span class="st">'M40_44'</span>, <span class="st">'M45_49'</span>, <span class="st">'M50_54'</span>, <span class="st">'M55_59'</span>, <span class="st">'M60_64'</span>, <span class="st">'M65'</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">'F0_9'</span>, <span class="st">'F10_12'</span>, <span class="st">'F13_14'</span>, <span class="st">'F15'</span>, <span class="st">'F16'</span>, <span class="st">'F17'</span>, <span class="st">'F18'</span>, <span class="st">'F19'</span>, <span class="st">'F20'</span>, <span class="st">'F21'</span>, <span class="st">'F22'</span>, <span class="st">'F23'</span>, </span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">'F24'</span>, <span class="st">'F25_29'</span>, <span class="st">'F30_34'</span>, <span class="st">'F35_39'</span>, <span class="st">'F40_44'</span>, <span class="st">'F45_49'</span>, <span class="st">'F50_54'</span>, <span class="st">'F55_59'</span>, <span class="st">'F60_64'</span>, <span class="st">'F65'</span>]]</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Melting the age gender subset </span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>gender_age_data <span class="op">=</span> age_gender_subset.melt(var_name<span class="op">=</span><span class="st">"Gender_Age"</span>, value_name<span class="op">=</span><span class="st">"gender_offense_value"</span>, ignore_index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Grabbing the first letter for gender and age column and denoting them as male and femaile</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>gender_age_data[<span class="st">"Gender"</span>] <span class="op">=</span> gender_age_data[<span class="st">"Gender_Age"</span>].<span class="bu">str</span>[<span class="dv">0</span>].replace({<span class="st">"M"</span>: <span class="st">"Male"</span>, <span class="st">"F"</span>: <span class="st">"Female"</span>})</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Grabbing the last part of the gender and age column for the ages </span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>gender_age_data[<span class="st">"Age"</span>] <span class="op">=</span> gender_age_data[<span class="st">"Gender_Age"</span>].<span class="bu">str</span>[<span class="dv">1</span>:]</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Dropping the gender age column since it will not be used </span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>gender_age_data <span class="op">=</span> gender_age_data.drop(columns<span class="op">=</span>[<span class="st">"Gender_Age"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>To ensure that the dataset is tidy, there were a few columns that representes both rage and age categories, juvenile and adult which were manipulated so that there would be two columns race and age groups. It was important that each column only contain one piece of information so that the dataset can be considered tidy</p>
+<div id="cell-20" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Grabbing the race columns into a subset </span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>race_subset <span class="op">=</span> maryland_crime_data[[<span class="st">'JW'</span>, <span class="st">'JB'</span>, <span class="st">'JI'</span>, <span class="st">'JA'</span>, <span class="st">'JH'</span>, <span class="st">'AW'</span>, <span class="st">'AB'</span>, <span class="st">'AI'</span>, <span class="st">'AA'</span>, <span class="st">'AH'</span>]]</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Melting the race subset </span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>race_subset_melted <span class="op">=</span> race_subset.melt(var_name<span class="op">=</span><span class="st">"race_age_group"</span>, value_name<span class="op">=</span><span class="st">"race_offense_value"</span>, ignore_index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Melting the race age subset to create the juvenile and adult classification </span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>race_subset_melted[<span class="st">"Age_Group"</span>] <span class="op">=</span> race_subset_melted[<span class="st">"race_age_group"</span>].<span class="bu">str</span>[<span class="dv">0</span>].replace({<span class="st">"J"</span>: <span class="st">"Juvenile"</span>, <span class="st">"A"</span>: <span class="st">"Adult"</span>})</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Melting the Race subset </span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>race_subset_melted[<span class="st">"Race"</span>] <span class="op">=</span> race_subset_melted[<span class="st">"race_age_group"</span>].<span class="bu">str</span>[<span class="dv">1</span>:]</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>race_subset_melted<span class="op">=</span> race_subset_melted.drop(columns<span class="op">=</span>[<span class="st">"race_age_group"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-21" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Combining all the subsets to create final dataset </span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>final_subseted_data <span class="op">=</span> gender_age_data.merge(race_subset_melted, left_index<span class="op">=</span><span class="va">True</span>, right_index<span class="op">=</span><span class="va">True</span>, how<span class="op">=</span><span class="st">'inner'</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>maryland_crime_data <span class="op">=</span> maryland_crime_data.drop(columns<span class="op">=</span>age_gender_subset)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>maryland_crime_data <span class="op">=</span> maryland_crime_data.drop(columns<span class="op">=</span>race_subset)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>maryland_crime_data <span class="op">=</span> maryland_crime_data.merge(final_subseted_data, left_index<span class="op">=</span><span class="va">True</span>, right_index<span class="op">=</span><span class="va">True</span>, how<span class="op">=</span><span class="st">'inner'</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The Race columns values were renamed to provide more information for the audience. There were 6 races mentioned in this datasets which included Asian, Black, Caucasian, Hispanic, Native American, White and Indian.</p>
+<div id="cell-23" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Renaming the races in the race column </span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data[<span class="st">'Race'</span>] <span class="op">=</span> maryland_crime_data[<span class="st">'Race'</span>].replace({<span class="st">'A'</span>: <span class="st">'Asian'</span>, <span class="st">'B'</span>: <span class="st">'Black'</span>, <span class="st">'C'</span>: <span class="st">'Caucasian'</span>, <span class="st">'H'</span>: <span class="st">'Hispanic'</span>, <span class="st">'N'</span>: <span class="st">'Native American'</span>, <span class="st">'W'</span>: <span class="st">'White'</span>, <span class="st">'I'</span>:<span class="st">'Indian'</span>})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-24" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>(maryland_crime_data).head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">STATE</th>
+<th data-quarto-table-cell-role="th">Georgraphic_Division_of_State</th>
+<th data-quarto-table-cell-role="th">METROPOLITAN_STATISTICAL_AREA</th>
+<th data-quarto-table-cell-role="th">SURBURBAN</th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">CORE_CITY</th>
+<th data-quarto-table-cell-role="th">POPULATION</th>
+<th data-quarto-table-cell-role="th">AGENCY</th>
+<th data-quarto-table-cell-role="th">OFFENSE</th>
+<th data-quarto-table-cell-role="th">gender_offense_value</th>
+<th data-quarto-table-cell-role="th">Gender</th>
+<th data-quarto-table-cell-role="th">Age</th>
+<th data-quarto-table-cell-role="th">race_offense_value</th>
+<th data-quarto-table-cell-role="th">Age_Group</th>
+<th data-quarto-table-cell-role="th">Race</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>40</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>White</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>40</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Black</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>40</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Indian</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>40</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Asian</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>1</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>40</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Hispanic</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-25" class="cell" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>maryland_crime_data[<span class="st">'Age'</span>].unique()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="15">
+<pre><code>array(['0_9', '10_12', '13_14', '15', '16', '17', '18', '19', '20', '21',
+       '22', '23', '24', '25_29', '30_34', '35_39', '40_44', '45_49',
+       '50_54', '55_59', '60_64', '65'], dtype=object)</code></pre>
+</div>
+</div>
+<div id="cell-26" class="cell" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Grabbing the index from the age index </span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>maryland_crime_data[<span class="st">'age_index'</span>] <span class="op">=</span> maryland_crime_data[<span class="st">'Age'</span>].<span class="bu">apply</span>(<span class="kw">lambda</span> age: age <span class="cf">if</span> <span class="bu">isinstance</span>(age, <span class="bu">str</span>) <span class="kw">and</span> <span class="st">'_'</span> <span class="kw">in</span> age <span class="cf">else</span> <span class="bu">int</span>(age))</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>age_group_map <span class="op">=</span> {</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'0_9'</span>: <span class="st">'0_9'</span>, </span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'10_12'</span>: <span class="st">'10_19'</span>, </span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">'13_14'</span>: <span class="st">'10_19'</span>, </span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'15'</span>: <span class="st">'10_19'</span>, <span class="st">'16'</span>: <span class="st">'10_19'</span>,</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'17'</span>: <span class="st">'10_19'</span>, <span class="st">'18'</span>: <span class="st">'10_19'</span>, <span class="st">'19'</span>: <span class="st">'10_19'</span>,</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'20'</span>: <span class="st">'20_29'</span>, <span class="st">'21'</span>: <span class="st">'20_29'</span>, <span class="st">'22'</span>: <span class="st">'20_29'</span>, </span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">'23'</span>: <span class="st">'20_29'</span>, <span class="st">'24'</span>: <span class="st">'20_29'</span>, <span class="st">'25_29'</span>: <span class="st">'20_29'</span>,</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'30_34'</span>: <span class="st">'30_39'</span>, <span class="st">'35_39'</span>: <span class="st">'30_39'</span>,</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">'40_44'</span>: <span class="st">'40_49'</span>, <span class="st">'45_49'</span>: <span class="st">'40_49'</span>,</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">'50_54'</span>: <span class="st">'50_59'</span>, <span class="st">'55_59'</span>: <span class="st">'50_59'</span>,</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'60_64'</span>: <span class="st">'60_69'</span>, <span class="st">'65'</span>: <span class="st">'60_69'</span>}</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>maryland_crime_data[<span class="st">'age_group'</span>] <span class="op">=</span> maryland_crime_data[<span class="st">'Age'</span>].<span class="bu">map</span>(age_group_map)</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>maryland_crime_data <span class="op">=</span> maryland_crime_data.drop(columns<span class="op">=</span>[<span class="st">'age_index'</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The Offence numbers were replace based their exact values based on the Uniform Report. For more information, the exact values are reported in this website: https://www.icpsr.umich.edu/web/NACJD/studies/39062/datasets/0001/variables/OFFENSE?archive=nacjd</p>
+<div id="cell-29" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Renaming the offense in the offecnse column </span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data[<span class="st">'OFFENSE'</span>] <span class="op">=</span> maryland_crime_data[<span class="st">'OFFENSE'</span>].replace({</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="dv">11</span>: <span class="st">'Murder and Non-Negligent Manslaughter'</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="dv">12</span>: <span class="st">'Manslaughter by Negligence'</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="dv">18</span>: <span class="st">'Drug Abuse Violations (Total)'</span>,</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="dv">19</span>: <span class="st">'Gambling (Total)'</span>,</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="dv">20</span>: <span class="st">'Forcible Rape'</span>,</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    <span class="dv">30</span>: <span class="st">'Robbery'</span>,</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    <span class="dv">40</span>: <span class="st">'Aggravated Assault'</span>,</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    <span class="dv">50</span>: <span class="st">'Burglary - Breaking or Entering'</span>,</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>    <span class="dv">60</span>: <span class="st">'Larceny - Theft (except motor vehicle)'</span>,</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>    <span class="dv">70</span>: <span class="st">'Motor Vehicle Theft'</span>,</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>    <span class="dv">80</span>: <span class="st">'Other Assaults'</span>,</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>    <span class="dv">90</span>: <span class="st">'Arson'</span>,</span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>    <span class="dv">100</span>: <span class="st">'Forgery and Counterfeiting'</span>,</span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>    <span class="dv">110</span>: <span class="st">'Fraud'</span>,</span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>    <span class="dv">120</span>: <span class="st">'Embezzlement'</span>,</span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>    <span class="dv">130</span>: <span class="st">'Stolen property "Buying, Receiving, Poss."'</span>,</span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>    <span class="dv">140</span>: <span class="st">'Vandalism'</span>,</span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>    <span class="dv">150</span>: <span class="st">'Weapons - Carrying, Possessing, etc.'</span>,</span>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>    <span class="dv">160</span>: <span class="st">'Prostitution and Commercialized Vice Total'</span>,</span>
+<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>    <span class="dv">161</span>: <span class="st">'Prostitution and Commercialized Vice - Prostitution'</span>,</span>
+<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a>    <span class="dv">162</span>: <span class="st">'Prostitution and Commercialized Vice - Assisting or Promoting Prostitution'</span>,</span>
+<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a>    <span class="dv">163</span>: <span class="st">'Prostitution and Commercialized Vice - Purchasing Prostitution'</span>,</span>
+<span id="cb22-25"><a href="#cb22-25" aria-hidden="true" tabindex="-1"></a>    <span class="dv">170</span>: <span class="st">'Sex Offenses (except forcible rape and prostitution)'</span>,</span>
+<span id="cb22-26"><a href="#cb22-26" aria-hidden="true" tabindex="-1"></a>    <span class="dv">180</span>: <span class="st">'Sale/Manufacturing (Subtotal)'</span>,</span>
+<span id="cb22-27"><a href="#cb22-27" aria-hidden="true" tabindex="-1"></a>    <span class="dv">181</span>: <span class="st">'Opium and Cocaine, and their derivatives (Morphine, Heroin)'</span>,</span>
+<span id="cb22-28"><a href="#cb22-28" aria-hidden="true" tabindex="-1"></a>    <span class="dv">182</span>: <span class="st">'Marijuana'</span>,</span>
+<span id="cb22-29"><a href="#cb22-29" aria-hidden="true" tabindex="-1"></a>    <span class="dv">183</span>: <span class="st">'Synthetic Narcotics - Manufactured Narcotics which can cause true drug addiction (Demerol, Methadones)'</span>,</span>
+<span id="cb22-30"><a href="#cb22-30" aria-hidden="true" tabindex="-1"></a>    <span class="dv">184</span>: <span class="st">'Other Dangerous Non-Narcotic Drugs (Barbiturates, Benzedrine)'</span>,</span>
+<span id="cb22-31"><a href="#cb22-31" aria-hidden="true" tabindex="-1"></a>    <span class="dv">185</span>: <span class="st">'Possession (Subtotal)'</span>,</span>
+<span id="cb22-32"><a href="#cb22-32" aria-hidden="true" tabindex="-1"></a>    <span class="dv">186</span>: <span class="st">'Opium and Cocaine, and their derivatives (Morphine, Heroin'</span>,</span>
+<span id="cb22-33"><a href="#cb22-33" aria-hidden="true" tabindex="-1"></a>    <span class="dv">187</span>: <span class="st">'Marijuana'</span>,</span>
+<span id="cb22-34"><a href="#cb22-34" aria-hidden="true" tabindex="-1"></a>    <span class="dv">188</span>: <span class="st">'Synthetic Narcotics - Manufactured Narcotics which can cause true drug addiction (Demerol, Methadones)'</span>,</span>
+<span id="cb22-35"><a href="#cb22-35" aria-hidden="true" tabindex="-1"></a>    <span class="dv">189</span>: <span class="st">'Other Dangerous Non-Narcotic Drugs (Barbiturates, Benzedrine)'</span>,</span>
+<span id="cb22-36"><a href="#cb22-36" aria-hidden="true" tabindex="-1"></a>    <span class="dv">191</span>: <span class="st">'Bookmaking (Horse and Sport Book)'</span>,</span>
+<span id="cb22-37"><a href="#cb22-37" aria-hidden="true" tabindex="-1"></a>    <span class="dv">192</span>: <span class="st">'Number and Lottery'</span>,</span>
+<span id="cb22-38"><a href="#cb22-38" aria-hidden="true" tabindex="-1"></a>    <span class="dv">193</span>: <span class="st">'All Other Gambling'</span>,</span>
+<span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a>    <span class="dv">200</span>: <span class="st">'Offenses Against Family and Children'</span>,</span>
+<span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a>    <span class="dv">210</span>: <span class="st">'Driving Under the Influence'</span>,</span>
+<span id="cb22-41"><a href="#cb22-41" aria-hidden="true" tabindex="-1"></a>    <span class="dv">220</span>: <span class="st">'Liquor Laws'</span>,</span>
+<span id="cb22-42"><a href="#cb22-42" aria-hidden="true" tabindex="-1"></a>    <span class="dv">230</span>: <span class="st">'Drunkenness'</span>,</span>
+<span id="cb22-43"><a href="#cb22-43" aria-hidden="true" tabindex="-1"></a>    <span class="dv">240</span>: <span class="st">'Disorderly Conduct'</span>,</span>
+<span id="cb22-44"><a href="#cb22-44" aria-hidden="true" tabindex="-1"></a>    <span class="dv">250</span>: <span class="st">'Vagrancy'</span>,</span>
+<span id="cb22-45"><a href="#cb22-45" aria-hidden="true" tabindex="-1"></a>    <span class="dv">260</span>: <span class="st">'All Other Offenses (except traffic)'</span>,</span>
+<span id="cb22-46"><a href="#cb22-46" aria-hidden="true" tabindex="-1"></a>    <span class="dv">270</span>: <span class="st">'Suspicion'</span>,</span>
+<span id="cb22-47"><a href="#cb22-47" aria-hidden="true" tabindex="-1"></a>    <span class="dv">280</span>: <span class="st">'Curfew and Loitering Law Violations'</span>,</span>
+<span id="cb22-48"><a href="#cb22-48" aria-hidden="true" tabindex="-1"></a>    <span class="dv">290</span>: <span class="st">'Runaways'</span>,</span>
+<span id="cb22-49"><a href="#cb22-49" aria-hidden="true" tabindex="-1"></a>    <span class="dv">301</span>: <span class="st">'Human Trafficking - Commercial Sex Acts (300)'</span>,</span>
+<span id="cb22-50"><a href="#cb22-50" aria-hidden="true" tabindex="-1"></a>    <span class="dv">302</span>: <span class="st">'Human Trafficking - Involuntary Servitude (310)'</span>,</span>
+<span id="cb22-51"><a href="#cb22-51" aria-hidden="true" tabindex="-1"></a>    <span class="dv">990</span>: <span class="st">'(99) is assigned to Juvenile Disposition data. If included should be zero.'</span>,</span>
+<span id="cb22-52"><a href="#cb22-52" aria-hidden="true" tabindex="-1"></a>    <span class="dv">998</span>: <span class="st">'Not applicable'</span></span>
+<span id="cb22-53"><a href="#cb22-53" aria-hidden="true" tabindex="-1"></a>})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Replacing the country names were important because this analysis is based on the counties of Maryland. In this dataset, there were 24 counties which were represented by 1 - 24. In alphabetical order, the counties were replaced by the names of the counties in Maryland. https://en.wikipedia.org/wiki/List_of_counties_in_Maryland</p>
+<div id="cell-31" class="cell" data-execution_count="18">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mapping COUNTY names to COUNTY numbers</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>COUNTY_names <span class="op">=</span> [</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Allegany"</span>, <span class="st">"Anne Arundel"</span>, <span class="st">"Baltimore"</span>, <span class="st">"Baltimore City"</span>, <span class="st">"Calvert"</span>, </span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Caroline"</span>, <span class="st">"Carroll"</span>, <span class="st">"Cecil"</span>, <span class="st">"Charles"</span>, <span class="st">"Dorchester"</span>, <span class="st">"Frederick"</span>, </span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Garrett"</span>, <span class="st">"Harford"</span>, <span class="st">"Howard"</span>, <span class="st">"Kent"</span>, <span class="st">"Montgomery"</span>, <span class="st">"Prince George's"</span>, </span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Queen Anne's"</span>, <span class="st">"St. Mary's"</span>, <span class="st">"Somerset"</span>, <span class="st">"Talbot"</span>, <span class="st">"Washington"</span>, </span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Wicomico"</span>, <span class="st">"Worcester"</span>]</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>maryland_crime_data[<span class="st">'COUNTY'</span>] <span class="op">=</span> maryland_crime_data[<span class="st">'COUNTY'</span>].<span class="bu">map</span>(<span class="kw">lambda</span> x: COUNTY_names[x])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-32" class="cell" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(maryland_crime_data.columns)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Index(['STATE', 'Georgraphic_Division_of_State',
+       'METROPOLITAN_STATISTICAL_AREA', 'SURBURBAN', 'COUNTY', 'CORE_CITY',
+       'POPULATION', 'AGENCY', 'OFFENSE', 'gender_offense_value', 'Gender',
+       'Age', 'race_offense_value', 'Age_Group', 'Race', 'age_group'],
+      dtype='object')</code></pre>
+</div>
+</div>
+<div id="cell-33" class="cell" data-execution_count="20">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Printing the head of the clean Maryland Crime data </span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="20">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">STATE</th>
+<th data-quarto-table-cell-role="th">Georgraphic_Division_of_State</th>
+<th data-quarto-table-cell-role="th">METROPOLITAN_STATISTICAL_AREA</th>
+<th data-quarto-table-cell-role="th">SURBURBAN</th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">CORE_CITY</th>
+<th data-quarto-table-cell-role="th">POPULATION</th>
+<th data-quarto-table-cell-role="th">AGENCY</th>
+<th data-quarto-table-cell-role="th">OFFENSE</th>
+<th data-quarto-table-cell-role="th">gender_offense_value</th>
+<th data-quarto-table-cell-role="th">Gender</th>
+<th data-quarto-table-cell-role="th">Age</th>
+<th data-quarto-table-cell-role="th">race_offense_value</th>
+<th data-quarto-table-cell-role="th">Age_Group</th>
+<th data-quarto-table-cell-role="th">Race</th>
+<th data-quarto-table-cell-role="th">age_group</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>Anne Arundel</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>Aggravated Assault</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>White</td>
+<td>0_9</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>Anne Arundel</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>Aggravated Assault</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Black</td>
+<td>0_9</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>Anne Arundel</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>Aggravated Assault</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Indian</td>
+<td>0_9</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>Anne Arundel</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>Aggravated Assault</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Asian</td>
+<td>0_9</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>Anne Arundel</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>Aggravated Assault</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Hispanic</td>
+<td>0_9</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="uniform-crime-report-dataset-handling-of-missing-values" class="level3">
+<h3 class="anchored" data-anchor-id="uniform-crime-report-dataset-handling-of-missing-values">Uniform Crime Report Dataset Handling of Missing Values</h3>
+<p>To check for missing for missing valuse in the dataset, the function isnull() from Pandas was used. This function provides a boolean value based on whether or not there are empty rows in the dataset. The True values are then summed and that is used to provide the count of missing values in the dataset. As can be seen below there were no empty rows in this dataset so, there were handling of missing values needed for this analysis.</p>
+<div id="cell-36" class="cell" data-execution_count="21">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Checking for missing values </span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>missing_values_in_maryland_crime_data <span class="op">=</span> maryland_crime_data.isnull().<span class="bu">sum</span>()</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(missing_values_in_maryland_crime_data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>STATE                            0
+Georgraphic_Division_of_State    0
+METROPOLITAN_STATISTICAL_AREA    0
+SURBURBAN                        0
+COUNTY                           0
+CORE_CITY                        0
+POPULATION                       0
+AGENCY                           0
+OFFENSE                          0
+gender_offense_value             0
+Gender                           0
+Age                              0
+race_offense_value               0
+Age_Group                        0
+Race                             0
+age_group                        0
+dtype: int64</code></pre>
+</div>
+</div>
+<p>Using a bar plot from the Matplotlib library, the empty values are plotted so they can be further visualized. The Count of missing values in the dataset are placed on the y axes and the name of the columns are placed on the x axis. This plot is empty because as can be seen above there were no missing values in the dataset.</p>
+<div id="cell-38" class="cell" data-execution_count="22">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting the number of missing values in the Uniform Crime Report </span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>missing_values_in_maryland_crime_data.plot(kind<span class="op">=</span><span class="st">'bar'</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Missing Values in Uniform Crime Report With the state of Maryland'</span>)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Column Names'</span>)</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Count of Missing Values in Dataset'</span>)</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-24-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="uniform-crime-report-dataset-identifying-outliers" class="level3">
+<h3 class="anchored" data-anchor-id="uniform-crime-report-dataset-identifying-outliers">Uniform Crime Report Dataset Identifying Outliers</h3>
+<section id="gender_offense_value-outliers-handling" class="level4">
+<h4 class="anchored" data-anchor-id="gender_offense_value-outliers-handling">gender_offense_value outliers handling</h4>
+<p>The outliers were identified using the z scores for the offense values. Gender Offense Values having a z scores greater than 3 were dropped. Using a boxplot from Seaborn library, the outliers were visualized.</p>
+<div id="cell-42" class="cell" data-execution_count="23">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Length of dataset with the gender_offense_value outliers : </span><span class="sc">{</span>maryland_crime_data<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Length of dataset with the gender_offense_value outliers : 453640</code></pre>
+</div>
+</div>
+<div id="cell-43" class="cell" data-execution_count="24">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculating the z scores of the uniform crime report dataset </span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data_z_scores <span class="op">=</span> np.<span class="bu">abs</span>((maryland_crime_data[<span class="st">'gender_offense_value'</span>] <span class="op">-</span> maryland_crime_data[<span class="st">'gender_offense_value'</span>].mean()) <span class="op">/</span> maryland_crime_data[<span class="st">'gender_offense_value'</span>].std())</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="co"># identifying a threshold of 3 as the outlier </span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>maryland_crime_data_outliers <span class="op">=</span> maryland_crime_data[(maryland_crime_data_z_scores  <span class="op">&gt;</span> <span class="dv">3</span>)]</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Printing the number of outliers in the dataset </span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'number of outliers in the dataset: </span><span class="sc">{</span><span class="bu">len</span>(maryland_crime_data_outliers)<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>number of outliers in the dataset: 880</code></pre>
+</div>
+</div>
+<div id="cell-44" class="cell" data-execution_count="25">
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizing outliers </span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>sns.boxplot(data<span class="op">=</span>maryland_crime_data, x<span class="op">=</span><span class="st">'gender_offense_value'</span>, color<span class="op">=</span><span class="st">'lightblue'</span>)</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Box Plot of Maryland Crime Dataset Offense Values with Outliers'</span>)</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Offense Value'</span>)</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-27-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-45" class="cell" data-execution_count="26">
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dropping the outlier rows</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data <span class="op">=</span> maryland_crime_data[maryland_crime_data_z_scores <span class="op">&lt;=</span> <span class="dv">3</span>]</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Length of dataset without the outliers : </span><span class="sc">{</span>maryland_crime_data<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Length of dataset without the outliers : 452760</code></pre>
+</div>
+</div>
+<div id="cell-46" class="cell" data-execution_count="27">
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>sns.boxplot(data<span class="op">=</span>maryland_crime_data, x<span class="op">=</span><span class="st">'gender_offense_value'</span>, color<span class="op">=</span><span class="st">'lightblue'</span>)</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Box Plot of Maryland Crime Dataset Offense Values without Outliers'</span>)</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Offense Value'</span>)</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-29-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="race_offense_value-outliers-handling" class="level4">
+<h4 class="anchored" data-anchor-id="race_offense_value-outliers-handling">race_offense_value outliers handling</h4>
+<p>The outliers were identified using the z scores for the offense values. Race Offense Values having a z scores greater than 3 were dropped. Using a boxplot from Seaborn library, the outliers were visualized.</p>
+<div id="cell-49" class="cell" data-execution_count="28">
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Length of dataset with the race_offense_value outliers : </span><span class="sc">{</span>maryland_crime_data<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Length of dataset with the race_offense_value outliers : 452760</code></pre>
+</div>
+</div>
+<div id="cell-50" class="cell" data-execution_count="29">
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculating the z scores of the uniform crime report dataset </span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data_z_scores_for_race <span class="op">=</span> np.<span class="bu">abs</span>((maryland_crime_data[<span class="st">'race_offense_value'</span>] <span class="op">-</span> maryland_crime_data[<span class="st">'race_offense_value'</span>].mean()) <span class="op">/</span> maryland_crime_data[<span class="st">'race_offense_value'</span>].std())</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="co"># identifying a threshold of 3 as the outlier </span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>maryland_crime_data_outliers <span class="op">=</span> maryland_crime_data[(maryland_crime_data_z_scores_for_race  <span class="op">&gt;</span> <span class="dv">3</span>)]</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Printing the number of outliers in the dataset </span></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'number of outliers in the dataset: </span><span class="sc">{</span><span class="bu">len</span>(maryland_crime_data_outliers)<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>number of outliers in the dataset: 3432</code></pre>
+</div>
+</div>
+<div id="cell-51" class="cell" data-execution_count="30">
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizing outliers </span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>sns.boxplot(data<span class="op">=</span>maryland_crime_data, x<span class="op">=</span><span class="st">'race_offense_value'</span>, color<span class="op">=</span><span class="st">'mediumpurple'</span>)</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Box Plot of Maryland Crime Dataset Offense Values with Outliers'</span>)</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Offense Value'</span>)</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-32-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-52" class="cell" data-execution_count="31">
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dropping the outlier rows</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data <span class="op">=</span> maryland_crime_data[maryland_crime_data_z_scores_for_race <span class="op">&lt;=</span> <span class="dv">3</span>]</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Length of dataset without the outliers : </span><span class="sc">{</span>maryland_crime_data<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Length of dataset without the outliers : 449328</code></pre>
+</div>
+</div>
+<div id="cell-53" class="cell" data-execution_count="32">
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>sns.boxplot(data<span class="op">=</span>maryland_crime_data, x<span class="op">=</span><span class="st">'gender_offense_value'</span>, color<span class="op">=</span><span class="st">'lightblue'</span>)</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Box Plot of Maryland Crime Dataset Offense Values without Outliers for Race'</span>)</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Offense Value'</span>)</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-34-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Exporting the maryland_crime_data at this point is important for the purpose of EDA and further analysis.</p>
+</section>
+</section>
+<section id="uniform-crime-report-data-type-correction-and-formatting" class="level3">
+<h3 class="anchored" data-anchor-id="uniform-crime-report-data-type-correction-and-formatting">Uniform Crime Report Data Type Correction and Formatting</h3>
+<div id="cell-57" class="cell" data-execution_count="33">
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>maryland_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="33">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">STATE</th>
+<th data-quarto-table-cell-role="th">Georgraphic_Division_of_State</th>
+<th data-quarto-table-cell-role="th">METROPOLITAN_STATISTICAL_AREA</th>
+<th data-quarto-table-cell-role="th">SURBURBAN</th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">CORE_CITY</th>
+<th data-quarto-table-cell-role="th">POPULATION</th>
+<th data-quarto-table-cell-role="th">AGENCY</th>
+<th data-quarto-table-cell-role="th">OFFENSE</th>
+<th data-quarto-table-cell-role="th">gender_offense_value</th>
+<th data-quarto-table-cell-role="th">Gender</th>
+<th data-quarto-table-cell-role="th">Age</th>
+<th data-quarto-table-cell-role="th">race_offense_value</th>
+<th data-quarto-table-cell-role="th">Age_Group</th>
+<th data-quarto-table-cell-role="th">Race</th>
+<th data-quarto-table-cell-role="th">age_group</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>Anne Arundel</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>Aggravated Assault</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>White</td>
+<td>0_9</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>Anne Arundel</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>Aggravated Assault</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Black</td>
+<td>0_9</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>Anne Arundel</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>Aggravated Assault</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Indian</td>
+<td>0_9</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>Anne Arundel</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>Aggravated Assault</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Asian</td>
+<td>0_9</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>196</td>
+<td>0</td>
+<td>Anne Arundel</td>
+<td>N</td>
+<td>2102</td>
+<td>ALLEGANY</td>
+<td>Aggravated Assault</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Hispanic</td>
+<td>0_9</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-58" class="cell" data-execution_count="34">
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(maryland_crime_data.dtypes)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>STATE                            object
+Georgraphic_Division_of_State    object
+METROPOLITAN_STATISTICAL_AREA     int64
+SURBURBAN                         int64
+COUNTY                           object
+CORE_CITY                        object
+POPULATION                        int64
+AGENCY                           object
+OFFENSE                          object
+gender_offense_value              int64
+Gender                           object
+Age                              object
+race_offense_value                int64
+Age_Group                        object
+Race                             object
+age_group                        object
+dtype: object</code></pre>
+</div>
+</div>
+<div id="cell-59" class="cell" data-execution_count="35">
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># maryland_crime_data = maryland_crime_data[maryland_crime_data['gender_offense_value'] != 0]</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-60" class="cell" data-execution_count="36">
+<div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding geographical information to the dataset </span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>map_data <span class="op">=</span> pd.read_csv(<span class="st">'../../data/raw-data/maryland_map.csv'</span>)</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>map_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="36">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">name_ascii</th>
+<th data-quarto-table-cell-role="th">County</th>
+<th data-quarto-table-cell-role="th">county_fips</th>
+<th data-quarto-table-cell-role="th">state_id</th>
+<th data-quarto-table-cell-role="th">state_name</th>
+<th data-quarto-table-cell-role="th">lat</th>
+<th data-quarto-table-cell-role="th">long</th>
+<th data-quarto-table-cell-role="th">population</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Worcester</td>
+<td>Worcester</td>
+<td>County</td>
+<td>24047</td>
+<td>MD</td>
+<td>Maryland</td>
+<td>38.2128</td>
+<td>-75.3340</td>
+<td>52322</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Wicomico</td>
+<td>Wicomico</td>
+<td>County</td>
+<td>24045</td>
+<td>MD</td>
+<td>Maryland</td>
+<td>38.3733</td>
+<td>-75.6208</td>
+<td>103223</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Washington</td>
+<td>Washington</td>
+<td>County</td>
+<td>24043</td>
+<td>MD</td>
+<td>Maryland</td>
+<td>39.6036</td>
+<td>-77.8140</td>
+<td>153956</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Talbot</td>
+<td>Talbot</td>
+<td>County</td>
+<td>24041</td>
+<td>MD</td>
+<td>Maryland</td>
+<td>38.7713</td>
+<td>-76.0971</td>
+<td>37510</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>St. Mary's</td>
+<td>St. Mary's</td>
+<td>County</td>
+<td>24037</td>
+<td>MD</td>
+<td>Maryland</td>
+<td>38.3024</td>
+<td>-76.6058</td>
+<td>113209</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-61" class="cell" data-execution_count="37">
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>maryland_crime_data.columns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="37">
+<pre><code>Index(['STATE', 'Georgraphic_Division_of_State',
+       'METROPOLITAN_STATISTICAL_AREA', 'SURBURBAN', 'COUNTY', 'CORE_CITY',
+       'POPULATION', 'AGENCY', 'OFFENSE', 'gender_offense_value', 'Gender',
+       'Age', 'race_offense_value', 'Age_Group', 'Race', 'age_group'],
+      dtype='object')</code></pre>
+</div>
+</div>
+<div id="cell-62" class="cell" data-execution_count="38">
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># subsetting dataset </span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>subset_map <span class="op">=</span> map_data[[<span class="st">'name'</span>, <span class="st">'lat'</span>, <span class="st">'long'</span>]]</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>maryland_crime_data <span class="op">=</span> subset_map.merge(maryland_crime_data, right_on<span class="op">=</span><span class="st">'COUNTY'</span>, left_on<span class="op">=</span><span class="st">'name'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-63" class="cell" data-execution_count="39">
+<div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>maryland_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="39">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">lat</th>
+<th data-quarto-table-cell-role="th">long</th>
+<th data-quarto-table-cell-role="th">STATE</th>
+<th data-quarto-table-cell-role="th">Georgraphic_Division_of_State</th>
+<th data-quarto-table-cell-role="th">METROPOLITAN_STATISTICAL_AREA</th>
+<th data-quarto-table-cell-role="th">SURBURBAN</th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">CORE_CITY</th>
+<th data-quarto-table-cell-role="th">POPULATION</th>
+<th data-quarto-table-cell-role="th">AGENCY</th>
+<th data-quarto-table-cell-role="th">OFFENSE</th>
+<th data-quarto-table-cell-role="th">gender_offense_value</th>
+<th data-quarto-table-cell-role="th">Gender</th>
+<th data-quarto-table-cell-role="th">Age</th>
+<th data-quarto-table-cell-role="th">race_offense_value</th>
+<th data-quarto-table-cell-role="th">Age_Group</th>
+<th data-quarto-table-cell-role="th">Race</th>
+<th data-quarto-table-cell-role="th">age_group</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Worcester</td>
+<td>38.2128</td>
+<td>-75.334</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>754</td>
+<td>0</td>
+<td>Worcester</td>
+<td>N</td>
+<td>0</td>
+<td>SP: WORCESTER COUNTY</td>
+<td>Manslaughter by Negligence</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>White</td>
+<td>0_9</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Worcester</td>
+<td>38.2128</td>
+<td>-75.334</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>754</td>
+<td>0</td>
+<td>Worcester</td>
+<td>N</td>
+<td>0</td>
+<td>SP: WORCESTER COUNTY</td>
+<td>Manslaughter by Negligence</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Black</td>
+<td>0_9</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Worcester</td>
+<td>38.2128</td>
+<td>-75.334</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>754</td>
+<td>0</td>
+<td>Worcester</td>
+<td>N</td>
+<td>0</td>
+<td>SP: WORCESTER COUNTY</td>
+<td>Manslaughter by Negligence</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Indian</td>
+<td>0_9</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Worcester</td>
+<td>38.2128</td>
+<td>-75.334</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>754</td>
+<td>0</td>
+<td>Worcester</td>
+<td>N</td>
+<td>0</td>
+<td>SP: WORCESTER COUNTY</td>
+<td>Manslaughter by Negligence</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Asian</td>
+<td>0_9</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Worcester</td>
+<td>38.2128</td>
+<td>-75.334</td>
+<td>Maryland</td>
+<td>South Atlantic</td>
+<td>754</td>
+<td>0</td>
+<td>Worcester</td>
+<td>N</td>
+<td>0</td>
+<td>SP: WORCESTER COUNTY</td>
+<td>Manslaughter by Negligence</td>
+<td>0</td>
+<td>Male</td>
+<td>0_9</td>
+<td>0</td>
+<td>Juvenile</td>
+<td>Hispanic</td>
+<td>0_9</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-64" class="cell" data-execution_count="40">
+<div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exporting final clean dataset to csv in the processed-data folder </span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data.to_csv(<span class="st">'../../data/processed-data/maryland_crime_data.csv'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The offense value and the population columns were summed based on the aggregation of the county column. This was done for the purpose of calculating the offense count per capita. For population column that contain a 0, the offense count per capita was replaced with a 0. were</p>
+<div id="cell-66" class="cell" data-execution_count="41">
+<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Aggregating the the dataset based on offense value and the population and resetting the index </span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data_offense_aggregated <span class="op">=</span> maryland_crime_data.groupby(<span class="st">'COUNTY'</span>).agg(gender_offense_value<span class="op">=</span>(<span class="st">'gender_offense_value'</span>, <span class="st">'sum'</span>), POP<span class="op">=</span>(<span class="st">'POPULATION'</span>, <span class="st">'sum'</span>)).reset_index()</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculating uniform count of offense per capita </span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>maryland_crime_data_offense_aggregated[<span class="st">'uniform_count_offense_per_capita'</span>] <span class="op">=</span> maryland_crime_data_offense_aggregated[<span class="st">'gender_offense_value'</span>] <span class="op">/</span> maryland_crime_data_offense_aggregated[<span class="st">'POP'</span>]</span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a>maryland_crime_data_offense_aggregated.sort_values(by<span class="op">=</span><span class="st">"uniform_count_offense_per_capita"</span>, ascending<span class="op">=</span><span class="va">False</span>, inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a><span class="co"># when the population is 0, the uniform crime offense is replaced as 0 </span></span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a>maryland_crime_data_offense_aggregated[<span class="st">'uniform_count_offense_per_capita'</span>].replace([np.inf, <span class="op">-</span>np.inf], <span class="dv">0</span>, inplace<span class="op">=</span><span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/var/folders/86/5f040sy516q4gjdt2zq5d7ph0000gn/T/ipykernel_7819/4199181097.py:9: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  maryland_crime_data_offense_aggregated['uniform_count_offense_per_capita'].replace([np.inf, -np.inf], 0, inplace=True)</code></pre>
+</div>
+</div>
+<div id="cell-67" class="cell" data-execution_count="42">
+<div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Rounding to two values</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data_offense_aggregated[<span class="st">'uniform_count_offense_per_capita'</span>] <span class="op">=</span>maryland_crime_data_offense_aggregated[<span class="st">'uniform_count_offense_per_capita'</span>].<span class="bu">round</span>(<span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-68" class="cell" data-execution_count="43">
+<div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Printing the head of the clean Maryland Crime data </span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data_offense_aggregated.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="43">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">gender_offense_value</th>
+<th data-quarto-table-cell-role="th">POP</th>
+<th data-quarto-table-cell-role="th">uniform_count_offense_per_capita</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">11</td>
+<td>Harford</td>
+<td>8352</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">8</td>
+<td>Dorchester</td>
+<td>7410</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">21</td>
+<td>Wicomico</td>
+<td>8390</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">17</td>
+<td>Somerset</td>
+<td>9400</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">16</td>
+<td>Queen Anne's</td>
+<td>14348</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-69" class="cell" data-execution_count="44">
+<div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co"># printing the unique counties in the aggregated dataset </span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data_offense_aggregated[<span class="st">'COUNTY'</span>].unique()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="44">
+<pre><code>array(['Harford', 'Dorchester', 'Wicomico', 'Somerset', "Queen Anne's",
+       'Kent', 'Howard', 'Frederick', 'Worcester', 'Charles', 'Cecil',
+       'Calvert', 'Baltimore', 'Caroline', 'Talbot', 'Anne Arundel',
+       'Garrett', "St. Mary's", 'Washington', 'Allegany',
+       "Prince George's", 'Carroll', 'Montgomery'], dtype=object)</code></pre>
+</div>
+</div>
+<div id="cell-70" class="cell" data-execution_count="45">
+<div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co"># printing the length of the unique counties in the aggregated dataset </span></span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(maryland_crime_data_offense_aggregated[<span class="st">'COUNTY'</span>].unique())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="45">
+<pre><code>23</code></pre>
+</div>
+</div>
+<p>The aggregated dataset is exported here for the purpose of the analysis.</p>
+<div id="cell-73" class="cell" data-execution_count="46">
+<div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="co">#exported the aggregated dataset to the processed-data folder </span></span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>maryland_crime_data_offense_aggregated.to_csv(<span class="st">'../../data/processed-data/maryland_crime_data_offense_aggregated.csv'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="white-collar-crime-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="white-collar-crime-dataset">White Collar Crime Dataset</h2>
+<p>The White Collar Crime Dataset did not need as much data cleaning as the previous dataset but basic data cleaning was performed to promote data consistency</p>
+<div id="cell-76" class="cell" data-execution_count="47">
+<div class="sourceCode cell-code" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="co"># reading the raw crime report dataset </span></span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data<span class="op">=</span> pd.read_csv(<span class="st">'../../data/raw-data//md_wcc_COUNTY.csv'</span>)</span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="47">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">GEOID</th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">population</th>
+<th data-quarto-table-cell-role="th">est_count</th>
+<th data-quarto-table-cell-role="th">choro_label</th>
+<th data-quarto-table-cell-role="th">area_km</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>24005</td>
+<td>Baltimore County, Maryland</td>
+<td>846161</td>
+<td>313</td>
+<td>Baltimore County, Maryland: 313</td>
+<td>7.956095e+05</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>24047</td>
+<td>Worcester County, Maryland</td>
+<td>53866</td>
+<td>0</td>
+<td>Worcester County, Maryland: 0</td>
+<td>1.290954e+06</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>24031</td>
+<td>Montgomery County, Maryland</td>
+<td>1052521</td>
+<td>118</td>
+<td>Montgomery County, Maryland: 118</td>
+<td>1.022359e+06</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>24037</td>
+<td>St. Mary's County, Maryland</td>
+<td>114877</td>
+<td>0</td>
+<td>St. Mary's County, Maryland: 0</td>
+<td>1.702131e+06</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>24017</td>
+<td>Charles County, Maryland</td>
+<td>170102</td>
+<td>3</td>
+<td>Charles County, Maryland: 3</td>
+<td>9.026206e+05</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The ‘name’ column is not tidy because it contains two values counties and state so it was split into two columns.</p>
+<div id="cell-78" class="cell" data-execution_count="48">
+<div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Splitting name dataset into two columns county and state </span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data[[<span class="st">'COUNTY'</span>, <span class="st">'State'</span>]] <span class="op">=</span> white_collar_crime_data[<span class="st">'name'</span>].<span class="bu">str</span>.split(<span class="st">','</span>, expand<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.drop(columns<span class="op">=</span>[<span class="st">'name'</span>], inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Stripping `County` from the COUNTY column because it is redundant </span></span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data[<span class="st">'COUNTY'</span>] <span class="op">=</span> white_collar_crime_data[<span class="st">'COUNTY'</span>].<span class="bu">str</span>.strip(<span class="st">'County'</span>).<span class="bu">str</span>.strip()</span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data[<span class="st">'State'</span>] <span class="op">=</span> white_collar_crime_data[<span class="st">'State'</span>].<span class="bu">str</span>.strip()</span>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Dropping choro_label column </span></span>
+<span id="cb66-9"><a href="#cb66-9" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.drop(columns<span class="op">=</span>[<span class="st">'choro_label'</span>], inplace<span class="op">=</span><span class="va">True</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-79" class="cell" data-execution_count="49">
+<div class="sourceCode cell-code" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="49">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">GEOID</th>
+<th data-quarto-table-cell-role="th">population</th>
+<th data-quarto-table-cell-role="th">est_count</th>
+<th data-quarto-table-cell-role="th">area_km</th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>24005</td>
+<td>846161</td>
+<td>313</td>
+<td>7.956095e+05</td>
+<td>Baltimore</td>
+<td>Maryland</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>24047</td>
+<td>53866</td>
+<td>0</td>
+<td>1.290954e+06</td>
+<td>Worcester</td>
+<td>Maryland</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>24031</td>
+<td>1052521</td>
+<td>118</td>
+<td>1.022359e+06</td>
+<td>Montgomery</td>
+<td>Maryland</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>24037</td>
+<td>114877</td>
+<td>0</td>
+<td>1.702131e+06</td>
+<td>St. Mary's</td>
+<td>Maryland</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>24017</td>
+<td>170102</td>
+<td>3</td>
+<td>9.026206e+05</td>
+<td>harles</td>
+<td>Maryland</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>24021</td>
+<td>287079</td>
+<td>30</td>
+<td>1.040566e+06</td>
+<td>Frederick</td>
+<td>Maryland</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>24043</td>
+<td>155590</td>
+<td>2</td>
+<td>1.106997e+06</td>
+<td>Washington</td>
+<td>Maryland</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>24027</td>
+<td>335411</td>
+<td>21</td>
+<td>1.162996e+06</td>
+<td>Howard</td>
+<td>Maryland</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>24033</td>
+<td>946971</td>
+<td>114</td>
+<td>7.803926e+05</td>
+<td>Prince George's</td>
+<td>Maryland</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>24015</td>
+<td>104942</td>
+<td>0</td>
+<td>1.171725e+06</td>
+<td>ecil</td>
+<td>Maryland</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>24025</td>
+<td>263867</td>
+<td>2</td>
+<td>1.512650e+06</td>
+<td>Harford</td>
+<td>Maryland</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">11</td>
+<td>24035</td>
+<td>51711</td>
+<td>1</td>
+<td>1.253512e+06</td>
+<td>Queen Anne's</td>
+<td>Maryland</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">12</td>
+<td>24001</td>
+<td>67267</td>
+<td>0</td>
+<td>1.167727e+06</td>
+<td>Allegany</td>
+<td>Maryland</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">13</td>
+<td>24019</td>
+<td>32726</td>
+<td>0</td>
+<td>9.746902e+05</td>
+<td>Dorchester</td>
+<td>Maryland</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">14</td>
+<td>24029</td>
+<td>19320</td>
+<td>0</td>
+<td>1.607444e+06</td>
+<td>Kent</td>
+<td>Maryland</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">15</td>
+<td>24009</td>
+<td>94573</td>
+<td>1</td>
+<td>1.209395e+06</td>
+<td>alvert</td>
+<td>Maryland</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">16</td>
+<td>24023</td>
+<td>28579</td>
+<td>0</td>
+<td>6.151264e+05</td>
+<td>Garrett</td>
+<td>Maryland</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">17</td>
+<td>24041</td>
+<td>37932</td>
+<td>0</td>
+<td>8.437687e+05</td>
+<td>Talbot</td>
+<td>Maryland</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">18</td>
+<td>24045</td>
+<td>104664</td>
+<td>32</td>
+<td>6.556199e+05</td>
+<td>Wicomico</td>
+<td>Maryland</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">19</td>
+<td>24003</td>
+<td>593286</td>
+<td>173</td>
+<td>1.311831e+06</td>
+<td>Anne Arundel</td>
+<td>Maryland</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">20</td>
+<td>24510</td>
+<td>569931</td>
+<td>260</td>
+<td>1.549125e+06</td>
+<td>Baltimore ci</td>
+<td>Maryland</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">21</td>
+<td>24011</td>
+<td>33433</td>
+<td>0</td>
+<td>1.727341e+06</td>
+<td>aroline</td>
+<td>Maryland</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">22</td>
+<td>24039</td>
+<td>24546</td>
+<td>0</td>
+<td>9.951567e+05</td>
+<td>Somerset</td>
+<td>Maryland</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">23</td>
+<td>24013</td>
+<td>175305</td>
+<td>2</td>
+<td>2.236069e+05</td>
+<td>arroll</td>
+<td>Maryland</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-80" class="cell" data-execution_count="50">
+<div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Printing Unique County </span></span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data[<span class="st">'COUNTY'</span>].unique()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="50">
+<pre><code>array(['Baltimore', 'Worcester', 'Montgomery', "St. Mary's", 'harles',
+       'Frederick', 'Washington', 'Howard', "Prince George's", 'ecil',
+       'Harford', "Queen Anne's", 'Allegany', 'Dorchester', 'Kent',
+       'alvert', 'Garrett', 'Talbot', 'Wicomico', 'Anne Arundel',
+       'Baltimore ci', 'aroline', 'Somerset', 'arroll'], dtype=object)</code></pre>
+</div>
+</div>
+<div id="cell-81" class="cell" data-execution_count="51">
+<div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sorting by est_count and renaming </span></span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.sort_values(by<span class="op">=</span><span class="st">"est_count"</span>, ascending<span class="op">=</span><span class="va">False</span>, inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.rename(columns<span class="op">=</span>{<span class="st">'est_count'</span>: <span class="st">'white_collar_est_crime_count'</span>,}, inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="51">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">GEOID</th>
+<th data-quarto-table-cell-role="th">population</th>
+<th data-quarto-table-cell-role="th">white_collar_est_crime_count</th>
+<th data-quarto-table-cell-role="th">area_km</th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>24005</td>
+<td>846161</td>
+<td>313</td>
+<td>7.956095e+05</td>
+<td>Baltimore</td>
+<td>Maryland</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">20</td>
+<td>24510</td>
+<td>569931</td>
+<td>260</td>
+<td>1.549125e+06</td>
+<td>Baltimore ci</td>
+<td>Maryland</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">19</td>
+<td>24003</td>
+<td>593286</td>
+<td>173</td>
+<td>1.311831e+06</td>
+<td>Anne Arundel</td>
+<td>Maryland</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">2</td>
+<td>24031</td>
+<td>1052521</td>
+<td>118</td>
+<td>1.022359e+06</td>
+<td>Montgomery</td>
+<td>Maryland</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>24033</td>
+<td>946971</td>
+<td>114</td>
+<td>7.803926e+05</td>
+<td>Prince George's</td>
+<td>Maryland</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The white_collar_crime_count_per_capita was calculated for the purpose of the analysis by dividing the white collar estimated crime count by the population.</p>
+<div id="cell-83" class="cell" data-execution_count="52">
+<div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculating white collar count per capita </span></span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data[<span class="st">'white_collar_crime_count_per_capita'</span>] <span class="op">=</span> white_collar_crime_data[<span class="st">'white_collar_est_crime_count'</span>] <span class="op">/</span> white_collar_crime_data[<span class="st">'population'</span>]</span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.sort_values(by<span class="op">=</span><span class="st">"white_collar_crime_count_per_capita"</span>, ascending<span class="op">=</span><span class="va">False</span>, inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="52">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">GEOID</th>
+<th data-quarto-table-cell-role="th">population</th>
+<th data-quarto-table-cell-role="th">white_collar_est_crime_count</th>
+<th data-quarto-table-cell-role="th">area_km</th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">State</th>
+<th data-quarto-table-cell-role="th">white_collar_crime_count_per_capita</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">20</td>
+<td>24510</td>
+<td>569931</td>
+<td>260</td>
+<td>1.549125e+06</td>
+<td>Baltimore ci</td>
+<td>Maryland</td>
+<td>0.000456</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">0</td>
+<td>24005</td>
+<td>846161</td>
+<td>313</td>
+<td>7.956095e+05</td>
+<td>Baltimore</td>
+<td>Maryland</td>
+<td>0.000370</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">18</td>
+<td>24045</td>
+<td>104664</td>
+<td>32</td>
+<td>6.556199e+05</td>
+<td>Wicomico</td>
+<td>Maryland</td>
+<td>0.000306</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">19</td>
+<td>24003</td>
+<td>593286</td>
+<td>173</td>
+<td>1.311831e+06</td>
+<td>Anne Arundel</td>
+<td>Maryland</td>
+<td>0.000292</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>24033</td>
+<td>946971</td>
+<td>114</td>
+<td>7.803926e+05</td>
+<td>Prince George's</td>
+<td>Maryland</td>
+<td>0.000120</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-84" class="cell" data-execution_count="53">
+<div class="sourceCode cell-code" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data[<span class="st">'COUNTY'</span>].unique()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="53">
+<pre><code>array(['Baltimore ci', 'Baltimore', 'Wicomico', 'Anne Arundel',
+       "Prince George's", 'Montgomery', 'Frederick', 'Howard',
+       "Queen Anne's", 'harles', 'Washington', 'arroll', 'alvert',
+       'Harford', 'Worcester', 'Dorchester', 'Kent', 'Garrett', 'Talbot',
+       'ecil', "St. Mary's", 'aroline', 'Somerset', 'Allegany'],
+      dtype=object)</code></pre>
+</div>
+</div>
+<section id="white-collar-crime-dataset-handling-of-missing-values" class="level3">
+<h3 class="anchored" data-anchor-id="white-collar-crime-dataset-handling-of-missing-values">White Collar Crime Dataset Handling of Missing Values</h3>
+<p>The same process was utilized to print the number of missing values in the dataset using Pandas and Matplotlib</p>
+<div id="cell-87" class="cell" data-execution_count="54">
+<div class="sourceCode cell-code" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Checking for missing values </span></span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a>missing_values_in_white_collar_crime_data <span class="op">=</span> white_collar_crime_data.isnull().<span class="bu">sum</span>()</span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(missing_values_in_white_collar_crime_data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>GEOID                                  0
+population                             0
+white_collar_est_crime_count           0
+area_km                                0
+COUNTY                                 0
+State                                  0
+white_collar_crime_count_per_capita    0
+dtype: int64</code></pre>
+</div>
+</div>
+<p>The column names were placed on the x axis and the count of missing values were placed on the y axis.</p>
+<div id="cell-89" class="cell" data-execution_count="55">
+<div class="sourceCode cell-code" id="cb76"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting the number of missing values in the White Collar Crime Dataset</span></span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>missing_values_in_white_collar_crime_data.plot(kind<span class="op">=</span><span class="st">'bar'</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Missing Values in White Collar Crime Dataset'</span>)</span>
+<span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Column Names'</span>)</span>
+<span id="cb76-5"><a href="#cb76-5" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Count of Missing Values in Dataset'</span>)</span>
+<span id="cb76-6"><a href="#cb76-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-58-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>White Collar Crime Dataset Identifying Outliers</p>
+<p>The outliers were identified using the z scores for the offense values. Offense Values having a z scores greater than 3 were dropped. Using a boxplot from Seaborn library, the outliers were visualized.</p>
+<div id="cell-92" class="cell" data-execution_count="56">
+<div class="sourceCode cell-code" id="cb77"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Length of dataset with outliers : </span><span class="sc">{</span>white_collar_crime_data<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Length of dataset with outliers : 24</code></pre>
+</div>
+</div>
+<div id="cell-93" class="cell" data-execution_count="57">
+<div class="sourceCode cell-code" id="cb79"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculating the z scores of the white collar crime dataset </span></span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data_z_scores <span class="op">=</span> np.<span class="bu">abs</span>((white_collar_crime_data[<span class="st">'white_collar_est_crime_count'</span>] <span class="op">-</span> white_collar_crime_data[<span class="st">'white_collar_est_crime_count'</span>].mean()) <span class="op">/</span> white_collar_crime_data[<span class="st">'white_collar_est_crime_count'</span>].std())</span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a><span class="co"># identifying a threshold of 3 as the outlier </span></span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>maryland_crime_data_outliers <span class="op">=</span> white_collar_crime_data[(white_collar_crime_data_z_scores  <span class="op">&gt;</span> <span class="dv">3</span>)]</span>
+<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Printing the number of outliers in the dataset </span></span>
+<span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'number of outliers in the dataset: </span><span class="sc">{</span><span class="bu">len</span>(maryland_crime_data_outliers)<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>number of outliers in the dataset: 1</code></pre>
+</div>
+</div>
+<div id="cell-94" class="cell" data-execution_count="58">
+<div class="sourceCode cell-code" id="cb81"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizing outliers </span></span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>sns.boxplot(data<span class="op">=</span>white_collar_crime_data, x<span class="op">=</span><span class="st">'white_collar_est_crime_count'</span>, color<span class="op">=</span><span class="st">'lightblue'</span>)</span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Box Plot of White Collar Crime with Outliers'</span>)</span>
+<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'white_collar_est_crime_count'</span>)</span>
+<span id="cb81-6"><a href="#cb81-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-61-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-95" class="cell" data-execution_count="59">
+<div class="sourceCode cell-code" id="cb82"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dropping the outlier rows</span></span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data<span class="op">=</span> white_collar_crime_data[white_collar_crime_data_z_scores <span class="op">&lt;=</span> <span class="dv">3</span>]</span>
+<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Length of dataset without the outliers : </span><span class="sc">{</span>white_collar_crime_data<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Length of dataset without the outliers : 23</code></pre>
+</div>
+</div>
+<div id="cell-96" class="cell" data-execution_count="60">
+<div class="sourceCode cell-code" id="cb84"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizing outliers </span></span>
+<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
+<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a>sns.boxplot(data<span class="op">=</span>white_collar_crime_data, x<span class="op">=</span><span class="st">'white_collar_est_crime_count'</span>, color<span class="op">=</span><span class="st">'lightblue'</span>)</span>
+<span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Box Plot of White Collar Crime with Outliers'</span>)</span>
+<span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'white_collar_est_crime_count'</span>)</span>
+<span id="cb84-6"><a href="#cb84-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-63-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-97" class="cell" data-execution_count="61">
+<div class="sourceCode cell-code" id="cb85"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.to_csv(<span class="st">'../../data/processed-data/clean_white_collar_crime_data.csv'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="merged-uniform-crime-data-and-white-collar-crime-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="merged-uniform-crime-data-and-white-collar-crime-dataset">Merged Uniform Crime Data and White Collar Crime Dataset</h2>
+<p>The Uniform Crime Dataset and the White Collar Crime Dataset were merged for the puporse of the analysis. The two types of crimes are intended to be compared so it is important to find the commonality between the two datasets.</p>
+<div id="cell-100" class="cell" data-execution_count="62">
+<div class="sourceCode cell-code" id="cb86"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merging maryland_crime_data_offense_aggregated and white collar crime data </span></span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data <span class="op">=</span> pd.merge(maryland_crime_data_offense_aggregated, white_collar_crime_data, left_on<span class="op">=</span><span class="st">'COUNTY'</span>, right_on<span class="op">=</span><span class="st">'COUNTY'</span>, how<span class="op">=</span><span class="st">'left'</span>)</span>
+<span id="cb86-3"><a href="#cb86-3" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="62">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">gender_offense_value</th>
+<th data-quarto-table-cell-role="th">POP</th>
+<th data-quarto-table-cell-role="th">uniform_count_offense_per_capita</th>
+<th data-quarto-table-cell-role="th">GEOID</th>
+<th data-quarto-table-cell-role="th">population</th>
+<th data-quarto-table-cell-role="th">white_collar_est_crime_count</th>
+<th data-quarto-table-cell-role="th">area_km</th>
+<th data-quarto-table-cell-role="th">State</th>
+<th data-quarto-table-cell-role="th">white_collar_crime_count_per_capita</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Harford</td>
+<td>8352</td>
+<td>0</td>
+<td>0.0</td>
+<td>24025.0</td>
+<td>263867.0</td>
+<td>2.0</td>
+<td>1.512650e+06</td>
+<td>Maryland</td>
+<td>0.000008</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Dorchester</td>
+<td>7410</td>
+<td>0</td>
+<td>0.0</td>
+<td>24019.0</td>
+<td>32726.0</td>
+<td>0.0</td>
+<td>9.746902e+05</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Wicomico</td>
+<td>8390</td>
+<td>0</td>
+<td>0.0</td>
+<td>24045.0</td>
+<td>104664.0</td>
+<td>32.0</td>
+<td>6.556199e+05</td>
+<td>Maryland</td>
+<td>0.000306</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Somerset</td>
+<td>9400</td>
+<td>0</td>
+<td>0.0</td>
+<td>24039.0</td>
+<td>24546.0</td>
+<td>0.0</td>
+<td>9.951567e+05</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Queen Anne's</td>
+<td>14348</td>
+<td>0</td>
+<td>0.0</td>
+<td>24035.0</td>
+<td>51711.0</td>
+<td>1.0</td>
+<td>1.253512e+06</td>
+<td>Maryland</td>
+<td>0.000019</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>Kent</td>
+<td>3380</td>
+<td>0</td>
+<td>0.0</td>
+<td>24029.0</td>
+<td>19320.0</td>
+<td>0.0</td>
+<td>1.607444e+06</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>Howard</td>
+<td>7280</td>
+<td>0</td>
+<td>0.0</td>
+<td>24027.0</td>
+<td>335411.0</td>
+<td>21.0</td>
+<td>1.162996e+06</td>
+<td>Maryland</td>
+<td>0.000063</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>Frederick</td>
+<td>11992</td>
+<td>0</td>
+<td>0.0</td>
+<td>24021.0</td>
+<td>287079.0</td>
+<td>30.0</td>
+<td>1.040566e+06</td>
+<td>Maryland</td>
+<td>0.000105</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>Worcester</td>
+<td>11176</td>
+<td>0</td>
+<td>0.0</td>
+<td>24047.0</td>
+<td>53866.0</td>
+<td>0.0</td>
+<td>1.290954e+06</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>Charles</td>
+<td>12203</td>
+<td>0</td>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>Cecil</td>
+<td>21173</td>
+<td>0</td>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">11</td>
+<td>Calvert</td>
+<td>11971</td>
+<td>0</td>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">12</td>
+<td>Baltimore</td>
+<td>35166</td>
+<td>0</td>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">13</td>
+<td>Caroline</td>
+<td>11050</td>
+<td>22036520</td>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">14</td>
+<td>Talbot</td>
+<td>19620</td>
+<td>400437840</td>
+<td>0.0</td>
+<td>24041.0</td>
+<td>37932.0</td>
+<td>0.0</td>
+<td>8.437687e+05</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">15</td>
+<td>Anne Arundel</td>
+<td>31625</td>
+<td>688129068</td>
+<td>0.0</td>
+<td>24003.0</td>
+<td>593286.0</td>
+<td>173.0</td>
+<td>1.311831e+06</td>
+<td>Maryland</td>
+<td>0.000292</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">16</td>
+<td>Garrett</td>
+<td>10420</td>
+<td>283908900</td>
+<td>0.0</td>
+<td>24023.0</td>
+<td>28579.0</td>
+<td>0.0</td>
+<td>6.151264e+05</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">17</td>
+<td>St. Mary's</td>
+<td>31450</td>
+<td>1237209600</td>
+<td>0.0</td>
+<td>24037.0</td>
+<td>114877.0</td>
+<td>0.0</td>
+<td>1.702131e+06</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">18</td>
+<td>Washington</td>
+<td>33276</td>
+<td>1865478120</td>
+<td>0.0</td>
+<td>24043.0</td>
+<td>155590.0</td>
+<td>2.0</td>
+<td>1.106997e+06</td>
+<td>Maryland</td>
+<td>0.000013</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">19</td>
+<td>Allegany</td>
+<td>84438</td>
+<td>7405321440</td>
+<td>0.0</td>
+<td>24001.0</td>
+<td>67267.0</td>
+<td>0.0</td>
+<td>1.167727e+06</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">20</td>
+<td>Prince George's</td>
+<td>61556</td>
+<td>12018380000</td>
+<td>0.0</td>
+<td>24033.0</td>
+<td>946971.0</td>
+<td>114.0</td>
+<td>7.803926e+05</td>
+<td>Maryland</td>
+<td>0.000120</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">21</td>
+<td>Carroll</td>
+<td>5700</td>
+<td>1147252920</td>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">22</td>
+<td>Montgomery</td>
+<td>61061</td>
+<td>16325002496</td>
+<td>0.0</td>
+<td>24031.0</td>
+<td>1052521.0</td>
+<td>118.0</td>
+<td>1.022359e+06</td>
+<td>Maryland</td>
+<td>0.000112</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-101" class="cell" data-execution_count="63">
+<div class="sourceCode cell-code" id="cb87"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data.to_csv(<span class="st">'../../data/processed-data/merged_maryland_crime_data.csv'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+
+
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -302,18 +3235,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }
     return false;
   }
-  const clipboard = new window.ClipboardJS('.code-copy-button', {
-    text: function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
-        }
-      }
-      return codeEl.innerText;
-    }
-  });
-  clipboard.on('success', function(e) {
+  const onCopySuccess = function(e) {
     // button target
     const button = e.trigger;
     // don't keep focus
@@ -345,7 +3267,29 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }, 1000);
     // clear code selection
     e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
   });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
     var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
     var mailtoRegex = new RegExp(/^mailto:/);
       var filterRegex = new RegExp('/' + window.location.host + '/');
@@ -353,7 +3297,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
         return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
     }
     // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool)');
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
     for (var i=0; i<links.length; i++) {
       const link = links[i];
       if (!isInternal(link.href)) {
