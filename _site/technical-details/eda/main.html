@@ -130,8 +130,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
+    <a class="nav-link" href="../../aboutme/abouttheteam.html"> 
+<span class="menu-text">Meet the Team</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../report/report.html"> 
@@ -188,12 +188,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link active" data-scroll-target="#what-to-address">What to address</a></li>
-  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a>
+  <li><a href="#univariate-analysis" id="toc-univariate-analysis" class="nav-link active" data-scroll-target="#univariate-analysis"><strong>Univariate Analysis</strong>:</a></li>
+  <li><a href="#bivariate-and-multivariate-analysis" id="toc-bivariate-and-multivariate-analysis" class="nav-link" data-scroll-target="#bivariate-and-multivariate-analysis"><strong>Bivariate and Multivariate Analysis</strong>:</a></li>
+  <li><a href="#data-distribution-and-normalization" id="toc-data-distribution-and-normalization" class="nav-link" data-scroll-target="#data-distribution-and-normalization"><strong>Data Distribution and Normalization</strong>:</a></li>
+  <li><a href="#statistical-insights" id="toc-statistical-insights" class="nav-link" data-scroll-target="#statistical-insights"><strong>Statistical Insights</strong>:</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><strong>Conclusion</strong>:</a></li>
+  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a>
   <ul class="collapse">
   <li><a href="#uniform-crime-report-dataset" id="toc-uniform-crime-report-dataset" class="nav-link" data-scroll-target="#uniform-crime-report-dataset">Uniform Crime Report Dataset</a>
   <ul class="collapse">
-  <li><a href="#univariate-analysis" id="toc-univariate-analysis" class="nav-link" data-scroll-target="#univariate-analysis">Univariate Analysis:</a></li>
+  <li><a href="#univariate-analysis-1" id="toc-univariate-analysis-1" class="nav-link" data-scroll-target="#univariate-analysis-1">Univariate Analysis:</a></li>
   </ul></li>
   <li><a href="#bivariate-analysis" id="toc-bivariate-analysis" class="nav-link" data-scroll-target="#bivariate-analysis">Bivariate Analysis</a>
   <ul class="collapse">
@@ -201,19 +205,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#cross-tabulation" id="toc-cross-tabulation" class="nav-link" data-scroll-target="#cross-tabulation">Cross Tabulation</a></li>
   <li><a href="#feature-pairing" id="toc-feature-pairing" class="nav-link" data-scroll-target="#feature-pairing">Feature Pairing</a></li>
   </ul></li>
-  <li><a href="#data-distribution-and-normalization" id="toc-data-distribution-and-normalization" class="nav-link" data-scroll-target="#data-distribution-and-normalization">Data Distribution and Normalization</a>
+  <li><a href="#data-distribution-and-normalization-1" id="toc-data-distribution-and-normalization-1" class="nav-link" data-scroll-target="#data-distribution-and-normalization-1">Data Distribution and Normalization</a>
   <ul class="collapse">
   <li><a href="#skewness-and-kurtosis" id="toc-skewness-and-kurtosis" class="nav-link" data-scroll-target="#skewness-and-kurtosis">Skewness and Kurtosis</a></li>
   <li><a href="#normalization" id="toc-normalization" class="nav-link" data-scroll-target="#normalization">Normalization</a></li>
   </ul></li>
-  <li><a href="#statistical-insights" id="toc-statistical-insights" class="nav-link" data-scroll-target="#statistical-insights">Statistical Insights</a>
+  <li><a href="#statistical-insights-1" id="toc-statistical-insights-1" class="nav-link" data-scroll-target="#statistical-insights-1">Statistical Insights</a>
   <ul class="collapse">
   <li><a href="#t-test" id="toc-t-test" class="nav-link" data-scroll-target="#t-test">T-test</a></li>
   <li><a href="#anova" id="toc-anova" class="nav-link" data-scroll-target="#anova">Anova</a></li>
   </ul></li>
   <li><a href="#white-collar-crime-dataset" id="toc-white-collar-crime-dataset" class="nav-link" data-scroll-target="#white-collar-crime-dataset">White Collar Crime Dataset</a>
   <ul class="collapse">
-  <li><a href="#univariate-analysis-1" id="toc-univariate-analysis-1" class="nav-link" data-scroll-target="#univariate-analysis-1">Univariate Analysis</a></li>
+  <li><a href="#univariate-analysis-2" id="toc-univariate-analysis-2" class="nav-link" data-scroll-target="#univariate-analysis-2">Univariate Analysis</a></li>
   </ul></li>
   <li><a href="#bivariate-analysis-1" id="toc-bivariate-analysis-1" class="nav-link" data-scroll-target="#bivariate-analysis-1">Bivariate Analysis</a>
   <ul class="collapse">
@@ -221,12 +225,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#cross-tabulation-1" id="toc-cross-tabulation-1" class="nav-link" data-scroll-target="#cross-tabulation-1">Cross Tabulation</a></li>
   <li><a href="#feature-pairing-1" id="toc-feature-pairing-1" class="nav-link" data-scroll-target="#feature-pairing-1">Feature Pairing</a></li>
   </ul></li>
-  <li><a href="#data-distribution-and-normalization-1" id="toc-data-distribution-and-normalization-1" class="nav-link" data-scroll-target="#data-distribution-and-normalization-1">Data Distribution and Normalization</a>
+  <li><a href="#data-distribution-and-normalization-2" id="toc-data-distribution-and-normalization-2" class="nav-link" data-scroll-target="#data-distribution-and-normalization-2">Data Distribution and Normalization</a>
   <ul class="collapse">
   <li><a href="#skewness-and-kurtosis-1" id="toc-skewness-and-kurtosis-1" class="nav-link" data-scroll-target="#skewness-and-kurtosis-1">Skewness and Kurtosis</a></li>
   <li><a href="#normalization-1" id="toc-normalization-1" class="nav-link" data-scroll-target="#normalization-1">Normalization</a></li>
   </ul></li>
-  <li><a href="#statistical-insights-1" id="toc-statistical-insights-1" class="nav-link" data-scroll-target="#statistical-insights-1">Statistical Insights</a>
+  <li><a href="#statistical-insights-2" id="toc-statistical-insights-2" class="nav-link" data-scroll-target="#statistical-insights-2">Statistical Insights</a>
   <ul class="collapse">
   <li><a href="#anova-1" id="toc-anova-1" class="nav-link" data-scroll-target="#anova-1">ANOVA</a></li>
   <li><a href="#chi-square-test" id="toc-chi-square-test" class="nav-link" data-scroll-target="#chi-square-test">Chi-Square Test</a></li>
@@ -259,86 +263,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <!-- After digesting the instructions, you can delete this cell, these are assignment instructions and do not need to be included in your final submission.  -->
-<p><strong>Exploratory Data Analysis</strong></p>
+<p>The exploratory data analysis is important because it provides insight on the data of the two datasets in this study and helps highlight potential issues within the data. It helps us better understand more about the information that can be extracted by the data through the exploration of the distribution of each variable and their relationship between one another.</p>
+<p>Here is an explanation of the analysis included in this section.</p>
+<section id="univariate-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="univariate-analysis"><strong>Univariate Analysis</strong>:</h3>
 <ul>
-<li><strong>Introduction and Motivation:</strong> Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.</li>
-<li><strong>Overview of Methods:</strong> Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.</li>
-<li><strong>Code:</strong> Include the code you used to implement your workflow.</li>
-<li><strong>Summary and Interpretation of Results:</strong> Summarize your findings, interpret the results, and discuss their technical implications.</li>
-</ul>
-<section id="what-to-address" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-address">What to address</h2>
-<p>The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.</p>
-<p>The <strong>EDA (Exploratory Data Analysis)</strong> tab in your portfolio serves as a crucial foundation for your project. It provides a thorough overview of the dataset, highlights patterns, identifies potential issues, and prepares the data for further analysis. Follow these instructions to document your EDA effectively:</p>
-<p>The goal of EDA is to gain a deeper understanding of the dataset and its relevance to your project’s objectives. It involves summarizing key data characteristics, identifying patterns, anomalies, and preparing for future analysis phases.</p>
-<p>Here are suggestions for things to include on this page</p>
-<p><strong>Univariate Analysis</strong>:</p>
-<ul>
-<li><strong>Numerical Variables</strong>:
-<ul>
-<li>Provide summary statistics (mean, median, standard deviation). First, the Maryland Crime Data was the cleaned dataset from the the data cleaning step. It only contains one numerical value which was the offense value. The mean, median and standard deviation were calculated for this column.<br>
-</li>
-<li>Visualize distributions using histograms or density plots. The historgram of the offense value was plotted which shows an extreme right skew that shows values that are mostly less than 200.</li>
-</ul></li>
-<li><strong>Categorical Variables</strong>:
-<ul>
-<li>Present frequency counts and visualize distributions using bar charts or pie charts.</li>
-</ul></li>
-<li><strong>Key Insights</strong>:
-<ul>
-<li>Highlight any notable trends or patterns observed.</li>
-</ul></li>
-</ul>
-<p><strong>Bivariate and Multivariate Analysis</strong>:</p>
-<ul>
-<li><strong>Correlation Analysis</strong>:
-<ul>
-<li>Analyze relationships between numerical variables using a correlation matrix.</li>
-<li>Visualize with heatmaps or pair plots and discuss any strong correlations.</li>
-</ul></li>
-<li><strong>Crosstabulations</strong>:
-<ul>
-<li>For categorical variables, use crosstabs to explore relationships and visualize them with grouped bar plots.</li>
-</ul></li>
-<li><strong>Feature Pairings</strong>:
-<ul>
-<li>Analyze relationships between key variables, particularly those related to your target.</li>
-<li>Visualize with scatter plots, box plots, or violin plots.</li>
-</ul></li>
-</ul>
-<p><strong>Data Distribution and Normalization</strong>:</p>
-<ul>
-<li><strong>Skewness and Kurtosis</strong>:</li>
-<li>Analyze and discuss the distribution of variables.</li>
-<li>Apply transformations (e.g., log transformation) if needed for skewed data.</li>
-<li><strong>Normalization</strong>:</li>
-<li>Apply normalization or scaling techniques (e.g., min-max scaling, z-score).</li>
-<li>Document and visualize the impact of normalization.</li>
-</ul>
-<p><strong>Statistical Insights</strong>:</p>
-<ul>
-<li>Conduct basic statistical tests (e.g., T-tests, ANOVA, chi-square) to explore relationships between variables.</li>
-<li>Summarize the statistical results and their implications for your analysis.</li>
-</ul>
-<p><strong>Data Visualization and Storytelling</strong>:</p>
-<ul>
-<li><strong>Visual Summary</strong>:</li>
-<li>Present key insights using charts and visualizations (e.g., Matplotlib, Seaborn, Plotly).</li>
-<li>Ensure all visualizations are well-labeled and easy to interpret.</li>
-<li><strong>Interactive Visualizations (Optional)</strong>:</li>
-<li>Include interactive elements (e.g., Plotly, Bokeh) to allow users to explore the data further.</li>
-</ul>
-<p><strong>Conclusions and Next Steps</strong>:</p>
-<ul>
-<li><strong>Summary of EDA Findings</strong>:</li>
-<li>Highlight the main takeaways from the EDA process (key trends, patterns, data quality issues).</li>
-<li><strong>Implications for Modeling</strong>:</li>
-<li>Discuss how your EDA informs the next steps in your project (e.g., feature selection, data transformations).</li>
-<li>Outline any further data cleaning or preparation required before moving into modeling.</li>
+<li>The summary statistics of the numerical columns were provided in this section. The columns were then visualized through a histogram. The value counts of categorical variables were provided and were visualized using a histogram or a pie chart. This allowed us to determine the patterns within the two datasets.</li>
 </ul>
 </section>
-<section id="exploratory-data-analysis" class="level1">
-<h1>Exploratory Data Analysis</h1>
+<section id="bivariate-and-multivariate-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="bivariate-and-multivariate-analysis"><strong>Bivariate and Multivariate Analysis</strong>:</h3>
+<ul>
+<li>The correlation between the variables was investigated in the two datasets. The relationship between the categorical variables was then investigated using a group by and taking the sum. The variables were further paired to understand their relationship between one another.</li>
+</ul>
+</section>
+<section id="data-distribution-and-normalization" class="level3">
+<h3 class="anchored" data-anchor-id="data-distribution-and-normalization"><strong>Data Distribution and Normalization</strong>:</h3>
+<ul>
+<li>The skewness and kurtosis of the numerical variables were assessed. Based on that information, the variables were transformed using logarithm. The effect of this normalization was documented within the code.</li>
+</ul>
+</section>
+<section id="statistical-insights" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-insights"><strong>Statistical Insights</strong>:</h3>
+<ul>
+<li>Statistical tests such as T-tests, ANOVA, and chi-square were conducted to determine the relationship between the variables. They indicated if the difference between the variables was truly statistically significant.</li>
+</ul>
+</section>
+<section id="conclusion" class="level3">
+<h3 class="anchored" data-anchor-id="conclusion"><strong>Conclusion</strong>:</h3>
+<ul>
+<li>Throughout the code, the observation of the exploratory data analysis was thoroughly documented.</li>
+</ul>
+</section>
+<section id="code" class="level1">
+<h1>Code</h1>
 <p>The following libraries from Python were imported to perform exploratory data analysis for the two datasets uniform crime report and white collar crime datasets . Pandas was imported using an alias pd and was used to perform data manipulationg on both datasets. Numpy was imported using an alias np and was also used to perform data manipulation on both datasets. Matplotlib and Seaborn were imported for the purpose of data visualization</p>
 <div id="cell-3" class="cell" data-execution_count="217">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># importing the dependencies</span></span>
@@ -357,8 +315,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="uniform-crime-report-dataset" class="level2">
 <h2 class="anchored" data-anchor-id="uniform-crime-report-dataset">Uniform Crime Report Dataset</h2>
-<section id="univariate-analysis" class="level3">
-<h3 class="anchored" data-anchor-id="univariate-analysis">Univariate Analysis:</h3>
+<section id="univariate-analysis-1" class="level3">
+<h3 class="anchored" data-anchor-id="univariate-analysis-1">Univariate Analysis:</h3>
 <p>A few variables were analyzed in the univariate analysis in this section.</p>
 <div id="cell-7" class="cell" data-execution_count="42">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># reading the raw crime report dataset </span></span>
@@ -1382,8 +1340,8 @@ Worcester             NaN       60.0                                 260.0
 </section>
 </section>
 </section>
-<section id="data-distribution-and-normalization" class="level2">
-<h2 class="anchored" data-anchor-id="data-distribution-and-normalization">Data Distribution and Normalization</h2>
+<section id="data-distribution-and-normalization-1" class="level2">
+<h2 class="anchored" data-anchor-id="data-distribution-and-normalization-1">Data Distribution and Normalization</h2>
 <p>The distribution of the variables and normalization was performed as needed</p>
 <section id="skewness-and-kurtosis" class="level3">
 <h3 class="anchored" data-anchor-id="skewness-and-kurtosis">Skewness and Kurtosis</h3>
@@ -1489,8 +1447,8 @@ dtype: float64</code></pre>
 </div>
 </section>
 </section>
-<section id="statistical-insights" class="level2">
-<h2 class="anchored" data-anchor-id="statistical-insights">Statistical Insights</h2>
+<section id="statistical-insights-1" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-insights-1">Statistical Insights</h2>
 <p>The relationship between the variables was investigated using statistical insights.</p>
 <section id="t-test" class="level3">
 <h3 class="anchored" data-anchor-id="t-test">T-test</h3>
@@ -1539,8 +1497,8 @@ There is a significant difference in gender offense values across age groups.</c
 </section>
 <section id="white-collar-crime-dataset" class="level2">
 <h2 class="anchored" data-anchor-id="white-collar-crime-dataset">White Collar Crime Dataset</h2>
-<section id="univariate-analysis-1" class="level3">
-<h3 class="anchored" data-anchor-id="univariate-analysis-1">Univariate Analysis</h3>
+<section id="univariate-analysis-2" class="level3">
+<h3 class="anchored" data-anchor-id="univariate-analysis-2">Univariate Analysis</h3>
 <p>The variables were investigated for the white collar crime dataset</p>
 <div id="cell-99" class="cell" data-execution_count="127">
 <div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co"># reading the white collar Crime Dataset  </span></span>
@@ -2178,8 +2136,8 @@ Kent                 19320                            0.000000</code></pre>
 </section>
 </section>
 </section>
-<section id="data-distribution-and-normalization-1" class="level2">
-<h2 class="anchored" data-anchor-id="data-distribution-and-normalization-1">Data Distribution and Normalization</h2>
+<section id="data-distribution-and-normalization-2" class="level2">
+<h2 class="anchored" data-anchor-id="data-distribution-and-normalization-2">Data Distribution and Normalization</h2>
 <p>The distribution of the variables and normalization was performed as needed</p>
 <section id="skewness-and-kurtosis-1" class="level3">
 <h3 class="anchored" data-anchor-id="skewness-and-kurtosis-1">Skewness and Kurtosis</h3>
@@ -2285,8 +2243,8 @@ dtype: float64</code></pre>
 </div>
 </section>
 </section>
-<section id="statistical-insights-1" class="level2">
-<h2 class="anchored" data-anchor-id="statistical-insights-1">Statistical Insights</h2>
+<section id="statistical-insights-2" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-insights-2">Statistical Insights</h2>
 <p>The relationship between the variables was investigated using statistical insights.</p>
 <section id="anova-1" class="level3">
 <h3 class="anchored" data-anchor-id="anova-1">ANOVA</h3>

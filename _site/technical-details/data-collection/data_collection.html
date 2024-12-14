@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>instructions – DSAN-5000: Project</title>
+<title>data_collection – DSAN-5000: Project</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -93,8 +93,8 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
+    <a class="nav-link" href="../../aboutme/abouttheteam.html"> 
+<span class="menu-text">Meet the Team</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../report/report.html"> 
@@ -146,14 +146,8 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link active" data-scroll-target="#what-to-address">What to address</a></li>
-  </ul>
-</nav>
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -161,86 +155,91 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<p><strong>Exploratory Data Analysis</strong></p>
+<p>The data collection section is a crucial step of this project as without data, this project would not be possible. The two datasets in this were the Uniform Crime Report dataset and the White Collar Crime dataset.</p>
+<p><strong><em>Uniform Crime Reporting Program Data: Arrests by Age, Sex, and Race, United States, 2022 (ICPSR 39062)</em></strong></p>
+<p>This dataset is referred to as the Uniform Crime Report throughout this project. The data in this dataset includes arrests reported to the Federal Bureau of Investigation. It includes the age, sex, and race of the crime being reported for 44 types of offenses.</p>
+<p>This Study focused on these variables:</p>
 <ul>
-<li><strong>Introduction and Motivation:</strong> Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.</li>
-<li><strong>Overview of Methods:</strong> Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.</li>
-<li><strong>Code:</strong> Include the code you used to implement your workflow.</li>
-<li><strong>Summary and Interpretation of Results:</strong> Summarize your findings, interpret the results, and discuss their technical implications.</li>
+<li><strong>State</strong>: This study focused on the state of Maryland</li>
+<li><strong>Geographic Division of State</strong>: this is South Atlantic for Maryland</li>
+<li><strong>Surburban</strong>: it tells us whether the row is either from a suburban location or not</li>
+<li><strong>County</strong>: the state of Maryland includes 24 counties</li>
+<li><strong>Core City</strong>: Yes or No if the report is a core city</li>
+<li><strong>Agency</strong>: The agency of the report</li>
+<li><strong>Offense</strong>: There were 44 offenses in this dataset</li>
+<li><strong>Gender</strong>: Male or Female</li>
+<li><strong>Age</strong>: The age of the reported crime</li>
+<li><strong>Age group</strong>: Juvenile or Adult</li>
+<li><strong>Race</strong>: The race of the offender</li>
 </ul>
-<section id="what-to-address" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-address">What to address</h2>
-<p>The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.</p>
-<p>The <strong>EDA (Exploratory Data Analysis)</strong> tab in your portfolio serves as a crucial foundation for your project. It provides a thorough overview of the dataset, highlights patterns, identifies potential issues, and prepares the data for further analysis. Follow these instructions to document your EDA effectively:</p>
-<p>The goal of EDA is to gain a deeper understanding of the dataset and its relevance to your project’s objectives. It involves summarizing key data characteristics, identifying patterns, anomalies, and preparing for future analysis phases.</p>
-<p>Here are suggestions for things to include on this page</p>
-<p><strong>Univariate Analysis</strong>:</p>
+<p>There were other variables in this dataset that were not used, which can be found in <a href="https://www.icpsr.umich.edu/web/NACJD/studies/39062/variables">this link</a> for more information.</p>
 <ul>
-<li><strong>Numerical Variables</strong>:
-<ul>
-<li>Provide summary statistics (mean, median, standard deviation). First, the Maryland Crime Data was the cleaned dataset from the the data cleaning step. It only contains one numerical value which was the offense value. The mean, median and standard deviation were calculated for this column.<br>
-</li>
-<li>Visualize distributions using histograms or density plots. The historgram of the offense value was plotted which shows an extreme right skew that shows values that are mostly less than 200.</li>
-</ul></li>
-<li><strong>Categorical Variables</strong>:
-<ul>
-<li>Present frequency counts and visualize distributions using bar charts or pie charts.</li>
-</ul></li>
-<li><strong>Key Insights</strong>:
-<ul>
-<li>Highlight any notable trends or patterns observed.</li>
-</ul></li>
+<li><p><strong>Data Source Information</strong>:<br>
+The dataset was in the format of tab-separated values and originated from <a href="https://www.icpsr.umich.edu/web/NACJD/studies/39062/datadocumentation">this webpage</a>.</p></li>
+<li><p><strong>Data Collection Methods</strong>:<br>
+The dataset was downloaded by creating an account using a Gmail account and signing the use and terms clause.</p></li>
+<li><p><strong>Data Structure and Format</strong>:<br>
+The raw dataset included a report for the dataset, and while the actual dataset was in tsv format.</p></li>
+<li><p><strong>Linking to Data</strong>:<br>
+The dataset is saved in this folder and can be accessed through the team’s <a href="https://drive.google.com/file/d/1fP4pjzOKKyxK5X1dPN88VyXZMEXrCgHQ/view?usp=sharing">Google Drive link</a>.</p></li>
+<li><p><strong>Code and Reproducibility</strong>:<br>
+The dataset was further prepared in the data cleaning section of this study and was further explored in the exploratory data analysis of this webpage.</p></li>
+<li><p><strong>Transparency and Replicability</strong>:<br>
+Downloading this dataset and ensuring that it is named as ‘uniform_crime_report.tsv’ and placing it in the raw-data folder ensures its reproducibility.</p></li>
 </ul>
-<p><strong>Bivariate and Multivariate Analysis</strong>:</p>
+<p><strong><em>White Collar Crime Risk Zones</em></strong></p>
+<p>This dataset is referred as the White Collar Crime Data throughout this project. The data in this dataset includes white collar crime information from the Financial Regulatory Authority (FINRA). It includes the state, county, area in km, estimated crime count, crime count per capita</p>
+<p>This study focused on the following variables</p>
 <ul>
-<li><strong>Correlation Analysis</strong>:
-<ul>
-<li>Analyze relationships between numerical variables using a correlation matrix.</li>
-<li>Visualize with heatmaps or pair plots and discuss any strong correlations.</li>
-</ul></li>
-<li><strong>Crosstabulations</strong>:
-<ul>
-<li>For categorical variables, use crosstabs to explore relationships and visualize them with grouped bar plots.</li>
-</ul></li>
-<li><strong>Feature Pairings</strong>:
-<ul>
-<li>Analyze relationships between key variables, particularly those related to your target.</li>
-<li>Visualize with scatter plots, box plots, or violin plots.</li>
-</ul></li>
+<li><strong>Name</strong>: The name of the county</li>
+<li><strong>Population</strong>: The number of people living in the county</li>
+<li><strong>est_count</strong>: The estimated crime count in the county</li>
+<li><strong>choro_label</strong>: The chroropleth map</li>
+<li><strong>area_km</strong>: The area of each county in kilometer</li>
 </ul>
-<p><strong>Data Distribution and Normalization</strong>:</p>
+<p>These variables were manually created as the map of the website was inspected to gather each data points in this dataset. Thanks to Professor Jeffrey Jaccobs!</p>
 <ul>
-<li><strong>Skewness and Kurtosis</strong>:</li>
-<li>Analyze and discuss the distribution of variables.</li>
-<li>Apply transformations (e.g., log transformation) if needed for skewed data.</li>
-<li><strong>Normalization</strong>:</li>
-<li>Apply normalization or scaling techniques (e.g., min-max scaling, z-score).</li>
-<li>Document and visualize the impact of normalization.</li>
+<li><p><strong>Data Source Information</strong>:<br>
+The dataset was in the format of comma-separated values and originated from <a href="https://whitecollar.thenewinquiry.com/#dqcjqf6">this webpage</a>.</p></li>
+<li><p><strong>Data Collection Methods</strong>:<br>
+The dataset was created by the analysis of the geographical information of the White Collar Crime Risk Zones. This was done so due to the age of the website.</p></li>
+<li><p><strong>Data Structure and Format</strong>:<br>
+The raw dataset was in csv format.</p></li>
+<li><p><strong>Linking to Data</strong>:<br>
+The dataset is saved in this folder and can be accessed through the team’s <a href="https://drive.google.com/file/d/1NPcmbpGpOcRYB_U7HWbA551lGyWwnDvC/view?usp=sharing">Google Drive link</a>.</p></li>
+<li><p><strong>Code and Reproducibility</strong>:<br>
+The dataset was further prepared in the data cleaning section of this study and was further explored in the exploratory data analysis of this webpage.</p></li>
+<li><p><strong>Transparency and Replicability</strong>:<br>
+Downloading this dataset and ensuring that it is named as ‘md_wcc_county.csv’ and placing it in the raw-data folder ensures its reproducibility.</p></li>
 </ul>
-<p><strong>Statistical Insights</strong>:</p>
+<p><strong><em>GeoCoding API</em></strong></p>
+<p>This dataset was created by querying the GeoCoding API. The lattitude and longitude was collected for each county in Maryland for the purpose of plotting in the exploratory data analysis section of this dataset.</p>
+<p>This study focused on the following variables</p>
 <ul>
-<li>Conduct basic statistical tests (e.g., T-tests, ANOVA, chi-square) to explore relationships between variables.</li>
-<li>Summarize the statistical results and their implications for your analysis.</li>
+<li><p><strong>County</strong>: The name of the 24 counties in Maryland.</p></li>
+<li><p><strong>Latitude</strong>: The latitide coordinates of the county.</p></li>
+<li><p><strong>Longitude</strong>: The longitude coordinates of the county.</p></li>
+<li><p><strong>Data Source Information</strong>:<br>
+The dataset was in the format of comma-separated values which includes data from the <a href="https://console.cloud.google.com/google/maps-apis/api-list?project=caroline-d-proje-1559171427634&amp;inv=1&amp;invt=AbkHvg">Google’s GeoCoding API</a>.</p></li>
+<li><p><strong>Data Collection Methods</strong>:<br>
+The data was querried from the GeoCoding API by first creating a API Key which can be saved in a .env file. By loading the API key to the page, the API key can then be loaded and used to access the API services from Google Cloud.</p></li>
+<li><p><strong>Data Structure and Format</strong>:<br>
+The raw dataset was saved in csv format after the querry was performed.</p></li>
+<li><p><strong>Linking to Data</strong>:<br>
+The dataset is saved in this folder and can be accessed through the team’s <a href="https://drive.google.com/file/d/1gBP5RlKR3yjeQkIFLM7clMgTXpqIBkfA/view?usp=sharing">Google Drive link</a>.</p></li>
+<li><p><strong>Code and Reproducibility</strong>:<br>
+The dataset was further prepared in the data cleaning section of this study and was further explored in the exploratory data analysis of this webpage.</p></li>
+<li><p><strong>Transparency and Replicability</strong>:<br>
+Downloading this dataset and ensuring that it is named as ‘maryland_map.csv’ and placing it in the raw-data folder ensures its reproducibility.</p></li>
 </ul>
-<p><strong>Data Visualization and Storytelling</strong>:</p>
+<p><strong>References:</strong></p>
 <ul>
-<li><strong>Visual Summary</strong>:</li>
-<li>Present key insights using charts and visualizations (e.g., Matplotlib, Seaborn, Plotly).</li>
-<li>Ensure all visualizations are well-labeled and easy to interpret.</li>
-<li><strong>Interactive Visualizations (Optional)</strong>:</li>
-<li>Include interactive elements (e.g., Plotly, Bokeh) to allow users to explore the data further.</li>
-</ul>
-<p><strong>Conclusions and Next Steps</strong>:</p>
-<ul>
-<li><strong>Summary of EDA Findings</strong>:</li>
-<li>Highlight the main takeaways from the EDA process (key trends, patterns, data quality issues).</li>
-<li><strong>Implications for Modeling</strong>:</li>
-<li>Discuss how your EDA informs the next steps in your project (e.g., feature selection, data transformations).</li>
-<li>Outline any further data cleaning or preparation required before moving into modeling.</li>
+<li><p>The New Inquiry. <em>White Collar Crime</em>. Retrieved from <a href="https://whitecollar.thenewinquiry.com/">https://whitecollar.thenewinquiry.com/</a></p></li>
+<li><p>United States. Federal Bureau of Investigation. <em>Uniform Crime Reporting Program Data: Arrests by Age, Sex, and Race, United States, 2022</em>. Inter-university Consortium for Political and Social Research [distributor], 2024-07-29. Retrieved from <a href="https://doi.org/10.3886/ICPSR39062.v1">https://doi.org/10.3886/ICPSR39062.v1</a></p></li>
+<li><p>Google. <em>Geocoding API</em>. Retrieved from <a href="https://developers.google.com/maps/documentation/geocoding/start">https://developers.google.com/maps/documentation/geocoding/start</a></p></li>
 </ul>
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

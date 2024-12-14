@@ -1,16 +1,8 @@
 ---
-title: "Landing page"
+title: "A Tale of Two Crimes"
+subtitle: "Insights into Blue Collar and White Collar Offenses"
 ---
 
-**Audio instructions:**
-
-If you want, you can listen to the instructions:
-
-<audio controls><source src="audio/landing-page-instructions.mp3" type="audio/mpeg"></audio>
-
-<sup> **Source**: Text-to-speech conversion done with Amazon Polly on AWS </sup>
-
-`Note`: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website. 
 
 ## Getting Started
 

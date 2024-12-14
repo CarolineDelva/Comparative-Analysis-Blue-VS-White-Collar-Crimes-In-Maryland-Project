@@ -1,0 +1,111 @@
+The data collection section is a crucial step of this project as without data, this project would not be possible. The two datasets in this were the Uniform Crime Report dataset and the White Collar Crime dataset.
+
+***Uniform Crime Reporting Program Data: Arrests by Age, Sex, and Race, United States, 2022 (ICPSR 39062)***
+
+This dataset is referred to as the Uniform Crime Report throughout this project. The data in this dataset includes arrests reported to the Federal Bureau of Investigation. It includes the age, sex, and race of the crime being reported for 44 types of offenses.
+
+This Study focused on these variables:
+
+- **State**: This study focused on the state of Maryland
+- **Geographic Division of State**: this is South Atlantic for Maryland
+- **Surburban**: it tells us whether the row is either from a suburban location or not
+- **County**: the state of Maryland includes 24 counties
+- **Core City**: Yes or No if the report is a core city
+- **Agency**: The agency of the report
+- **Offense**: There were 44 offenses in this dataset
+- **Gender**: Male or Female
+- **Age**: The age of the reported crime
+- **Age group**: Juvenile or Adult
+- **Race**: The race of the offender
+
+There were other variables in this dataset that were not used, which can be found in [this link](https://www.icpsr.umich.edu/web/NACJD/studies/39062/variables) for more information.
+
+- **Data Source Information**:  
+  The dataset was in the format of tab-separated values and originated from [this webpage](https://www.icpsr.umich.edu/web/NACJD/studies/39062/datadocumentation).
+
+- **Data Collection Methods**:  
+  The dataset was downloaded by creating an account using a Gmail account and signing the use and terms clause.
+
+- **Data Structure and Format**:  
+  The raw dataset included a report for the dataset, and while the actual dataset was in tsv format.
+
+- **Linking to Data**:  
+  The dataset is saved in this folder and can be accessed through the team's [Google Drive link](https://drive.google.com/file/d/1fP4pjzOKKyxK5X1dPN88VyXZMEXrCgHQ/view?usp=sharing).
+
+- **Code and Reproducibility**:  
+  The dataset was further prepared in the data cleaning section of this study and was further explored in the exploratory data analysis of this webpage.
+
+- **Transparency and Replicability**:  
+ Downloading this dataset and ensuring that it is named as 'uniform_crime_report.tsv' and placing it in the raw-data folder ensures its reproducibility.
+
+
+***White Collar Crime Risk Zones***
+
+This dataset is referred as the White Collar Crime Data throughout this project. The data in this dataset includes white collar crime information from the Financial Regulatory Authority (FINRA). It includes the state, county, area in km, estimated crime count, crime count per capita 
+
+This study focused on the following variables 
+
+- **Name**: The name of the county
+- **Population**: The number of people living in the county
+- **est_count**: The estimated crime count in the county
+- **choro_label**: The chroropleth map 
+- **area_km**: The area of each county in kilometer 
+
+These variables were manually created as the map of the website was inspected to gather each data points in this dataset. Thanks to Professor Jeffrey Jaccobs! 
+
+- **Data Source Information**:  
+  The dataset was in the format of comma-separated values and originated from [this webpage](https://whitecollar.thenewinquiry.com/#dqcjqf6).
+
+- **Data Collection Methods**:  
+  The dataset was created by the analysis of the geographical information of the White Collar Crime Risk Zones. This was done so due to the age of the website.  
+
+- **Data Structure and Format**:  
+  The raw dataset was in csv format.
+
+- **Linking to Data**:  
+  The dataset is saved in this folder and can be accessed through the team's [Google Drive link](https://drive.google.com/file/d/1NPcmbpGpOcRYB_U7HWbA551lGyWwnDvC/view?usp=sharing).
+
+- **Code and Reproducibility**:  
+  The dataset was further prepared in the data cleaning section of this study and was further explored in the exploratory data analysis of this webpage.
+
+- **Transparency and Replicability**:  
+ Downloading this dataset and ensuring that it is named as 'md_wcc_county.csv' and placing it in the raw-data folder ensures its reproducibility.
+
+
+***GeoCoding API*** 
+
+This dataset was created by querying the GeoCoding API. The lattitude and longitude was collected for each county in Maryland for the purpose of plotting in the exploratory data analysis section of this dataset. 
+
+This study focused on the following variables 
+
+- **County**: The name of the 24 counties in Maryland. 
+- **Latitude**: The latitide coordinates of the county.
+- **Longitude**: The longitude coordinates of the county.
+
+- **Data Source Information**:  
+  The dataset was in the format of comma-separated values which includes data from the [Google's GeoCoding API](https://console.cloud.google.com/google/maps-apis/api-list?project=caroline-d-proje-1559171427634&inv=1&invt=AbkHvg).  
+
+- **Data Collection Methods**:  
+  The data was querried from the GeoCoding API by first creating a API Key which can be saved in a .env file. By loading the API key to the page, the API key can then be loaded and used to access the API services from Google Cloud. 
+
+- **Data Structure and Format**:  
+  The raw dataset was saved in csv format after the querry was performed.
+
+- **Linking to Data**:  
+  The dataset is saved in this folder and can be accessed through the team's [Google Drive link](https://drive.google.com/file/d/1gBP5RlKR3yjeQkIFLM7clMgTXpqIBkfA/view?usp=sharing).
+
+- **Code and Reproducibility**:  
+  The dataset was further prepared in the data cleaning section of this study and was further explored in the exploratory data analysis of this webpage.
+
+- **Transparency and Replicability**:  
+ Downloading this dataset and ensuring that it is named as 'maryland_map.csv' and placing it in the raw-data folder ensures its reproducibility.
+
+
+**References:**
+
+- The New Inquiry. *White Collar Crime*. Retrieved from [https://whitecollar.thenewinquiry.com/](https://whitecollar.thenewinquiry.com/)
+
+- United States. Federal Bureau of Investigation. *Uniform Crime Reporting Program Data: Arrests by Age, Sex, and Race, United States, 2022*. Inter-university Consortium for Political and Social Research [distributor], 2024-07-29. Retrieved from [https://doi.org/10.3886/ICPSR39062.v1](https://doi.org/10.3886/ICPSR39062.v1)
+
+- Google. *Geocoding API*. Retrieved from [https://developers.google.com/maps/documentation/geocoding/start](https://developers.google.com/maps/documentation/geocoding/start)
+

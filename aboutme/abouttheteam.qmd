@@ -1,0 +1,63 @@
+---
+title: "Data Scientists on Deck"
+
+---
+
+:::: {.grid}
+::: {.g-col-6}
+![Caroline-Photo](../assets/caroline-photo.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+:::
+::: {.g-col-6}
+
+***Caroline Delva***
+
+Caroline Delva is a data scientist currently pursuing a Master’s degree in Data Science and Analytics at Georgetown University. She also holds a Bachelor of Arts in Psychology from Skidmore College and a Data Analytics Certificate from Columbia Engineering. She has about 3 years of professional expereriences in companies like Genworth Financials, SUZY INC., and Thomson Reuters Special Services, where she has provided stakeholders with data-driven strategies and has developed strong skills in data analytics and programming. She is particularly passionate about natural language processing (NLP) and deep learning. Caroline is currently a Digital Learning & AI Support Graduate Associate at CNDLS, where she develops and implements custom OpenAI LLM-based assistants and data science applications to guide the integration of AI tools into course material creation, research, and the development of workshop materials on AI usage in academia. 
+:::
+::::
+
+
+
+<hr style="border: 0; height: 1px; background: #ddd; margin: 20px 0;">
+
+
+:::: {.grid}
+::: {.g-col-6}
+![Melissa-Photo](../assets/MelissaLima_Headshot.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+:::
+::: {.g-col-6}
+
+***Melissa Lima***
+
+Melissa Lima is currently a first year DSAN student. She is from Prince George’s County, Maryland and a University of Maryland Alum. Her background is in Information Science and Criminology. She desires to learn more about data science and technical methods for statistical learning that has lead her to the DSAN program. On a personal note, she enjoys staying active and connecting with family and friends on her free time whether that is getting a bite to eat or going for a run.
+:::
+::::
+
+<h2>Data Science and Analytics Master's Program Project</h2>
+
+![](../assets/gu-logo.png){fig-align="center" style="border-radius: 10px;" width="50%"}
+
+
+During their time at DSAN, the members of the team have completed the following projects for their Data Science Course denoted as DSAN 5000: 
+
+**Image Processing and Quarto Website Deployment"**
+
+This project processed images and deployed a quarto website to Georgetown domain. In this project, transformation such as resizing, grayscale conversion, and rotation were applied and these transformations were reported to a quarto website. The project was formated as a Python package to ensure reprodicibility and imports.  
+
+**Data Tidying and Analysis in R and Python"**
+
+This project focused on tidying a list of datasets using both R and Python. The assignment involved cleaning and organizing multiple datasets such as `loans.csv` and `district.csv` so that the they were tidy. The final result was the creation of an analytical dataset that can be used for further analysis. 
+
+
+**SerpAPI Querying, Data Cleaning with OpenAI, EDA, and Automated Resume Generation**
+
+This project included querying the SerpAPI for job descriptions and using OpenAI API for the automation of data cleaning tasks and more. It also included perfoming exploratory data analysis on the the cleaned dataset. Finally, the project included the automation of cover letter and resume creation using OpenAI API text generation model. 
+
+
+**Topic Modeling and Word Embeddings on NYT Articles**
+
+This project performed the topic modeling and word embeddings to a corpus of 1529 New York Times articles. The first part of the project involved using topic models to classify the articles into five sections and analyzing the results to identify any discrepancies with the original classifications. The second section of the project focused on utilizing word embeddings to analyze linguistic patterns of the corpus.
+
+
+
+
+

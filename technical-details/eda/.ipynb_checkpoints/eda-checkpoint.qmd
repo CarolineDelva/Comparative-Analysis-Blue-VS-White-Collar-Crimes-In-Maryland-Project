@@ -1,0 +1,24 @@
+The exploratory data analysis is important because it provides insight on the data of the two datasets in this study and helps highlight potential issues within the data. It helps us better understand more about the information that can be extracted by the data through the exploration of the distribution of each variable and their relationship between one another.
+
+Here is an explanation of the analysis included in this section.
+
+### **Univariate Analysis**:
+
+- The summary statistics of the numerical columns were provided in this section. The columns were then visualized through a histogram. The value counts of categorical variables were provided and were visualized using a histogram or a pie chart. This allowed us to determine the patterns within the two datasets.
+
+### **Bivariate and Multivariate Analysis**:
+
+- The correlation between the variables was investigated in the two datasets. The relationship between the categorical variables was then investigated using a group by and taking the sum. The variables were further paired to understand their relationship between one another.
+
+### **Data Distribution and Normalization**:
+
+- The skewness and kurtosis of the numerical variables were assessed. Based on that information, the variables were transformed using logarithm. The effect of this normalization was documented within the code.
+
+### **Statistical Insights**:
+
+- Statistical tests such as T-tests, ANOVA, and chi-square were conducted to determine the relationship between the variables. They indicated if the difference between the variables was truly statistically significant.
+
+### **Conclusion**:
+
+- Throughout the code, the observation of the exploratory data analysis was thoroughly documented.
+
