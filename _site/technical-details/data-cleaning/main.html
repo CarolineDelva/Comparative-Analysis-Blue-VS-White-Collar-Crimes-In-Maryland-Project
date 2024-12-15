@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.5.54">
+<meta name="generator" content="quarto-1.5.55">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -2816,10 +2816,15 @@ dtype: int64</code></pre>
 <section id="merged-uniform-crime-data-and-white-collar-crime-dataset" class="level2">
 <h2 class="anchored" data-anchor-id="merged-uniform-crime-data-and-white-collar-crime-dataset">Merged Uniform Crime Data and White Collar Crime Dataset</h2>
 <p>The Uniform Crime Dataset and the White Collar Crime Dataset were merged for the puporse of the analysis. The two types of crimes are intended to be compared so it is important to find the commonality between the two datasets.</p>
-<div id="cell-99" class="cell" data-execution_count="62">
+<div id="cell-99" class="cell">
 <div class="sourceCode cell-code" id="cb84"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merging maryland_crime_data_offense_aggregated and white collar crime data </span></span>
-<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data <span class="op">=</span> pd.merge(maryland_crime_data_offense_aggregated, white_collar_crime_data, left_on<span class="op">=</span><span class="st">'COUNTY'</span>, right_on<span class="op">=</span><span class="st">'COUNTY'</span>, how<span class="op">=</span><span class="st">'left'</span>)</span>
-<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data <span class="op">=</span> pd.merge(maryland_crime_data_offense_aggregated, white_collar_crime_data, left_on<span class="op">=</span><span class="st">'COUNTY'</span>, right_on<span class="op">=</span><span class="st">'COUNTY'</span>, how<span class="op">=</span><span class="st">'right'</span>)</span>
+<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-100" class="cell">
+<div class="sourceCode cell-code" id="cb85"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merging maryland_crime_data_offense_aggregated and white collar crime data </span></span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data <span class="op">=</span> pd.merge(maryland_crime_data_offense_aggregated, white_collar_crime_data, left_on<span class="op">=</span><span class="st">'COUNTY'</span>, right_on<span class="op">=</span><span class="st">'COUNTY'</span>, how<span class="op">=</span><span class="st">'left'</span>)</span>
+<span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="62">
 <div>
 
@@ -3146,8 +3151,8 @@ dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="cell-100" class="cell" data-execution_count="63">
-<div class="sourceCode cell-code" id="cb85"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data.to_csv(<span class="st">'../../data/processed-data/merged_maryland_crime_data.csv'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-101" class="cell" data-execution_count="63">
+<div class="sourceCode cell-code" id="cb86"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data.to_csv(<span class="st">'../../data/processed-data/merged_maryland_crime_data.csv'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 
