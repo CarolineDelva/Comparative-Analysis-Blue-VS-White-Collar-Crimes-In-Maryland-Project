@@ -1,0 +1,73 @@
+body {
+  background-color: #001f3f; 
+  color: white;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+header, footer {
+  background-color: #001f3f;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+
+.navbar {
+  background-color: #001f3f;
+  border: none;
+}
+
+.navbar a {
+  color: white; 
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+}
+
+.navbar a:hover {
+  background-color: #001f3f; 
+  color: #ffaa00; 
+}
+
+.navbar .dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.navbar .dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #001f3f; /* Ensure the background of the dropdown is dark blue */
+  min-width: 160px;
+  z-index: 1;
+  border: 1px solid #001f3f;
+}
+
+.navbar .dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.navbar .dropdown-content a {
+  color: white; /* White text for the dropdown items */
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  background-color: #001f3f; /* Ensure the background of each dropdown item is dark blue */
+}
+
+.navbar .dropdown-content a:hover {
+  background-color: #001f3f; /* Keep dark blue background when hovering over the items */
+  color: #ffaa00; /* Change the color of text to yellow when hovered */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff;
+}
+
+a {
+  color: #00aaff;
+}
+
+a:hover {
+  color: #ffaa00;
+}

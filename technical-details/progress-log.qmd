@@ -12,9 +12,9 @@ If you are working as a team, at the end, you can duplicate the project and add 
 * [ ] write a technical methods sections for K-means
 * [ ] write a technical methods sections for PCA
 
-... etc 
 
-## Member-1:
+
+## Caroline Delva:
 
 Provide their name, a link to their "About Me" page.
 
@@ -33,7 +33,7 @@ Also, describe a log of their project roles.
 * [x] Do a first draft of the project landing page 
 
 
-## Member-2
+## Melissa Lima
 
 Provide their name, a link to their "About Me" page.
 

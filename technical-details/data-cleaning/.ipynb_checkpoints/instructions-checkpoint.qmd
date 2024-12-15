@@ -1,3 +1,9 @@
+---
+format:
+    html: 
+        code-fold: false
+        self-contained: false
+---
 This section is a crucial step of the project because the datasets are prepared for analysis and modeling. This project includes two datasets the Uniform Crime Report and White Collar Dateset. The Uniform Crime Report dataset contains arrest records of crimes of different types while the White Collar Crime Dataset. Although this phase is complete as of now but the data cleaning phase may be revited as the project evolves to address various analytical needs. 
 
 **Data Formatting and Filtering**:
