@@ -1,0 +1,95 @@
+body {
+  background-color: #001f3f; 
+  color: white;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+header, footer {
+  background-color: #001f3f;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+
+.navbar {
+  background-color: #001f3f;
+  border: none;
+}
+
+.navbar a {
+  color: white; 
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+}
+
+.navbar a:hover {
+  background-color: #001f3f; 
+  color: #ffaa00; 
+}
+
+.navbar .dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.navbar .dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #001f3f; 
+  min-width: 160px;
+  z-index: 1;
+  border: 1px solid #001f3f;
+}
+
+.navbar .dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.navbar .dropdown-content a {
+  color: white; 
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  background-color: #001f3f; 
+}
+
+.navbar .dropdown-content a:hover {
+  background-color: #001f3f; 
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff;
+}
+
+a {
+  color: #00aaff;
+}
+
+a:hover {
+  color: #ffaa00;
+}
+
+.key-findings {
+  background-color: white;
+  color: #001f3f; 
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+.key-findings h3 {
+  color: #001f3f; 
+}
+
+.key-findings li {
+  color: #001f3f;
+}
+
+.key-findings a {
+  color: #001f3f;
+  text-decoration: underline;
+}
