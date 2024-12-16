@@ -1,5 +1,4 @@
 
-
 ---
 title: "A Tale of Two Crimes"
 subtitle: "Insights into Blue Collar and White Collar Offenses"
@@ -17,71 +16,156 @@ output:
     bibliography: true
 ---
 
-<p align="center">Report</p>
-
-*Introduction*
-
-The judicial system is an important part of the 
 
 
-## Guidelines for Creating a Good Narrative
+# Introduction
 
-- **Clear Purpose**: Define the core message or objective early on.
-- **Know Your Audience**: Adjust language, tone, and detail based on the audience’s understanding.
-- **Strong Opening**: Start with a hook that sets context and stakes.
-- **Logical Flow**: Structure with a clear beginning, middle, and end.
-- **Key Insights**: Highlight the most important points; avoid unnecessary details or jargon.
-- **Data Support**: Use data to enhance the narrative without overwhelming.
-- **Visuals**: Incorporate charts to simplify ideas and engage the audience.
-- **Actionable Takeaways**: Conclude with recommendations or next steps.
-- **Authenticity**: Use storytelling to make the content engaging and relatable.
-- **Revise**: Edit for clarity and impact, removing unnecessary content.
-  
-## Report Content
+Imagine a world where everyone receives equal treatment, a world where the criminal justice system is impartial to all offenders, regardless of race, gender, or even the nature of their crimes. Unfortunately, our society has not yet achieved such ideal treatment of defendants. Unequal treatment persists in the court system so exploring these disparities is crucial because they affect countless lives. Implicit biases among jurors, police, and society as a whole significantly impact offenders in a positive and negative way. This study, titled *"The Tale of Two Crimes: Insights into Blue-Collar and White-Collar Offenses,"* seeks to explore whether race, gender, or the type of crime typology affects the treatment of offenders in cases involving white-collar and blue-collar crimes.
 
-These are just examples, you can use any structure that is suitable for your project.
+# Race in the Criminal Justice System
 
-### Case-1: Academic-Oriented Projects
+One significant factor in court cases is the race of the offender, the victim, and the jury members or judge, which can impact a defendant’s sentencing. The race-congruency effect explains that jurors judge defendants more harshly when the crime stereotypically matches the defendant's race (Jones & Kaplan, 2003). For example, Black defendants are judged more harshly for crimes that are stereotypically associated with Black people.
 
-- **Introduction**: Provide an accessible overview and explain the motivation and importance of the research.
-   *Example*: "This study explores how climate change affects local ecosystems, vital for wildlife conservation."
-- **Objective**: Clearly define the research goal and relate it to real-world challenges.
-   *Example*: "We aim to analyze the effects of air pollution on public health in urban areas."
-- **Key Findings**: Present insights without technical terms, focusing on the impact.
-   *Example*: "Air pollution increases the risk of respiratory diseases by 20%."
+Examining the broader effects of race, Rector and Bagby (1995) concluded:
+
+> "The results indicated a significant interaction: a 2 (defendant race) × 2 (victim race) × 2 (judicial instructions) interaction, with interracial rape generating longer sentence recommendations in the presence of judicial instructions, and intraracial rape eliciting longer sentence allotment in the absence of judicial instructions."
+
+This finding underscores that sentencing disparities are not solely based on the race of the defendant but also on the race of all involved parties. The concept of in-group and out-group is important in this case. *In-group* signifies the concept of belonging to the same group as someone else based on demographic characteristics such as race, gender, age, socioeconomic class, or more, whereas *out-group* signifies not belonging to the same group based on those demographics. As it has been argued, this concept manifests itself among the members of the court, the defendant, and the victim.
+
+Sommers (2007) identifies several reasons for the in-group and out-group effects observed during sentencing, including:
+
+> "inadmissible incriminating evidence, inflammatory pretrial publicity, the absence of racially charged issues at trial, the lack of judicial instructions to avoid prejudice, the type of crime (blue-collar vs. white-collar), and ambiguous trial evidence."
+
+Based on these reasons, the in-group and out-group dynamics intensify during the sentencing of the defendant.
+
+# Gender in the Criminal Justice System
+
+Another critical factor in the criminal justice system is how gender affects the treatment of defendants in court. Research often suggests that female defendants receive more lenient treatment compared to male defendants (Mazzella & Feingold, 1994). The effect of gender on the treatment of defendants in court is important because, regardless of someone’s gender, they should receive equal treatment in the criminal justice system.
+
+DeSantis and Kayson (1997) provided further evidence that female defendants generally receive lighter sentences compared to male defendants. This disparity creates an issue in our society because female defendants who commit violent crimes may not be properly punished which puts their victims at risk.
+
+Just as with race, the concept of in-group and out-group plays a role in the relationship between all parties involved in the criminal justice system. However, this concept is not as straightforward when it comes to gender. For example, male judges tend to sentence female white-collar offenders more leniently than male offenders (Van Slyke & Bales, 2012). Conversely, male defendants face harsher sentencing regardless of the judge’s gender.
+
+Interestingly, it was found that female offenders receive more lenient treatment for blue-collar crimes than for white-collar crimes (Van Slyke & Bales, 2012). This finding challenges the assumption that female defendants always receive more lenient treatment compared to their male counterparts. Regardless of gender, defendants should expect equal treatment in court. Sentences should not fluctuate based on the gender of the judges or the defendants.
+
+# Level of Attractiveness in the Criminal Justice System
+
+As frequently observed on social media, the level of attractiveness of a defendant dramatically influences how they are perceived by others. The attractiveness of a defendant may cause others to overlook the severity of the crime they are accused of.
+
+Studies support that the level of attractiveness significantly influences how defendants are treated in the criminal justice system. Research shows that attractive defendants often receive lighter sentences for the same crimes compared to less attractive defendants (Patry, 2008). Importantly, Mazzella and Feingold (1994) provide evidence that the effect of a defendant's attractiveness spans across various types of crimes. For instance, the *attractiveness leniency effect* was observed for burglary but not for swindle, and only when the defendant was American (Wuensch et al., 1993).
+
+# Type of Crime: White-Collar vs. Blue-Collar Crimes
+
+This study aims to explore the differential treatment between white-collar and blue-collar crimes. White-collar crimes are typically nonviolent and financial in nature, such as fraud or embezzlement, whereas blue-collar crimes may involve violence, such as battery or driving under the influence.
+
+Jacob Tub (2017) offers critical reasons for the differing treatment of these crimes. First:
+
+> "White-collar crime is less likely to be reported than street crime," because victims either do not see themselves as victims or do not understand the complexity of the crime.
+
+Additionally:
+
+> "White-collar criminals do not see themselves as criminals," which influences how these crimes are perceived societally.
+
+The study highlights that the punishment for white-collar crimes is often less severe than for blue-collar crimes because white-collar crimes are harder to detect. However, both types of crimes should be treated with equal seriousness since victims are impacted in both cases.
+
+To address this disparity, Clifton et al. (2015) introduced the White-Collar Crime Early Warning System (WCCEWS), a predictive model powered by random forests that identifies white-collar crimes with 90.12% accuracy. Tools like this can help equalize the treatment of white-collar and blue-collar crimes.
+
+# Objective
+
+As demonstrated, many factors—such as race, gender, the attractiveness of the defendant, and the type of crime—affect how defendants are treated differently in the criminal justice system. These differences often manifest in sentencing severity or judicial leniency.
+
+This study aims to analyze the arrest records of blue-collar crimes as reported by the Federal Bureau of Investigation (FBI) through the *Uniform Crime Reporting Program Data: Arrests by Age, Sex, and Race, United States, 2022 (ICPSR 39062)*. Extensive data exploration will help further understand factors such as race, gender, age in the state of Maryland.
+
+Additionally, the study explores factors related to blue-collar crimes which includes crime count per capita, to further understand white-collar crime risks. Most importantly, supervised and unsupervised learning techniques are employed to examine disparities between blue-collar and white-collar crimes.
+
+In sum, this research hypothesizes disparities in race and gender in blue-collar crime reporting, as well as differences in crime prevalence and location for white-collar and blue-collar crimes. The findings aim to support criminal justice reform and help create a world where defendants are treated equally, regardless of demographic background or crime type.
+
+# Key Findings 
+
+## Uniform Crime Report Findings
+
+### Race in Blue Collar Crimes
+
+![](../assets/race-bluecollar.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+
+The distribution of the races of the arrests for blue-collar crimes was investigated. It indicated that more arrests were reported for males compared to females. A one-way ANOVA test was conducted, yielding the following results:
+
+- **F-statistic:** 6916.17  
+- **P-value:** < 0.001  
+
+These results indicated a significant difference in offense values by race across age groups.
+
+
+### Gender in Blue Collar Crimes  
+
+![](../assets/gender-bluecollar.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+
+The gender distribution of arrests for blue-collar crimes was analyzed, revealing that more arrests were reported for males than for females. The dataset included **127,814 females** and **384,623 males**.
+
+A t-test was conducted, yielding the following results:  
+
+- **T-statistic:** 72.81  
+- **P-value:** < 0.001  
+
+These findings indicated that the difference in offense values between male and female genders is statistically significant.
+
+
+### Age in Blue Collar Crimes 
+
+![](../assets/age-blue collar.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+
+The offense values for blue-collar crimes were analyzed across different age groups.  
+
+ANOVA Results:  
+- **F-statistic:** 1217.69  
+- **P-value:** < 0.001  
+
+These results indicated a statistically significant difference in offense values across age groups.
+
+### Location in Blue Collar Crimes 
+
+![](../assets/location.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+
+The offense values for blue-collar crimes were analyzed across different counties.  
+
+ANOVA Results:  
+- **F-statistic:** 1217.69  
+- **P-value:** < 0.001  
+
+These results indicated a statistically significant difference in offense values across counties.
+
+
+
+
+## White Collar Crime Findings 
+
+![](../assets/counties-white collar.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+
+
+![](../assets/location-white-collar.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+
+
+
+![](../assets/location-whitecollar.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+
+
+
+
 - **Methodology Overview**: Briefly explain relevant methods.
    *Example*: "We analyzed air quality data from 50 cities and surveyed 10,000 residents."
+
 - **Visualizations**: Use simple graphs and infographics to convey findings.
    *Example*: A map showing pollution levels and a bar chart of health risks.
+
 - **Societal Implications**: Highlight the broader impact.
    *Example*: "This study highlights the need for better air quality policies."
 - **Call to Action**: Offer recommendations based on findings.
    *Example*: "We recommend city planners invest in green spaces."
 - **Conclusion**: Recap the main findings and societal impact.
-   *Example*: "Understanding pollution's health impacts will help create healthier cities."
+   *Example*: "Understanding pollution's health impacts will help create healthier cities.
 
-### Case-2: Business-Oriented Projects
 
-- **Executive Summary**: Summarize key findings and their relevance to business goals.
-   *Example*: "This report predicts customer churn and offers strategies to reduce churn by 15%."
-- **Objective**: Define the problem or question addressed.
-   *Example*: "This project aims to identify the drivers of customer churn."
-- **Key Insights**: Present the most important, actionable insights.
-   *Example*: "Customers who interact with support twice within 30 days are 25% less likely to churn."
-- **Visualizations**: Use clear graphs to convey key insights.
-   *Example*: A bar chart showing churn likelihood based on engagement.
-- **Business Implications**: Explain how findings impact business outcomes and offer specific recommendations.
-   *Example*: "Focus retention efforts on low-engagement customers."
-- **Recommendations**: Provide clear, actionable steps with projections.
-   *Example*: "Implement an automated retention campaign, reducing churn by 10%."
-- **Conclusion**: Summarize findings and suggest next steps.
-   *Example*: "Addressing churn drivers can reduce loss and improve profitability."
-- **Appendix** (Optional): Additional charts or explanations for further insights.
 
-## Final Tips
 
-- **Simplicity**: Avoid jargon; focus on business-relevant insights.
-- **Visual Focus**: Prioritize charts and graphs over dense text.
-- **Emphasize Impact**: Always link data insights to business outcomes.
 
 # References
