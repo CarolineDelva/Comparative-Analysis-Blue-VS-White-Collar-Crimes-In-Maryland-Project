@@ -20,17 +20,17 @@ output:
 
 # Introduction
 
-Imagine a world where everyone receives equal treatment, a world where the criminal justice system is impartial to all offenders, regardless of race, gender, or even the nature of their crimes. Unfortunately, our society has not yet achieved such ideal treatment of defendants. Unequal treatment persists in the court system, and exploring these disparities is crucial because they affect countless lives. Implicit biases among jurors, police, and society as a whole significantly impact offenders. This study, titled *"The Tale of Two Crimes: Insights into Blue-Collar and White-Collar Offenses,"* seeks to explore whether race, gender, or crime typology affects the treatment of offenders in cases involving white-collar and blue-collar crimes.
+Imagine a world where everyone receives equal treatment, a world where the criminal justice system is impartial to all offenders, regardless of race, gender, or even the nature of their crimes. Unfortunately, our society has not yet achieved such ideal treatment of defendants. Unequal treatment persists in the court system so exploring these disparities is crucial because they affect countless lives. Implicit biases among jurors, police, and society as a whole significantly impact offenders in a positive and negative way. This study, titled *"The Tale of Two Crimes: Insights into Blue-Collar and White-Collar Offenses,"* seeks to explore whether race, gender, or the type of crime typology affects the treatment of offenders in cases involving white-collar and blue-collar crimes.
 
 # Race in the Criminal Justice System
 
-One significant factor in court cases is the race of the offender, the victim, and the jury members, as these can impact a defendant’s sentencing. The race-congruency effect explains that jurors judge defendants more harshly when the crime stereotypically matches the defendant's race (Jones & Kaplan, 2003). For example, Black defendants are judged more harshly for crimes that are stereotypically associated with Black people.
+One significant factor in court cases is the race of the offender, the victim, and the jury members or judge, which can impact a defendant’s sentencing. The race-congruency effect explains that jurors judge defendants more harshly when the crime stereotypically matches the defendant's race (Jones & Kaplan, 2003). For example, Black defendants are judged more harshly for crimes that are stereotypically associated with Black people.
 
 Examining the broader effects of race, Rector and Bagby (1995) concluded:
 
 > "The results indicated a significant interaction: a 2 (defendant race) × 2 (victim race) × 2 (judicial instructions) interaction, with interracial rape generating longer sentence recommendations in the presence of judicial instructions, and intraracial rape eliciting longer sentence allotment in the absence of judicial instructions."
 
-This finding underscores that sentencing disparities are not solely based on the race of the defendant but also on the race of all involved parties. The concept of in-group and out-group is important. *In-group* signifies the concept of belonging to the same group as someone else based on demographic characteristics such as race, gender, age, socioeconomic class, or more, whereas *out-group* signifies not belonging to the same group based on those demographics. This concept manifests itself among the members of the court, the defendant, and the victim.
+This finding underscores that sentencing disparities are not solely based on the race of the defendant but also on the race of all involved parties. The concept of in-group and out-group is important in this case. *In-group* signifies the concept of belonging to the same group as someone else based on demographic characteristics such as race, gender, age, socioeconomic class, or more, whereas *out-group* signifies not belonging to the same group based on those demographics. As it has been argued, this concept manifests itself among the members of the court, the defendant, and the victim.
 
 Sommers (2007) identifies several reasons for the in-group and out-group effects observed during sentencing, including:
 
@@ -42,7 +42,7 @@ Based on these reasons, the in-group and out-group dynamics intensify during the
 
 Another critical factor in the criminal justice system is how gender affects the treatment of defendants in court. Research often suggests that female defendants receive more lenient treatment compared to male defendants (Mazzella & Feingold, 1994). The effect of gender on the treatment of defendants in court is important because, regardless of someone’s gender, they should receive equal treatment in the criminal justice system.
 
-DeSantis and Kayson (1997) provided further evidence that female defendants generally receive lighter sentences compared to male defendants. This disparity creates an issue in our society because female defendants who commit violent crimes may not be properly punished, putting their victims at risk.
+DeSantis and Kayson (1997) provided further evidence that female defendants generally receive lighter sentences compared to male defendants. This disparity creates an issue in our society because female defendants who commit violent crimes may not be properly punished which puts their victims at risk.
 
 Just as with race, the concept of in-group and out-group plays a role in the relationship between all parties involved in the criminal justice system. However, this concept is not as straightforward when it comes to gender. For example, male judges tend to sentence female white-collar offenders more leniently than male offenders (Van Slyke & Bales, 2012). Conversely, male defendants face harsher sentencing regardless of the judge’s gender.
 
@@ -72,11 +72,11 @@ To address this disparity, Clifton et al. (2015) introduced the White-Collar Cri
 
 # Objective
 
-As demonstrated, many factors—such as race, gender, the attractiveness of the defendant, and the type of crime—affect how defendants are treated in the criminal justice system. These differences often manifest in sentencing severity or judicial leniency.
+As demonstrated, many factors—such as race, gender, the attractiveness of the defendant, and the type of crime—affect how defendants are treated differently in the criminal justice system. These differences often manifest in sentencing severity or judicial leniency.
 
-This study aims to analyze the arrest records of blue-collar crimes as reported by the Federal Bureau of Investigation (FBI) through the *Uniform Crime Reporting Program Data: Arrests by Age, Sex, and Race, United States, 2022 (ICPSR 39062)*. Extensive data exploration will help further understand factors such as race, gender, and age.
+This study aims to analyze the arrest records of blue-collar crimes as reported by the Federal Bureau of Investigation (FBI) through the *Uniform Crime Reporting Program Data: Arrests by Age, Sex, and Race, United States, 2022 (ICPSR 39062)*. Extensive data exploration will help further understand factors such as race, gender, age in the state of Maryland.
 
-Additionally, the study explores factors related to blue-collar crimes, including crime count per capita, to further understand white-collar crime risks. Most importantly, supervised and unsupervised learning techniques are employed to examine disparities between blue-collar and white-collar crimes.
+Additionally, the study explores factors related to blue-collar crimes which includes crime count per capita, to further understand white-collar crime risks. Most importantly, supervised and unsupervised learning techniques are employed to examine disparities between blue-collar and white-collar crimes.
 
 In sum, this research hypothesizes disparities in race and gender in blue-collar crime reporting, as well as differences in crime prevalence and location for white-collar and blue-collar crimes. The findings aim to support criminal justice reform and help create a world where defendants are treated equally, regardless of demographic background or crime type.
 
@@ -93,7 +93,7 @@ The distribution of the races of the arrests for blue-collar crimes was investig
 - **F-statistic:** 6916.17  
 - **P-value:** < 0.001  
 
-These results indicate a significant difference in offense values by race across age groups.
+These results indicated a significant difference in offense values by race across age groups.
 
 
 ### Gender in Blue Collar Crimes  
@@ -107,7 +107,7 @@ A t-test was conducted, yielding the following results:
 - **T-statistic:** 72.81  
 - **P-value:** < 0.001  
 
-These findings indicate that the difference in offense values between male and female genders is statistically significant.
+These findings indicated that the difference in offense values between male and female genders is statistically significant.
 
 
 ### Age in Blue Collar Crimes 
@@ -120,7 +120,7 @@ ANOVA Results:
 - **F-statistic:** 1217.69  
 - **P-value:** < 0.001  
 
-These results indicate a statistically significant difference in offense values across age groups.
+These results indicated a statistically significant difference in offense values across age groups.
 
 ### Location in Blue Collar Crimes 
 
@@ -132,7 +132,7 @@ ANOVA Results:
 - **F-statistic:** 1217.69  
 - **P-value:** < 0.001  
 
-These results indicate a statistically significant difference in offense values across counties.
+These results indicated a statistically significant difference in offense values across counties.
 
 
 

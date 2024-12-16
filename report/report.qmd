@@ -93,7 +93,7 @@ The distribution of the races of the arrests for blue-collar crimes was investig
 - **F-statistic:** 6916.17  
 - **P-value:** < 0.001  
 
-These results indicate a significant difference in offense values by race across age groups.
+These results indicated a significant difference in offense values by race across age groups.
 
 
 ### Gender in Blue Collar Crimes  
@@ -107,7 +107,7 @@ A t-test was conducted, yielding the following results:
 - **T-statistic:** 72.81  
 - **P-value:** < 0.001  
 
-These findings indicate that the difference in offense values between male and female genders is statistically significant.
+These findings indicated that the difference in offense values between male and female genders is statistically significant.
 
 
 ### Age in Blue Collar Crimes 
@@ -120,7 +120,7 @@ ANOVA Results:
 - **F-statistic:** 1217.69  
 - **P-value:** < 0.001  
 
-These results indicate a statistically significant difference in offense values across age groups.
+These results indicated a statistically significant difference in offense values across age groups.
 
 ### Location in Blue Collar Crimes 
 
@@ -132,7 +132,7 @@ ANOVA Results:
 - **F-statistic:** 1217.69  
 - **P-value:** < 0.001  
 
-These results indicate a statistically significant difference in offense values across counties.
+These results indicated a statistically significant difference in offense values across counties.
 
 
 
