@@ -1108,7 +1108,7 @@ The authors conclude that crime stereotypes can significantly influence memory a
 
 ---
 
-### 33. Van Slyke, S. R., & Bales, W. D. (Year). *Gender Dynamics in the Sentencing of White-Collar Offenders*. 
+### 33. Van Slyke, S. R., & Bales, W. D. (2012). *Gender Dynamics in the Sentencing of White-Collar Offenders*. 
 
 [Link to article](https://www.tandfonline.com/doi/abs/10.1080/1478601X.2012.729707)
 
@@ -1143,7 +1143,7 @@ These findings, similar to those in our conversation about racial bias in juror 
 
 ---
 
-### 34. Clifton, B., Lavigne, S., & Tseng, F. (Year). *Predicting Financial Crime: Augmenting the Predictive Policing Arsenal*. 
+### 34. Clifton, B., Lavigne, S., & Tseng, F. (2015). *Predicting Financial Crime: Augmenting the Predictive Policing Arsenal*. 
 
 [Link to article](https://whitecollar.thenewinquiry.com/assets/whitepaper.pdf)
 
@@ -1168,6 +1168,40 @@ The paper emphasizes the potential of WCCEWS to enhance the policing of financia
 </div>
 
 :::
+
+### 34. Jacob Tub or. Haifa, Israle (2017) *The Existence of Different Perception Between White-Collar Crimes and Blue-Collar Crimes*
+
+[Link to article] (https://ibn.idsi.md/sites/default/files/imag_file/The%20existence%20of%20different%20perceptions%20between%20white%20-collar%20crimes%20and%20blue%20collar%20crimes.pdf) 
+
+**Abstract**: The distinction between white collar and blue collar crime is an important one for police and for criminologists. Most
+researchers had studied deterrence within the context of street crime, even less is known about the factors that relate to
+sanction threat perceptions for white-collar crime. Article examines differences between street crime and white-collar
+crime. This article will deal with the phenomenon of the main differences between white collar and blue collar crime. It
+paves the way for represent comprehensive research’s which compares the difference between the two types of crimes
+through the subjects as the crimes definitions, the punishment, the deterrence etc.
+eywords: Blue ollar rime; street crimes; White ollar rime; violent crimes; crime offender decision; punishment;
+detection Behavioral nalysis.
+
+::: {.key-findings}
+
+### Key Findings
+
+The key findings of Jacob Rub's article "THE EXISTENCE OF DIFFERENT PERCEPTIONS BETWEEN WHITE-COLLAR CRIMES AND BLuE COLLAR CRIMES" are:
+
+*   **White-collar crime is less likely to be reported than street crime.** This is because victims may not know that they have been victimized, or they may not have the financial knowledge to understand the crime.
+*   **White-collar criminals do not see themselves as criminals.** They may deny that their actions are criminal, and they may not feel any guilt or remorse.
+*   **Punishments for white-collar crime are less severe than for street crime.** This is because white-collar crime is harder to detect and prosecute, and it does not usually involve violence.
+*   **A study by Joseph Oz found that white-collar offenders were more likely to receive lenient punishments than blue-collar offenders.** This was true even when the crimes were of a similar nature.
+*   **To reduce crime, it is important to understand the factors that influence risk-taking, offender traits, deterrence, and punishment for both white-collar and blue-collar crimes.**
+
+The article concludes that there is a need for a re-evaluation of the way that white-collar crime is perceived and punished. 
+
+<div style="text-align: right; font-size: small; color: #001f3f;">
+  <em>Summarized by NotebookLM</em>
+</div>
+
+:::
+
 
 
 

@@ -20,10 +20,44 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -67,6 +101,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 </head>
@@ -163,6 +200,9 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
   </ul></li>
   <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
+  <li><a href="#data-source" id="toc-data-source" class="nav-link" data-scroll-target="#data-source">Data Source</a></li>
+  <li><a href="#linear-regression-models-simple-linear-regression-and-weighted-least-squares" id="toc-linear-regression-models-simple-linear-regression-and-weighted-least-squares" class="nav-link" data-scroll-target="#linear-regression-models-simple-linear-regression-and-weighted-least-squares">Linear Regression Models (Simple Linear Regression and Weighted Least Squares)</a></li>
+  <li><a href="#maryland-crimes-and-demographic-information" id="toc-maryland-crimes-and-demographic-information" class="nav-link" data-scroll-target="#maryland-crimes-and-demographic-information">Maryland Crimes and Demographic Information</a></li>
   </ul>
 </nav>
     </div>
@@ -262,6 +302,739 @@ ul.task-list li input[type="checkbox"] {
 <p>If you’re using a package for code organization, you can import it at this point. However, make sure that the <strong>actual workflow steps</strong>—including data processing, analysis, and other key tasks—are conducted and clearly demonstrated on this page. The goal is to show the technical flow of your project, highlighting how the code is executed to achieve your results.</p>
 <p>If relevant, link to additional documentation or external references that explain any complex components. This section should give readers a clear view of how the project is implemented from a technical perspective.</p>
 <p>Remember, this page is a technical narrative, NOT just a notebook with a collection of code cells, include in-line Prose, to describe what is going on.</p>
+</section>
+<section id="data-source" class="level1">
+<h1>Data Source</h1>
+<p>The data that we are using for our supervised learning methods are merged datasets from the Uniform Crime Report database and white collar crime data acquired from http://whitecollar.thenewinquiry.com. After merging the two datasets we are left with the population counts and area (measured in kilometers) of the individual counties within Maryland.</p>
+<div id="cell-4" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np </span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>maryland_df <span class="op">=</span> pd.read_csv(<span class="st">'../../data/processed-data/clean_white_collar_crime_data.csv'</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">#dropping the Unnamed:0 column since it already has an index</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>maryland_df <span class="op">=</span> maryland_df.drop(columns<span class="op">=</span>[<span class="st">'Unnamed: 0'</span>])</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>maryland_df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="17">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">GEOID</th>
+<th data-quarto-table-cell-role="th">population</th>
+<th data-quarto-table-cell-role="th">white_collar_est_crime_count</th>
+<th data-quarto-table-cell-role="th">area_km</th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">State</th>
+<th data-quarto-table-cell-role="th">white_collar_crime_count_per_capita</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>24510</td>
+<td>569931</td>
+<td>260</td>
+<td>1.549125e+06</td>
+<td>Baltimore ci</td>
+<td>Maryland</td>
+<td>0.000456</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>24045</td>
+<td>104664</td>
+<td>32</td>
+<td>6.556199e+05</td>
+<td>Wicomico</td>
+<td>Maryland</td>
+<td>0.000306</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>24003</td>
+<td>593286</td>
+<td>173</td>
+<td>1.311831e+06</td>
+<td>Anne Arundel</td>
+<td>Maryland</td>
+<td>0.000292</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>24033</td>
+<td>946971</td>
+<td>114</td>
+<td>7.803926e+05</td>
+<td>Prince George's</td>
+<td>Maryland</td>
+<td>0.000120</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>24031</td>
+<td>1052521</td>
+<td>118</td>
+<td>1.022359e+06</td>
+<td>Montgomery</td>
+<td>Maryland</td>
+<td>0.000112</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>24021</td>
+<td>287079</td>
+<td>30</td>
+<td>1.040566e+06</td>
+<td>Frederick</td>
+<td>Maryland</td>
+<td>0.000105</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>24027</td>
+<td>335411</td>
+<td>21</td>
+<td>1.162996e+06</td>
+<td>Howard</td>
+<td>Maryland</td>
+<td>0.000063</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>24035</td>
+<td>51711</td>
+<td>1</td>
+<td>1.253512e+06</td>
+<td>Queen Anne's</td>
+<td>Maryland</td>
+<td>0.000019</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>24017</td>
+<td>170102</td>
+<td>3</td>
+<td>9.026206e+05</td>
+<td>harles</td>
+<td>Maryland</td>
+<td>0.000018</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>24043</td>
+<td>155590</td>
+<td>2</td>
+<td>1.106997e+06</td>
+<td>Washington</td>
+<td>Maryland</td>
+<td>0.000013</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>24013</td>
+<td>175305</td>
+<td>2</td>
+<td>2.236069e+05</td>
+<td>arroll</td>
+<td>Maryland</td>
+<td>0.000011</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">11</td>
+<td>24009</td>
+<td>94573</td>
+<td>1</td>
+<td>1.209395e+06</td>
+<td>alvert</td>
+<td>Maryland</td>
+<td>0.000011</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">12</td>
+<td>24025</td>
+<td>263867</td>
+<td>2</td>
+<td>1.512650e+06</td>
+<td>Harford</td>
+<td>Maryland</td>
+<td>0.000008</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">13</td>
+<td>24047</td>
+<td>53866</td>
+<td>0</td>
+<td>1.290954e+06</td>
+<td>Worcester</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">14</td>
+<td>24019</td>
+<td>32726</td>
+<td>0</td>
+<td>9.746902e+05</td>
+<td>Dorchester</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">15</td>
+<td>24029</td>
+<td>19320</td>
+<td>0</td>
+<td>1.607444e+06</td>
+<td>Kent</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">16</td>
+<td>24023</td>
+<td>28579</td>
+<td>0</td>
+<td>6.151264e+05</td>
+<td>Garrett</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">17</td>
+<td>24041</td>
+<td>37932</td>
+<td>0</td>
+<td>8.437687e+05</td>
+<td>Talbot</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">18</td>
+<td>24015</td>
+<td>104942</td>
+<td>0</td>
+<td>1.171725e+06</td>
+<td>ecil</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">19</td>
+<td>24037</td>
+<td>114877</td>
+<td>0</td>
+<td>1.702131e+06</td>
+<td>St. Mary's</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">20</td>
+<td>24011</td>
+<td>33433</td>
+<td>0</td>
+<td>1.727341e+06</td>
+<td>aroline</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">21</td>
+<td>24039</td>
+<td>24546</td>
+<td>0</td>
+<td>9.951567e+05</td>
+<td>Somerset</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">22</td>
+<td>24001</td>
+<td>67267</td>
+<td>0</td>
+<td>1.167727e+06</td>
+<td>Allegany</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-5" class="cell" data-execution_count="18">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate population density </span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>maryland_df[<span class="st">'population_density'</span>] <span class="op">=</span> maryland_df[<span class="st">'population'</span>] <span class="op">/</span> maryland_df[<span class="st">'area_km'</span>]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>maryland_df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="18">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">GEOID</th>
+<th data-quarto-table-cell-role="th">population</th>
+<th data-quarto-table-cell-role="th">white_collar_est_crime_count</th>
+<th data-quarto-table-cell-role="th">area_km</th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">State</th>
+<th data-quarto-table-cell-role="th">white_collar_crime_count_per_capita</th>
+<th data-quarto-table-cell-role="th">population_density</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>24510</td>
+<td>569931</td>
+<td>260</td>
+<td>1.549125e+06</td>
+<td>Baltimore ci</td>
+<td>Maryland</td>
+<td>0.000456</td>
+<td>0.367905</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>24045</td>
+<td>104664</td>
+<td>32</td>
+<td>6.556199e+05</td>
+<td>Wicomico</td>
+<td>Maryland</td>
+<td>0.000306</td>
+<td>0.159641</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>24003</td>
+<td>593286</td>
+<td>173</td>
+<td>1.311831e+06</td>
+<td>Anne Arundel</td>
+<td>Maryland</td>
+<td>0.000292</td>
+<td>0.452258</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>24033</td>
+<td>946971</td>
+<td>114</td>
+<td>7.803926e+05</td>
+<td>Prince George's</td>
+<td>Maryland</td>
+<td>0.000120</td>
+<td>1.213455</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>24031</td>
+<td>1052521</td>
+<td>118</td>
+<td>1.022359e+06</td>
+<td>Montgomery</td>
+<td>Maryland</td>
+<td>0.000112</td>
+<td>1.029502</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>24021</td>
+<td>287079</td>
+<td>30</td>
+<td>1.040566e+06</td>
+<td>Frederick</td>
+<td>Maryland</td>
+<td>0.000105</td>
+<td>0.275887</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>24027</td>
+<td>335411</td>
+<td>21</td>
+<td>1.162996e+06</td>
+<td>Howard</td>
+<td>Maryland</td>
+<td>0.000063</td>
+<td>0.288402</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>24035</td>
+<td>51711</td>
+<td>1</td>
+<td>1.253512e+06</td>
+<td>Queen Anne's</td>
+<td>Maryland</td>
+<td>0.000019</td>
+<td>0.041253</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>24017</td>
+<td>170102</td>
+<td>3</td>
+<td>9.026206e+05</td>
+<td>harles</td>
+<td>Maryland</td>
+<td>0.000018</td>
+<td>0.188453</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>24043</td>
+<td>155590</td>
+<td>2</td>
+<td>1.106997e+06</td>
+<td>Washington</td>
+<td>Maryland</td>
+<td>0.000013</td>
+<td>0.140551</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>24013</td>
+<td>175305</td>
+<td>2</td>
+<td>2.236069e+05</td>
+<td>arroll</td>
+<td>Maryland</td>
+<td>0.000011</td>
+<td>0.783987</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">11</td>
+<td>24009</td>
+<td>94573</td>
+<td>1</td>
+<td>1.209395e+06</td>
+<td>alvert</td>
+<td>Maryland</td>
+<td>0.000011</td>
+<td>0.078199</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">12</td>
+<td>24025</td>
+<td>263867</td>
+<td>2</td>
+<td>1.512650e+06</td>
+<td>Harford</td>
+<td>Maryland</td>
+<td>0.000008</td>
+<td>0.174440</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">13</td>
+<td>24047</td>
+<td>53866</td>
+<td>0</td>
+<td>1.290954e+06</td>
+<td>Worcester</td>
+<td>Maryland</td>
+<td>0.000000</td>
+<td>0.041726</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">14</td>
+<td>24019</td>
+<td>32726</td>
+<td>0</td>
+<td>9.746902e+05</td>
+<td>Dorchester</td>
+<td>Maryland</td>
+<td>0.000000</td>
+<td>0.033576</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">15</td>
+<td>24029</td>
+<td>19320</td>
+<td>0</td>
+<td>1.607444e+06</td>
+<td>Kent</td>
+<td>Maryland</td>
+<td>0.000000</td>
+<td>0.012019</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">16</td>
+<td>24023</td>
+<td>28579</td>
+<td>0</td>
+<td>6.151264e+05</td>
+<td>Garrett</td>
+<td>Maryland</td>
+<td>0.000000</td>
+<td>0.046460</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">17</td>
+<td>24041</td>
+<td>37932</td>
+<td>0</td>
+<td>8.437687e+05</td>
+<td>Talbot</td>
+<td>Maryland</td>
+<td>0.000000</td>
+<td>0.044955</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">18</td>
+<td>24015</td>
+<td>104942</td>
+<td>0</td>
+<td>1.171725e+06</td>
+<td>ecil</td>
+<td>Maryland</td>
+<td>0.000000</td>
+<td>0.089562</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">19</td>
+<td>24037</td>
+<td>114877</td>
+<td>0</td>
+<td>1.702131e+06</td>
+<td>St. Mary's</td>
+<td>Maryland</td>
+<td>0.000000</td>
+<td>0.067490</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">20</td>
+<td>24011</td>
+<td>33433</td>
+<td>0</td>
+<td>1.727341e+06</td>
+<td>aroline</td>
+<td>Maryland</td>
+<td>0.000000</td>
+<td>0.019355</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">21</td>
+<td>24039</td>
+<td>24546</td>
+<td>0</td>
+<td>9.951567e+05</td>
+<td>Somerset</td>
+<td>Maryland</td>
+<td>0.000000</td>
+<td>0.024665</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">22</td>
+<td>24001</td>
+<td>67267</td>
+<td>0</td>
+<td>1.167727e+06</td>
+<td>Allegany</td>
+<td>Maryland</td>
+<td>0.000000</td>
+<td>0.057605</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="linear-regression-models-simple-linear-regression-and-weighted-least-squares" class="level1">
+<h1>Linear Regression Models (Simple Linear Regression and Weighted Least Squares)</h1>
+<p>Below we will be reading in the clean dataset that was created in the data cleaning step and using a regression model to help predict the rate of white collar crime given population density. We will first need to create a new feature known as ‘population_density’ which will be calculated by dividing the population by area. After creating our new feature population density we will then create our X (feature) and (target) variables and split the data into training and testing sets for our linear regression model.</p>
+<div id="cell-8" class="cell" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_squared_error</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Replacing 0's within the white_collar_crime_count_per_capita </span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># column with median for purpose of regression</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the median of the column 'white_collar_crime_count_per_capita'</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>median_value <span class="op">=</span> maryland_df[<span class="st">'white_collar_crime_count_per_capita'</span>].median()</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Replace only zeros</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>maryland_df.loc[maryland_df[<span class="st">'white_collar_crime_count_per_capita'</span>] <span class="op">==</span> <span class="dv">0</span>, <span class="st">'white_collar_crime_count_per_capita'</span>] <span class="op">=</span> median_value</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Select the features (X) and target (y)</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> maryland_df[[<span class="st">'population_density'</span>]]  <span class="co"># Independent variable (population density)</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> maryland_df[<span class="st">'white_collar_crime_count_per_capita'</span>]  <span class="co"># Dependent variable (rate of white-collar crime)</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Split the data into training and testing sets</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.2</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialize and train the linear regression model</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> LinearRegression()</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>model.fit(X_train, y_train)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Predict on the test set</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>y_pred <span class="op">=</span> model.predict(X_test)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Evaluate the model</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>mse <span class="op">=</span> mean_squared_error(y_test, y_pred)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Mean Squared Error: </span><span class="sc">{</span>mse<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the residuals (the difference between the actual and predicted values)</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>residuals <span class="op">=</span> y_test <span class="op">-</span> y_pred</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the residuals</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>sns.residplot(x<span class="op">=</span>y_pred, y<span class="op">=</span>residuals, lowess<span class="op">=</span><span class="va">True</span>, line_kws<span class="op">=</span>{<span class="st">'color'</span>: <span class="st">'red'</span>, <span class="st">'lw'</span>: <span class="dv">2</span>})</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Predicted Values'</span>)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Residuals'</span>)</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Residual Plot'</span>)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="co"># histogram of residuals to check their distribution</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>plt.hist(residuals, bins<span class="op">=</span><span class="dv">20</span>, color<span class="op">=</span><span class="st">'skyblue'</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Residuals'</span>)</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Frequency'</span>)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Histogram of Residuals'</span>)</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Mean Squared Error: 3.060586361558013e-08</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-4-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-4-output-3.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Given the small mean squared error of 3.115202214513486e-08, we can determine that the model’s predictions are very close to the actual values in terms of squared error. However, we must remember that the white collar crime rate per capita is already very small. This is not to say that white collar crime occurs at a very low rate but that all white collar crime may not be reported or recorded as accurately as possible. To further analyze this model we will plot the residuals.</p>
+<p>The residuals are calculated as the difference between the actual value and the predicted values. Because the residual plot shows a funnel like pattern we know there are unequal variances of residuals across the predicted values. This can signal that the model is not as accurate because there are observed values which are weighted more than others. In order to account for this, we will perform a Weighted Least Squares Regression to see if our model changes in accuracy.</p>
+<div id="cell-10" class="cell" data-execution_count="21">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Split the data into training and testing sets</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.2</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Fitting an  Ordinary least squares model to get residuals</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>ols_model <span class="op">=</span> LinearRegression()</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>ols_model.fit(X_train, y_train)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Predict on the training data and calculate residuals</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>y_train_pred <span class="op">=</span> ols_model.predict(X_train)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>residuals <span class="op">=</span> y_train <span class="op">-</span> y_train_pred</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate weights (inverse of absolute residuals)</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> np.<span class="bu">abs</span>(residuals)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the shapes of weights and X_train</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Shape of X_train: </span><span class="sc">{</span>X_train<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)  <span class="co"># This should be (18, 1)</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Shape of weights: </span><span class="sc">{</span>weights<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)  <span class="co"># This should be (18,)</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"First 5 weights: </span><span class="sc">{</span>weights[:<span class="dv">5</span>]<span class="sc">}</span><span class="ss">"</span>)  <span class="co"># Check the first few weights</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding a constant to X for the intercept term</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>X_train_with_const <span class="op">=</span> sm.add_constant(X_train)</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Checking weights are correctly sized and match number of rows in X_train</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> np.asarray(weights)  </span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Shape of X_train_with_const: </span><span class="sc">{</span>X_train_with_const<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>) </span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit the weighted least squares model using statsmodels</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>wls_model <span class="op">=</span> sm.WLS(y_train, X_train_with_const, weights<span class="op">=</span>weights)</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>wls_results <span class="op">=</span> wls_model.fit()</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Print the summary of weighted least squares model</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(wls_results.summary())</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Predict on the test set</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>X_test_with_const <span class="op">=</span> sm.add_constant(X_test)</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>y_test_pred_wls <span class="op">=</span> wls_results.predict(X_test_with_const)</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the residuals for weighted least squares model</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>residuals_wls <span class="op">=</span> y_test <span class="op">-</span> y_test_pred_wls</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>plt.scatter(y_test_pred_wls, residuals_wls, color<span class="op">=</span><span class="st">'blue'</span>, label<span class="op">=</span><span class="st">'Residuals (WLS)'</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>plt.axhline(y<span class="op">=</span><span class="dv">0</span>, color<span class="op">=</span><span class="st">'red'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>)</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Predicted Values (WLS)'</span>)</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Residuals'</span>)</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Residual Plot for WLS Regression'</span>)</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Shape of X_train: (18, 1)
+Shape of weights: (18,)
+First 5 weights: 12    21371.293705
+1      3957.865499
+13    31049.446174
+5     24230.947686
+2      4695.686024
+Name: white_collar_crime_count_per_capita, dtype: float64
+Shape of X_train_with_const: (18, 2)
+                                     WLS Regression Results                                    
+===============================================================================================
+Dep. Variable:     white_collar_crime_count_per_capita   R-squared:                       0.463
+Model:                                             WLS   Adj. R-squared:                  0.429
+Method:                                  Least Squares   F-statistic:                     13.78
+Date:                                 Mon, 16 Dec 2024   Prob (F-statistic):            0.00189
+Time:                                         07:32:08   Log-Likelihood:                 156.07
+No. Observations:                                   18   AIC:                            -308.1
+Df Residuals:                                       16   BIC:                            -306.4
+Df Model:                                            1                                         
+Covariance Type:                             nonrobust                                         
+======================================================================================
+                         coef    std err          t      P&gt;|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------
+const               2.635e-05   1.03e-05      2.563      0.021    4.55e-06    4.82e-05
+population_density  9.241e-05   2.49e-05      3.712      0.002    3.96e-05       0.000
+==============================================================================
+Omnibus:                        9.326   Durbin-Watson:                   1.869
+Prob(Omnibus):                  0.009   Jarque-Bera (JB):                6.736
+Skew:                           1.447   Prob(JB):                       0.0345
+Kurtosis:                       3.781   Cond. No.                         3.80
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/Users/melissa/opt/anaconda3/lib/python3.8/site-packages/scipy/stats/stats.py:1603: UserWarning: kurtosistest only valid for n&gt;=20 ... continuing anyway, n=18
+  warnings.warn("kurtosistest only valid for n&gt;=20 ... continuing "</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-5-output-3.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Based on our newly adjust model, which is now using the weighted least squares approach to get a more accurate outcome, the R-squared = 0.463 meaning that approximately 46.3% of the variation in white collar crime per capita is explained by population_density in the model. This is a moderately low R-squared, suggesting that population_density alone is not a perfect predictor of white collar crime rates. Additionally, the F-statistic = 13.78 suggesting that the model as a whole is statistically significant and is explaining more of the variance in the dependent variable.</p>
+</section>
+<section id="maryland-crimes-and-demographic-information" class="level1">
+<h1>Maryland Crimes and Demographic Information</h1>
 
 
 </section>
