@@ -14,7 +14,7 @@ nocite: "@*"
 
 # Introduction
 
-Imagine a world where everyone receives equal treatment, a world where the criminal justice system is impartial to all offenders, regardless of race, gender, or even the nature of their crimes. Unfortunately, our society has not yet achieved such ideal treatment of defendants. Unequal treatment persists in the court system so exploring these disparities is crucial because they affect countless lives. Implicit biases among jurors, police, and society as a whole significantly impact offenders in a positive and negative way. This study, titled *"The Tale of Two Crimes: Insights into Blue-Collar and White-Collar Offenses,"* seeks to explore whether race, gender, or the type of crime typology affects the treatment of offenders in cases involving white-collar and blue-collar crimes.
+Imagine a world where everyone receives equal treatment, a world where the criminal justice system is impartial to all offenders, regardless of race, gender, or even the nature of their crimes. Unfortunately, our society has not yet achieved such ideal treatment of defendants. Unequal treatment persists in the court system so exploring these disparities is crucial because they affect countless lives. Implicit biases among jurors, police, and society as a whole significantly impact offenders in a positive and negative way. This study, titled *"The Tale of Two Crimes: Insights into Blue-Collar and White-Collar Offenses,"* seeks to explore whether we can classify counties within Maryland as low, medium, or hish risk areas for both blue-collar or white-collar offenses. 
 
 # Race in the Criminal Justice System
 
@@ -72,7 +72,7 @@ This study aims to analyze the arrest records of blue-collar crimes as reported 
 
 Additionally, the study explores factors related to blue-collar crimes which includes crime count per capita, to further understand white-collar crime risks. Most importantly, supervised and unsupervised learning techniques are employed to examine disparities between blue-collar and white-collar crimes.
 
-In sum, this research hypothesizes disparities in race and gender in blue-collar crime reporting, as well as differences in crime prevalence and location for white-collar and blue-collar crimes. The findings aim to support criminal justice reform and help create a world where defendants are treated equally, regardless of demographic background or crime type.
+In sum, this research hypothesizes disparities in race and gender in blue-collar crime reporting, as well as differences in crime prevalence and location for white-collar and blue-collar crimes. The findings aim to support criminal justice reform and help create a world where defendants are treated equally, regardless of demographic background or crime type. 
 
 # Key Findings 
 
@@ -167,22 +167,87 @@ These results indicated that there is no significant difference in crime count p
 
 
 **Supervised Learning**
+- Data Source
+
+The data that we are using for our supervised learning methods are merged datasets from the Uniform Crime Report database and white collar crime data acquired from http://whitecollar.thenewinquiry.com. After merging the two datasets we are left with the population counts and area (measured in kilometers) of the individual counties within Maryland. To get the data ready for our regression model, a new column was created called population_density using the population column and dividing it by the area_km columns.
+
+- Linear Regression Using Weighted Least Squares
+-  Methodology
+Linear regression is a statistical method used to model the relationship between a dependent variable,also called the response or outcome, and one or more independent variables, also known as predictors or features. The goal of linear regression is to find the best-fitting line that predicts the dependent variable based on the independent variables. After creating our new feature population density we will then create our X (feature) and (target) variables and split the data into training and testing sets for our linear regression model to predict the rate of white collar crime (independent variable) based on population density (our dependent variable).
+
+After running the regression model we get a small mean squared error of 3.115202214513486e-08, we can determine that the model's predictions are very close to the actual values in terms of squared error. However, we must remember that the white collar crime rate per capita is already very small. This is not to say that white collar crime occurs at a very low rate but that all white collar crime may not be reported or recorded as accurately as possible. To further analyze this model we will plot the residuals. Our initial residual plot is below:
+
+![](../assets/residual_plot_no_wls.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+
+
+The residuals are calculated as the difference between the actual value and the predicted values. Because the residual plot shows a funnel like pattern we know there are unequal variances of residuals across the predicted values. This can signal that the model is not as accurate because there are observed values which are weighted more than others. In order to account for this, we will perform a Weighted Least Squares Regression to see if our model changes in accuracy. Weighted Least Squares regression is a variation of Ordinary Least Squares and both are used to find the line that best fits the observed data. The difference is that Ordinary Least Squares assumes that the residuals have a consistent level of variance while the Weighted Least Squares approach assumes the opposite, that the variance among the residuals is inconsistent, and accounts for the varying levels of uncertainty amongst the observations by assigning weights to data points based on the variance of errors. This feels like the appropriate approach in this case with the white collar data given that we know the data collection process may not be accurate as some areas may have less reporting success than others while crime may still be occurring.
+
+
+![](../assets/residual_plot_no_wls.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+
+Based on our newly adjust model, which is now using the weighted least squares approach to get a more accurate outcome, the R-squared = 0.463 meaning that approximately 46.3% of the variation in white collar crime per capita is explained by population_density in the model. This is a moderately low R-squared, suggesting that population_density alone is not a perfect predictor of white collar crime rates. Additionally, the F-statistic = 13.78 suggesting that the model as a whole is statistically significant and is explaining more of the variance in the dependent variable.
+
+
+- Linear Regression using Blue Collar Crime Data
+Now that we have taken a look at the white collar crime data within Maryland, let's take a look at the data for all other crimes (blue collar crimes) within Maryland and try to predict the rate of blue collar crime in a county within Maryland. This data was obtained from the Uniform Crime Report database. Since the data is broken into individual records per incident type and demogrphic information such as age and gender, we will be aggregating the counts of each type of crime to get the count of type of crimes per county. This will allow us to do a similar regression model as we did with the white collar crime where we tried to predict the crime rate by population density. We can then compare what the rates are between blue collar crime and white collar crime by county within the state of Maryland. In this case, we have the counts of crimes which we obtained through aggregation, which will become our dependent variable. Our independent variable will be the same as the one we previously selected in our white collar crime example, population density. The Mean Squared Error measures how well the model is performing by measuring the difference between the predicted and observed values (also known as the residuals), the lower the number the better since it signifies a smaller difference and a closer approximation and less variance between the testing and training data. The large MSE of 322439 reveals that there are errors within the model and that the population_density feature alone is not accurately measuring the crime count which leads to an inefficient model. The coefficient of approximately 88.55, tells us that for every unit increase of population density, the crime count increases by about 88.55 occurences of crime. 
+
+Since the previous model did not seem to provide an accurate model to predict the rate of crime by population density, we will attempt a regression with Gradient Boosting. Gradient Boosting is a technique that is used alongside regression which uses previous models built within the sequence of training the data to create a stronger model. Additionally, we will be including additional features to assist with predicting the dependent variable better. 
+
+![](../assets/actual_vs_predicted_crime_counts.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+
+The outcome of this regression is different from the last without gradient boosting. The MSE is 21,273.89, which means that, on average, the squared difference between the predicted and actual values is about 21,273.89. It is lower than the MSE from the last model, indicating that this model predicts the crime rate more accurately. An R-squared value of 0.9354 means that 93.54% of the variance in crime counts can be explained by the model. The RMSE of 145.86 means that, on average, this model's predictions deviate from the actual crime count by about 146 crimes. The output [0.32288886, 0.67711114] indicates that population density attributes 32.29% of the importance in predicting crime counts. Meanwhile crime rate per capita attributes 67.71% of the importance in predicting crime counts.This means that crime_rate_per_capita is more influential in predicting the crime count than population_density. In other words, crime rate per capita has a stronger relationship with the crime count in this model than population density. This difference is more visible within blue collar crime since the reporting for these types of crime are more consistent than those of white collar crime as we can tell by the much lower rates of crime held within the white collar crime dataset.
 
 **Unsupervised Learning**
 
+- Classification using K-Means Clustering
+- Methodology
+Given our datasets for white collar and blue collar crimes, we want to create algorithms which can help classify counties as low, mid, or high risk for their respective crime types. The features we will be using to assist the model with classification are crime rate per capita, population density, and crime count. Crime rate per capita gives us an idea of the crime frequency in relation to the population. Population density is the average number of people living in an area per square kilometer in this case. Crime counts gives us an insight to the volume of criminal activity per county by crime.
 
-- **Methodology Overview**: Briefly explain relevant methods.
-   *Example*: "We analyzed air quality data from 50 cities and surveyed 10,000 residents."
 
-- **Visualizations**: Use simple graphs and infographics to convey findings.
-   *Example*: A map showing pollution levels and a bar chart of health risks.
+To begin our clustering model, we first preprocess the data by normalizing the data since K-means slustering is sensitive to the scale of the data any features with larger ranges can skew the distance calculations. K-means clustering is a type of unsupervised machine learning algorithm used to split a dataset into distinct groups or clusters based on the proximity of points. Because the data we have does not already have labels such as low, mid, or high risk crime areas, this lends itself well to this unsupervised learning algorith. K-means clustering creates its clusters using centroids, the center of each cluster and points closer to a centroid get grouped within that cluster. In this case we are choosing to have 3 separate clusters, so our K is equal to 3. When all points are assigned to a cluster, the centroids are then recalculated and a new centroid is assigned, they will continue to be recalculated after each iteration until the centroids change an insignificant amount or a maximum number of iterations are reach. In terms of the amount deciding whether the change between centers is insignificant, that is built in and calculated within the KMeans function.
 
-- **Societal Implications**: Highlight the broader impact.
-   *Example*: "This study highlights the need for better air quality policies."
-- **Call to Action**: Offer recommendations based on findings.
-   *Example*: "We recommend city planners invest in green spaces."
-- **Conclusion**: Recap the main findings and societal impact.
-   *Example*: "Understanding pollution's health impacts will help create healthier cities.
+Below we see the clusters as a result of our K-Means clustering algorithm, we can see in the graph that there are a large amount of high risk counties with crime rates per capita varying across the y-axis. This suggest that there are less populated areas with higher risk of crime.
+
+![](../assets/clustering_counties_blue_collar.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+
+Let's interpret the results of the clustering obtained by printing the cluster centroid from the model. Three lists of center points for the three features we chose are shown within the output of the model. It shows us that for Crime Rate per Capita, the average crime rate per capita for this cluster is 0.00737, which is quite low (indicating relatively few crimes per person). For Population Density, the average population density for this cluster is 0.1278, which is moderate. This suggests that this cluster is likely composed of counties with moderate population density. For Crime Count, the average crime count for this cluster is 567.6, which is a relatively low number, indicating that these counties experience fewer total crimes overall. 
+
+The second cluster of numbers reveal us that for Crime Rate per Capita, the crime rate per capita for this cluster is 0.0351, which is higher than Cluster 1, indicating that counties in this cluster have a higher crime rate relative to the population.
+For Population Density, the population density for this cluster is 0.0542, which is relatively low. These counties likely have low population density. For Crime Count, the average crime count for this cluster is 1590.5, which is significantly higher than in Cluster 1, indicating these counties experience a higher total number of crimes.
+
+The third list of numbers reveals that for Crime Rate per Capita in this third cluster, the crime rate per capita for this cluster is 0.00174, which is very low, indicating relatively few crimes per person. For Population Density, the population density for this cluster is 0.8599, which is quite high, suggesting that these counties are more urban or densely populated. For Crime Count, the average crime count for this cluster is 1045.3, which is a moderate number compared to the other clusters.
+
+- Classification of White Collar Data using K-Means
+- Methodology
+
+Now let's take a look at the same classification method but with our white collar crime dataset found within the maryland_white_collar.csv file. We begin by loading the data into a dataframe. For this example white_collar_crime_count_per_capita and population_density are our features. White collar crime count per capita represents the frequency of white collar crime by county. We then scale the data to ensure all the features have the same range. We apply the same K-Means clustering algorith as we did with the blue collar crime dataset, however, this dataset is much smaller than that for the blue collar crime. Below is a graph showing the results of this clustering technique.
+
+![](../assets/clustering_counties_white_collar.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+
+
+Our output shows us the cluster centers for our dataset using the features white_collar_crime_count_per_capita and population_density. For cluster 1 we see that the first entry in the list of numbers are -0.4425, this represents the center for White-Collar Crime Count per Capita. A negative value indicates that the white-collar crime count per capita for counties in this cluster is below average. These counties have low rates of white-collar crime per person compared to the entire dataset. The second number represent Population Density and the center for this feature for cluster is -0.4611. A negative value for population density means that these counties have lower population density than the overall dataset. They are likely rural or suburban areas with fewer people living per square kilometer. 
+
+For Cluster 2, the center for White-Collar Crime Count per Capita is 2.3844. A positive value that is much higher than the others. This indicates that counties in this cluster have higher than average levels of white-collar crime per capita. These counties may experience more frequent white-collar crimes relative to their population size. For Population Density the center is 0.2526. This is also a positive value, which indicates that these counties have above-average population density. These are likely urban areas with a higher concentration of people per square kilometer.
+
+For Cluster 3, White-Collar Crime Count per Capita has a center of 0.1229. This is a positive value but relatively low compared to Cluster 2. Counties in this cluster have a modestly higher white-collar crime rate than the first cluster, but it's still much lower than Cluster 2. For Population Density has a center of 2.3604. This value is significantly positive, suggesting that these counties have very high population density. These could be large metropolitan areas with high population concentrations.
+
+
+
+**Societal Implications**
+Based on the WLS Regression results, the coefficient implies that for each additional person per square kilometer, the white-collar crime rate per capita increases by 0.00009241. This is a very small increase in white collar crime rate per capita and makes it seem like the frequency in which white collar crime is occurring is virtually 0. While white collar crime may be happening in a lower frequency relative to blue collar crime, we will not be able to know for sure due to the differences in perceptions held about white collar crime and white collar crime perpetrators which are highlighted in a few of the texts referenced within our report such as, *The Existence of Different Perception Between White-Collar Crimes and Blue-Collar Crimes*, which report that only about 2% of white collar crimes are reported. Additionally, the work that Clifton, B., Lavigne, S., & Tseng, F. do within *Predicting Financial Crime: Augmenting the Predictive Policing Arsenal*, satirically emphasizes how white collar crimes are report with a different intonation than blue collar crimes by taking a blue collar crime reporting framework and flipping it on it's head to report white collar crimes in a connotation that is usually reserved for blue collar offenses. 
+
+
+
+
+**Call to Action**:
+By emphasizing the lack of data available for white collar crimes compared to blue collar crimes we hope to bring attention to the issue. White collar crimes must be tracked in the same way blue collar crime is to get a better understanding of the circumstances surrounding it and how we treat offenders of both crimes.
+
+
+
+**Conclusion**: Recap the main findings and societal impact.
+ 
+ Throughout the report we aimed to emphasize the differences with blue collar and white collar crimes, that is, in the way that the offenders and the offense itself are perceived. We do this not only through the statistical analysis that we were able to perform to show whether counties within Maryland are low, medium, or high risk for blue or white collar crimes. But also by emphasizing the limited data available for white collar offenses. We highlight that even the highest risk counties for white collar crime still hae a relatively low crime rate. This lack of reporting does not allow us to provide a complete picture of the frequency of white collar cime and where they may be occurring and on what scale due to how often white collar crime is reported and convicted. Blue collar crime on the other hand has been recorded more consistently as they are more evidently harmful and can provide more accurate rates of occurences when visualizing or analyzing the data. A high risk zone for a type of crime can be given more credibility in the context of blue collar crime than white collar crime given the diligence with which it is reported.
+
 
 
 
