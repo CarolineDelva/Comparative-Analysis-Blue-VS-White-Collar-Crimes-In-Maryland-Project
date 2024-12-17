@@ -45,3 +45,6 @@ Also, describe a log of their project roles.
 **W: 10-16-2024** 
 
 * [x] Attend first group meeting
+
+**M: 12-10-2024** 
+* [x] Decide on which unsupervised and supervised methods we can use
