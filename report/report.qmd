@@ -166,7 +166,7 @@ Chi-Square Test Results:
 These results indicated that there is no significant difference in crime count per capita bins based on the counties of Maryland
 
 
-**Supervised Learning**
+# Supervised Learning
 - Data Source
 
 The data that we are using for our supervised learning methods are merged datasets from the Uniform Crime Report database and white collar crime data acquired from http://whitecollar.thenewinquiry.com. After merging the two datasets we are left with the population counts and area (measured in kilometers) of the individual counties within Maryland. To get the data ready for our regression model, a new column was created called population_density using the population column and dividing it by the area_km columns.
@@ -197,7 +197,7 @@ Since the previous model did not seem to provide an accurate model to predict th
 
 The outcome of this regression is different from the last without gradient boosting. The MSE is 21,273.89, which means that, on average, the squared difference between the predicted and actual values is about 21,273.89. It is lower than the MSE from the last model, indicating that this model predicts the crime rate more accurately. An R-squared value of 0.9354 means that 93.54% of the variance in crime counts can be explained by the model. The RMSE of 145.86 means that, on average, this model's predictions deviate from the actual crime count by about 146 crimes. The output [0.32288886, 0.67711114] indicates that population density attributes 32.29% of the importance in predicting crime counts. Meanwhile crime rate per capita attributes 67.71% of the importance in predicting crime counts.This means that crime_rate_per_capita is more influential in predicting the crime count than population_density. In other words, crime rate per capita has a stronger relationship with the crime count in this model than population density. This difference is more visible within blue collar crime since the reporting for these types of crime are more consistent than those of white collar crime as we can tell by the much lower rates of crime held within the white collar crime dataset.
 
-**Unsupervised Learning**
+# Unsupervised Learning
 
 - Classification using K-Means Clustering
 - Methodology
@@ -233,18 +233,17 @@ For Cluster 3, White-Collar Crime Count per Capita has a center of 0.1229. This 
 
 
 
-**Societal Implications**
+#Societal Implications
 Based on the WLS Regression results, the coefficient implies that for each additional person per square kilometer, the white-collar crime rate per capita increases by 0.00009241. This is a very small increase in white collar crime rate per capita and makes it seem like the frequency in which white collar crime is occurring is virtually 0. While white collar crime may be happening in a lower frequency relative to blue collar crime, we will not be able to know for sure due to the differences in perceptions held about white collar crime and white collar crime perpetrators which are highlighted in a few of the texts referenced within our report such as, *The Existence of Different Perception Between White-Collar Crimes and Blue-Collar Crimes*, which report that only about 2% of white collar crimes are reported. Additionally, the work that Clifton, B., Lavigne, S., & Tseng, F. do within *Predicting Financial Crime: Augmenting the Predictive Policing Arsenal*, satirically emphasizes how white collar crimes are report with a different intonation than blue collar crimes by taking a blue collar crime reporting framework and flipping it on it's head to report white collar crimes in a connotation that is usually reserved for blue collar offenses. 
 
 
 
-
-**Call to Action**:
+# Call to Action
 By emphasizing the lack of data available for white collar crimes compared to blue collar crimes we hope to bring attention to the issue. White collar crimes must be tracked in the same way blue collar crime is to get a better understanding of the circumstances surrounding it and how we treat offenders of both crimes.
 
 
 
-**Conclusion**: Recap the main findings and societal impact.
+# Conclusion: Recap of the main findings and societal impact.
  
  Throughout the report we aimed to emphasize the differences with blue collar and white collar crimes, that is, in the way that the offenders and the offense itself are perceived. We do this not only through the statistical analysis that we were able to perform to show whether counties within Maryland are low, medium, or high risk for blue or white collar crimes. But also by emphasizing the limited data available for white collar offenses. We highlight that even the highest risk counties for white collar crime still hae a relatively low crime rate. This lack of reporting does not allow us to provide a complete picture of the frequency of white collar cime and where they may be occurring and on what scale due to how often white collar crime is reported and convicted. Blue collar crime on the other hand has been recorded more consistently as they are more evidently harmful and can provide more accurate rates of occurences when visualizing or analyzing the data. A high risk zone for a type of crime can be given more credibility in the context of blue collar crime than white collar crime given the diligence with which it is reported.
 
