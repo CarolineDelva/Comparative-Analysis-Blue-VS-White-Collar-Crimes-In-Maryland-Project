@@ -20,7 +20,7 @@ output:
 
 # Introduction
 
-Imagine a world where everyone receives equal treatment, a world where the criminal justice system is impartial to all offenders, regardless of race, gender, or even the nature of their crimes. Unfortunately, our society has not yet achieved such ideal treatment of defendants. Unequal treatment persists in the court system so exploring these disparities is crucial because they affect countless lives. Implicit biases among jurors, police, and society as a whole significantly impact offenders in a positive and negative way. This study, titled *"The Tale of Two Crimes: Insights into Blue-Collar and White-Collar Offenses,"* seeks to explore whether we can classify counties within Maryland as low, medium, or hish risk areas for both blue-collar or white-collar offenses.
+Imagine a world where everyone receives equal treatment, a world where the criminal justice system is impartial to all offenders, regardless of race, gender, or even the nature of their crimes. Unfortunately, our society has not yet achieved such ideal treatment of defendants. Unequal treatment persists in the court system so exploring these disparities is crucial because they affect countless lives. Implicit biases among jurors, police, and society as a whole significantly impact offenders in a positive and negative way. This study, titled *"The Tale of Two Crimes: Insights into Blue-Collar and White-Collar Offenses,"* seeks to explore whether we can classify counties within Maryland as low, medium, or hish risk areas for both blue-collar or white-collar offenses. 
 
 # Race in the Criminal Justice System
 
@@ -78,7 +78,7 @@ This study aims to analyze the arrest records of blue-collar crimes as reported 
 
 Additionally, the study explores factors related to blue-collar crimes which includes crime count per capita, to further understand white-collar crime risks. Most importantly, supervised and unsupervised learning techniques are employed to examine disparities between blue-collar and white-collar crimes.
 
-In sum, this research hypothesizes disparities in race and gender in blue-collar crime reporting, as well as differences in crime prevalence and location for white-collar and blue-collar crimes. The findings aim to support criminal justice reform and help create a world where defendants are treated equally, regardless of demographic background or crime type.
+In sum, this research hypothesizes disparities in race and gender in blue-collar crime reporting, as well as differences in crime prevalence and location for white-collar and blue-collar crimes. The findings aim to support criminal justice reform and help create a world where defendants are treated equally, regardless of demographic background or crime type. 
 
 # Key Findings 
 
@@ -175,9 +175,19 @@ These results indicated that there is no significant difference in crime count p
 **Supervised Learning**
 - Data Source
 
-The data that we are using for our supervised learning methods are merged datasets from the Uniform Crime Report database and white collar crime data acquired from http://whitecollar.thenewinquiry.com. After merging the two datasets we are left with the population counts and area (measured in kilometers) of the individual counties within Maryland. 
+The data that we are using for our supervised learning methods are merged datasets from the Uniform Crime Report database and white collar crime data acquired from http://whitecollar.thenewinquiry.com. After merging the two datasets we are left with the population counts and area (measured in kilometers) of the individual counties within Maryland. To get the data ready for our regression model, a new column was created called population_density using the population column and dividing it by the area_km columns.
 
-- 
+- Linear Regression Using Weighted Least Squares
+-  **Methodology**
+Linear regression is a statistical method used to model the relationship between a dependent variable,also called the response or outcome, and one or more independent variables, also known as predictors or features. The goal of linear regression is to find the best-fitting line that predicts the dependent variable based on the independent variables. After creating our new feature population density we will then create our X (feature) and (target) variables and split the data into training and testing sets for our linear regression model to predict the rate of white collar crime (independent variable) based on population density (our dependent variable).
+
+After running the regression model we get a small mean squared error of 3.115202214513486e-08, we can determine that the model's predictions are very close to the actual values in terms of squared error. However, we must remember that the white collar crime rate per capita is already very small. This is not to say that white collar crime occurs at a very low rate but that all white collar crime may not be reported or recorded as accurately as possible. To further analyze this model we will plot the residuals. Our initial residual plot is below:
+
+![](../assets/residual_plot_no_wls.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+
+
+
+The residuals are calculated as the difference between the actual value and the predicted values. Because the residual plot shows a funnel like pattern we know there are unequal variances of residuals across the predicted values. This can signal that the model is not as accurate because there are observed values which are weighted more than others. In order to account for this, we will perform a Weighted Least Squares Regression to see if our model changes in accuracy. Weighted Least Squares regression is a variation of Ordinary Least Squares and both are used to find the line that best fits the observed data. The difference is that Ordinary Least Squares assumes that the residuals have a consistent level of variance while the Weighted Least Squares approach assumes the opposite, that the variance among the residuals is inconsistent, and accounts for the varying levels of uncertainty amongst the observations by assigning weights to data points based on the variance of errors. This feels like the appropriate approach in this case with the white collar data given that we know the data collection process may not be accurate as some areas may have less reporting success than others while crime may still be occurring.
 
 
 
