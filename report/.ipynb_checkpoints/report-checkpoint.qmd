@@ -139,14 +139,37 @@ These results indicated a statistically significant difference in offense values
 
 ## White Collar Crime Findings 
 
+### Estimated Crime Count Value by Maryland Counties 
+
+
 ![](../assets/counties-white collar.png){fig-align="center" style="border-radius: 10px;" width="100%"}
 
+![](../assets/location-whitecollar.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+
+
+The distribution of offense value for white-collar estimated  crimes were analyzed accross the counties of Maryland.
+
+Chi-Square Test Results:  
+
+- **chi2:** 1217.69  
+- **P-value:**  >.001 
+
+These results indicated that there is no significant difference in crime bins based on the counties of Maryland
+
+
+### Estimated Crime Count per Capita Value by Maryland Counties 
 
 ![](../assets/location-white-collar.png){fig-align="center" style="border-radius: 10px;" width="100%"}
 
 
+The distribution of offense value for white-collar estimated count per capita crimes were analyzed accross the counties of Maryland.
 
-![](../assets/location-whitecollar.png){fig-align="center" style="border-radius: 10px;" width="100%"}
+Chi-Square Test Results:  
+
+- **chi2:** 26.0
+- **P-value:**  >.001 
+
+These results indicated that there is no significant difference in crime count per capita bins based on the counties of Maryland
 
 
 
