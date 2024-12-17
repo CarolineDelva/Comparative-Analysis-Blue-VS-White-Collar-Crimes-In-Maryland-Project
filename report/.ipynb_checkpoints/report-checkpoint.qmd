@@ -2,21 +2,15 @@
 ---
 title: "A Tale of Two Crimes"
 subtitle: "Insights into Blue Collar and White Collar Offenses"
-
-bibliography: 
-  - ../assets/references.bib
+bibliography: ../assets/references.bib
 csl: ../assets/nature.csl
 format:
   html:
     self-contained: false
     css: ../assets/style.css
-output: 
-  html_document:
     toc: true
-    bibliography: true
+nocite: "@*"
 ---
-
-
 
 # Introduction
 
@@ -172,6 +166,9 @@ Chi-Square Test Results:
 These results indicated that there is no significant difference in crime count per capita bins based on the counties of Maryland
 
 
+**Supervised Learning**
+
+**Unsupervised Learning**
 
 
 - **Methodology Overview**: Briefly explain relevant methods.
@@ -191,4 +188,4 @@ These results indicated that there is no significant difference in crime count p
 
 
 
-# References
+#References

@@ -1,0 +1,27 @@
+---
+title: "LLM usage log"
+format:
+  html:
+    self-contained: false
+    css: ../assets/style.css
+---
+
+This page can serve as a "catch-all" for LLM use cases that don’t involve content creation, such as reformatting your own ideas, commenting code that you wrote, or proofreading text, PDF summarization.
+
+LLM tools were used in the following way for the tasks below
+
+## Brainstorming
+
+* To create the initial idea, LLM tools were used to brainstorm ideas and provide feedback and refine the project plan.
+
+## Writing: 
+
+* Insert Quarto format for text in landing page and report page. 
+* Utilized NotebooLM to summarize articles for litterature review.
+* Proofread report and landing pages 
+
+
+## Code: 
+
+* Code commenting and explanatory documentation 
+* Debug code 
