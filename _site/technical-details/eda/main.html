@@ -1535,11 +1535,11 @@ There is a significant difference in gender offense values across age groups.</c
 <div class="cell-output cell-output-stdout">
 <pre><code>F-statistic: 6916.169339955728
 P-value: 0.0
-There is a significant difference in race offense values across age groups.</code></pre>
+There is a significant difference in race offense values across race groups.</code></pre>
 </div>
 </div>
 <p>Is there a statistical of the offence value based on county?</p>
-<div id="cell-99" class="cell" data-execution_count="42">
+<div id="cell-99" class="cell" data-execution_count="40">
 <div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Computing the ANOVA of the Race Group by the gender offense value</span></span>
 <span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>county_groups <span class="op">=</span> maryland_crime_data[<span class="st">'COUNTY'</span>].unique()</span>
 <span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1558,9 +1558,9 @@ P-value: 0.0
 There is a significant difference in race offense values across county groups.</code></pre>
 </div>
 </div>
-<div id="cell-100" class="cell" data-execution_count="40">
+<div id="cell-100" class="cell" data-execution_count="41">
 <div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>maryland_crime_data.columns </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="40">
+<div class="cell-output cell-output-display" data-execution_count="41">
 <pre><code>Index(['Unnamed: 0', 'County', 'Latitude', 'Longitude', 'STATE',
        'Georgraphic_Division_of_State', 'METROPOLITAN_STATISTICAL_AREA',
        'SURBURBAN', 'COUNTY', 'CORE_CITY', 'POPULATION', 'AGENCY', 'OFFENSE',
@@ -1576,133 +1576,445 @@ There is a significant difference in race offense values across county groups.</
 <section id="univariate-analysis-2" class="level3">
 <h3 class="anchored" data-anchor-id="univariate-analysis-2">Univariate Analysis</h3>
 <p>The variables were investigated for the white collar crime dataset</p>
-<div id="cell-104" class="cell">
+<div id="cell-104" class="cell" data-execution_count="42">
 <div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="co"># reading the white collar Crime Dataset  </span></span>
 <span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data <span class="op">=</span> pd.read_csv(<span class="st">'../../data/processed-data/clean_white_collar_crime_data.csv'</span>)</span>
 <span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="42">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Unnamed: 0</th>
+<th data-quarto-table-cell-role="th">GEOID</th>
+<th data-quarto-table-cell-role="th">population</th>
+<th data-quarto-table-cell-role="th">white_collar_est_crime_count</th>
+<th data-quarto-table-cell-role="th">area_km</th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">State</th>
+<th data-quarto-table-cell-role="th">white_collar_crime_count_per_capita</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>20</td>
+<td>24510</td>
+<td>569931</td>
+<td>260</td>
+<td>1.549125e+06</td>
+<td>Baltimore ci</td>
+<td>Maryland</td>
+<td>0.000456</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>18</td>
+<td>24045</td>
+<td>104664</td>
+<td>32</td>
+<td>6.556199e+05</td>
+<td>Wicomico</td>
+<td>Maryland</td>
+<td>0.000306</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>19</td>
+<td>24003</td>
+<td>593286</td>
+<td>173</td>
+<td>1.311831e+06</td>
+<td>Anne Arundel</td>
+<td>Maryland</td>
+<td>0.000292</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>8</td>
+<td>24033</td>
+<td>946971</td>
+<td>114</td>
+<td>7.803926e+05</td>
+<td>Prince George's</td>
+<td>Maryland</td>
+<td>0.000120</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>2</td>
+<td>24031</td>
+<td>1052521</td>
+<td>118</td>
+<td>1.022359e+06</td>
+<td>Montgomery</td>
+<td>Maryland</td>
+<td>0.000112</td>
+</tr>
+</tbody>
+</table>
+
 </div>
-<div id="cell-105" class="cell">
+</div>
+</div>
+<div id="cell-105" class="cell" data-execution_count="43">
 <div class="sourceCode cell-code" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.columns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="43">
+<pre><code>Index(['Unnamed: 0', 'GEOID', 'population', 'white_collar_est_crime_count',
+       'area_km', 'COUNTY', 'State', 'white_collar_crime_count_per_capita'],
+      dtype='object')</code></pre>
+</div>
 </div>
 <section id="summary-satistics-of-population-white_collar_est_crime_count-area_km-white_collar_crime_count_per_capita" class="level4">
 <h4 class="anchored" data-anchor-id="summary-satistics-of-population-white_collar_est_crime_count-area_km-white_collar_crime_count_per_capita">Summary Satistics of ‘population’, ‘white_collar_est_crime_count’, ‘area_km’, ‘white_collar_crime_count_per_capita’</h4>
 <p>The summary statistics of the numerical columns were conducted.</p>
-<div id="cell-108" class="cell">
-<div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary Statistics of population </span></span>
-<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>population_summary <span class="op">=</span> white_collar_crime_data[<span class="st">'population'</span>].describe()</span>
-<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Summary Statistics of </span><span class="sc">{</span>population_summary<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-108" class="cell" data-execution_count="44">
+<div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary Statistics of population </span></span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>population_summary <span class="op">=</span> white_collar_crime_data[<span class="st">'population'</span>].describe()</span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Summary Statistics of </span><span class="sc">{</span>population_summary<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Summary Statistics of count    2.300000e+01
+mean     2.312391e+05
+std      2.907329e+05
+min      1.932000e+04
+25%      4.482150e+04
+50%      1.049420e+05
+75%      2.754730e+05
+max      1.052521e+06
+Name: population, dtype: float64</code></pre>
+</div>
 </div>
 <p>The mean value for population was 2.31e+05 with std of 2.90e+05</p>
-<div id="cell-110" class="cell">
-<div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary Statistics of white_collar_est_crime_count'</span></span>
-<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>white_collar_est_crime_count_summary <span class="op">=</span> white_collar_crime_data[<span class="st">'white_collar_est_crime_count'</span>].describe()</span>
-<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Summary Statistics of </span><span class="sc">{</span>white_collar_est_crime_count_summary<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-110" class="cell" data-execution_count="45">
+<div class="sourceCode cell-code" id="cb73"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary Statistics of white_collar_est_crime_count'</span></span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>white_collar_est_crime_count_summary <span class="op">=</span> white_collar_crime_data[<span class="st">'white_collar_est_crime_count'</span>].describe()</span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Summary Statistics of </span><span class="sc">{</span>white_collar_est_crime_count_summary<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Summary Statistics of count     23.000000
+mean      33.000000
+std       68.020719
+min        0.000000
+25%        0.000000
+50%        1.000000
+75%       25.500000
+max      260.000000
+Name: white_collar_est_crime_count, dtype: float64</code></pre>
+</div>
 </div>
 <p>The mean value of white collar estimated crime count was 33 with a std of 68.02</p>
-<div id="cell-112" class="cell">
-<div class="sourceCode cell-code" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary Statistics of area_km</span></span>
-<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>area_km_summary <span class="op">=</span> white_collar_crime_data[<span class="st">'area_km'</span>].describe()</span>
-<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Summary Statistics of </span><span class="sc">{</span>area_km_summary<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-112" class="cell" data-execution_count="46">
+<div class="sourceCode cell-code" id="cb75"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary Statistics of area_km</span></span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>area_km_summary <span class="op">=</span> white_collar_crime_data[<span class="st">'area_km'</span>].describe()</span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Summary Statistics of </span><span class="sc">{</span>area_km_summary<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Summary Statistics of count    2.300000e+01
+mean     1.122945e+06
+std      3.660463e+05
+min      2.236069e+05
+25%      9.386554e+05
+50%      1.162996e+06
+75%      1.301392e+06
+max      1.727341e+06
+Name: area_km, dtype: float64</code></pre>
+</div>
 </div>
 <p>The mean value of area was 1.12e+06 with std of 3.66e+05</p>
-<div id="cell-114" class="cell">
-<div class="sourceCode cell-code" id="cb73"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary Statistics of white_collar_crime_count_per_capita</span></span>
-<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>white_collar_crime_count_per_capita_summary <span class="op">=</span> white_collar_crime_data[<span class="st">'white_collar_crime_count_per_capita'</span>].describe()</span>
-<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Summary Statistics of </span><span class="sc">{</span>white_collar_crime_count_per_capita_summary<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-114" class="cell" data-execution_count="47">
+<div class="sourceCode cell-code" id="cb77"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary Statistics of white_collar_crime_count_per_capita</span></span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>white_collar_crime_count_per_capita_summary <span class="op">=</span> white_collar_crime_data[<span class="st">'white_collar_crime_count_per_capita'</span>].describe()</span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Summary Statistics of </span><span class="sc">{</span>white_collar_crime_count_per_capita_summary<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Summary Statistics of count    23.000000
+mean      0.000067
+std       0.000122
+min       0.000000
+25%       0.000000
+50%       0.000011
+75%       0.000084
+max       0.000456
+Name: white_collar_crime_count_per_capita, dtype: float64</code></pre>
+</div>
 </div>
 <p>The mean value for white collar crime count per capital was 0.000067 with and std of 0.000122</p>
 </section>
 <section id="visualizing-population-white_collar_est_crime_count-area_km-white_collar_crime_count_per_capita" class="level4">
 <h4 class="anchored" data-anchor-id="visualizing-population-white_collar_est_crime_count-area_km-white_collar_crime_count_per_capita">Visualizing ‘population’, ‘white_collar_est_crime_count’, ‘area_km’, ‘white_collar_crime_count_per_capita’</h4>
-<div id="cell-117" class="cell">
-<div class="sourceCode cell-code" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting the instagram of the population</span></span>
-<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">30</span>))</span>
-<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>plt.hist(white_collar_crime_data[<span class="st">'population'</span>], bins<span class="op">=</span><span class="dv">100</span>, color<span class="op">=</span><span class="st">'skyblue'</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>)</span>
-<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Distribution of Population in White Collar Crime Dataset'</span>, fontsize<span class="op">=</span><span class="dv">16</span>)</span>
-<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Population'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb74-6"><a href="#cb74-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Frequency'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb74-7"><a href="#cb74-7" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.xlim(0, 200) </span></span>
-<span id="cb74-8"><a href="#cb74-8" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
-<span id="cb74-9"><a href="#cb74-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-117" class="cell" data-execution_count="48">
+<div class="sourceCode cell-code" id="cb79"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting the instagram of the population</span></span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">30</span>))</span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>plt.hist(white_collar_crime_data[<span class="st">'population'</span>], bins<span class="op">=</span><span class="dv">100</span>, color<span class="op">=</span><span class="st">'skyblue'</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>)</span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Distribution of Population in White Collar Crime Dataset'</span>, fontsize<span class="op">=</span><span class="dv">16</span>)</span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Population'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Frequency'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.xlim(0, 200) </span></span>
+<span id="cb79-8"><a href="#cb79-8" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb79-9"><a href="#cb79-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-50-output-1.png" class="img-fluid figure-img"></p>
+</figure>
 </div>
-<div id="cell-118" class="cell">
-<div class="sourceCode cell-code" id="cb75"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting the instagram of the white_collar_est_crime_count</span></span>
-<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">30</span>))</span>
-<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>plt.hist(white_collar_crime_data[<span class="st">'white_collar_est_crime_count'</span>], bins<span class="op">=</span><span class="dv">100</span>, color<span class="op">=</span><span class="st">'skyblue'</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>)</span>
-<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Distribution of white_collar_est_crime_count in  White Collar Crime Dataset'</span>, fontsize<span class="op">=</span><span class="dv">16</span>)</span>
-<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'White Collar Estimated Crime count'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Frequency'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb75-7"><a href="#cb75-7" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.xlim(0, 200) </span></span>
-<span id="cb75-8"><a href="#cb75-8" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
-<span id="cb75-9"><a href="#cb75-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="cell-119" class="cell">
-<div class="sourceCode cell-code" id="cb76"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting the instagram of the gender offense value</span></span>
-<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">30</span>))</span>
-<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a>plt.hist(white_collar_crime_data[<span class="st">'area_km'</span>], bins<span class="op">=</span><span class="dv">100</span>, color<span class="op">=</span><span class="st">'skyblue'</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>)</span>
-<span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Distribution of area_km Value in White Collar Crime Dataset'</span>, fontsize<span class="op">=</span><span class="dv">16</span>)</span>
-<span id="cb76-5"><a href="#cb76-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'area_km Value'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb76-6"><a href="#cb76-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Frequency'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb76-7"><a href="#cb76-7" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.xlim(0, 200) </span></span>
-<span id="cb76-8"><a href="#cb76-8" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
-<span id="cb76-9"><a href="#cb76-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="cell-120" class="cell">
-<div class="sourceCode cell-code" id="cb77"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting the instagram of the white_collar_crime_count_per_capita</span></span>
-<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">30</span>))</span>
-<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a>plt.hist(white_collar_crime_data[<span class="st">'white_collar_crime_count_per_capita'</span>], bins<span class="op">=</span><span class="dv">100</span>, color<span class="op">=</span><span class="st">'skyblue'</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>)</span>
-<span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Distribution of Gender Offense Value in White Collar Crime Dataset'</span>, fontsize<span class="op">=</span><span class="dv">16</span>)</span>
-<span id="cb77-5"><a href="#cb77-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Gender Offense Value'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb77-6"><a href="#cb77-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Frequency'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb77-7"><a href="#cb77-7" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.xlim(0, 200) </span></span>
-<span id="cb77-8"><a href="#cb77-8" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
-<span id="cb77-9"><a href="#cb77-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-118" class="cell" data-execution_count="49">
+<div class="sourceCode cell-code" id="cb80"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting the instagram of the white_collar_est_crime_count</span></span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">30</span>))</span>
+<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a>plt.hist(white_collar_crime_data[<span class="st">'white_collar_est_crime_count'</span>], bins<span class="op">=</span><span class="dv">100</span>, color<span class="op">=</span><span class="st">'skyblue'</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>)</span>
+<span id="cb80-4"><a href="#cb80-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Distribution of white_collar_est_crime_count in  White Collar Crime Dataset'</span>, fontsize<span class="op">=</span><span class="dv">16</span>)</span>
+<span id="cb80-5"><a href="#cb80-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'White Collar Estimated Crime count'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb80-6"><a href="#cb80-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Frequency'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb80-7"><a href="#cb80-7" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.xlim(0, 200) </span></span>
+<span id="cb80-8"><a href="#cb80-8" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb80-9"><a href="#cb80-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-51-output-1.png" class="img-fluid figure-img"></p>
+</figure>
 </div>
-<div id="cell-121" class="cell">
-<div class="sourceCode cell-code" id="cb78"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+<div id="cell-119" class="cell" data-execution_count="50">
+<div class="sourceCode cell-code" id="cb81"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting the instagram of the gender offense value</span></span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">30</span>))</span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>plt.hist(white_collar_crime_data[<span class="st">'area_km'</span>], bins<span class="op">=</span><span class="dv">100</span>, color<span class="op">=</span><span class="st">'skyblue'</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>)</span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Distribution of area_km Value in White Collar Crime Dataset'</span>, fontsize<span class="op">=</span><span class="dv">16</span>)</span>
+<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'area_km Value'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb81-6"><a href="#cb81-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Frequency'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb81-7"><a href="#cb81-7" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.xlim(0, 200) </span></span>
+<span id="cb81-8"><a href="#cb81-8" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb81-9"><a href="#cb81-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-52-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-120" class="cell" data-execution_count="51">
+<div class="sourceCode cell-code" id="cb82"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting the instagram of the white_collar_crime_count_per_capita</span></span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">30</span>))</span>
+<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a>plt.hist(white_collar_crime_data[<span class="st">'white_collar_crime_count_per_capita'</span>], bins<span class="op">=</span><span class="dv">100</span>, color<span class="op">=</span><span class="st">'skyblue'</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>)</span>
+<span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Distribution of Gender Offense Value in White Collar Crime Dataset'</span>, fontsize<span class="op">=</span><span class="dv">16</span>)</span>
+<span id="cb82-5"><a href="#cb82-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Gender Offense Value'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb82-6"><a href="#cb82-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Frequency'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb82-7"><a href="#cb82-7" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.xlim(0, 200) </span></span>
+<span id="cb82-8"><a href="#cb82-8" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb82-9"><a href="#cb82-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-53-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-121" class="cell" data-execution_count="52">
+<div class="sourceCode cell-code" id="cb83"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="52">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Unnamed: 0</th>
+<th data-quarto-table-cell-role="th">GEOID</th>
+<th data-quarto-table-cell-role="th">population</th>
+<th data-quarto-table-cell-role="th">white_collar_est_crime_count</th>
+<th data-quarto-table-cell-role="th">area_km</th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">State</th>
+<th data-quarto-table-cell-role="th">white_collar_crime_count_per_capita</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>20</td>
+<td>24510</td>
+<td>569931</td>
+<td>260</td>
+<td>1.549125e+06</td>
+<td>Baltimore ci</td>
+<td>Maryland</td>
+<td>0.000456</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>18</td>
+<td>24045</td>
+<td>104664</td>
+<td>32</td>
+<td>6.556199e+05</td>
+<td>Wicomico</td>
+<td>Maryland</td>
+<td>0.000306</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>19</td>
+<td>24003</td>
+<td>593286</td>
+<td>173</td>
+<td>1.311831e+06</td>
+<td>Anne Arundel</td>
+<td>Maryland</td>
+<td>0.000292</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>8</td>
+<td>24033</td>
+<td>946971</td>
+<td>114</td>
+<td>7.803926e+05</td>
+<td>Prince George's</td>
+<td>Maryland</td>
+<td>0.000120</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>2</td>
+<td>24031</td>
+<td>1052521</td>
+<td>118</td>
+<td>1.022359e+06</td>
+<td>Montgomery</td>
+<td>Maryland</td>
+<td>0.000112</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
 </div>
 </section>
 <section id="county-by-white_collar_est_crime_count" class="level4">
 <h4 class="anchored" data-anchor-id="county-by-white_collar_est_crime_count">County by white_collar_est_crime_count</h4>
-<div id="cell-123" class="cell">
-<div class="sourceCode cell-code" id="cb79"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Value count of Crime Count by County</span></span>
-<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>count_crime_count_sum <span class="op">=</span> white_collar_crime_data.groupby(<span class="st">'COUNTY'</span>)[<span class="st">'white_collar_est_crime_count'</span>].<span class="bu">sum</span>().reset_index()</span>
-<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>count_crime_count_sum <span class="op">=</span> count_crime_count_sum.sort_values(by<span class="op">=</span><span class="st">'white_collar_est_crime_count'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Estimated crime count by county </span><span class="sc">{</span>count_crime_count_sum<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-123" class="cell" data-execution_count="53">
+<div class="sourceCode cell-code" id="cb84"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Value count of Crime Count by County</span></span>
+<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>count_crime_count_sum <span class="op">=</span> white_collar_crime_data.groupby(<span class="st">'COUNTY'</span>)[<span class="st">'white_collar_est_crime_count'</span>].<span class="bu">sum</span>().reset_index()</span>
+<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a>count_crime_count_sum <span class="op">=</span> count_crime_count_sum.sort_values(by<span class="op">=</span><span class="st">'white_collar_est_crime_count'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Estimated crime count by county </span><span class="sc">{</span>count_crime_count_sum<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Estimated crime count by county              COUNTY  white_collar_est_crime_count
+2      Baltimore ci                           260
+1      Anne Arundel                           173
+9        Montgomery                           118
+10  Prince George's                           114
+16         Wicomico                            32
+4         Frederick                            30
+7            Howard                            21
+22           harles                             3
+15       Washington                             2
+20           arroll                             2
+6           Harford                             2
+18           alvert                             1
+11     Queen Anne's                             1
+13       St. Mary's                             0
+14           Talbot                             0
+12         Somerset                             0
+8              Kent                             0
+17        Worcester                             0
+5           Garrett                             0
+19          aroline                             0
+3        Dorchester                             0
+21             ecil                             0
+0          Allegany                             0</code></pre>
 </div>
-<div id="cell-124" class="cell">
-<div class="sourceCode cell-code" id="cb80"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting count_crime_count based on County variable </span></span>
-<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">30</span>))</span>
-<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a>count_crime_count_sum.plot(kind<span class="op">=</span><span class="st">'bar'</span>, color<span class="op">=</span><span class="st">'skyblue'</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>)</span>
-<span id="cb80-4"><a href="#cb80-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Distribution of count_crime_count_sum based on COUNTY'</span>, fontsize<span class="op">=</span><span class="dv">16</span>)</span>
-<span id="cb80-5"><a href="#cb80-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'COUNTY'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb80-6"><a href="#cb80-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Count'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb80-7"><a href="#cb80-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb80-8"><a href="#cb80-8" aria-hidden="true" tabindex="-1"></a>plt.grid(axis<span class="op">=</span><span class="st">'y'</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
-<span id="cb80-9"><a href="#cb80-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-124" class="cell" data-execution_count="54">
+<div class="sourceCode cell-code" id="cb86"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting count_crime_count based on County variable </span></span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">30</span>))</span>
+<span id="cb86-3"><a href="#cb86-3" aria-hidden="true" tabindex="-1"></a>count_crime_count_sum.plot(kind<span class="op">=</span><span class="st">'bar'</span>, color<span class="op">=</span><span class="st">'skyblue'</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>)</span>
+<span id="cb86-4"><a href="#cb86-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Distribution of count_crime_count_sum based on COUNTY'</span>, fontsize<span class="op">=</span><span class="dv">16</span>)</span>
+<span id="cb86-5"><a href="#cb86-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'COUNTY'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb86-6"><a href="#cb86-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Count'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb86-7"><a href="#cb86-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb86-8"><a href="#cb86-8" aria-hidden="true" tabindex="-1"></a>plt.grid(axis<span class="op">=</span><span class="st">'y'</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb86-9"><a href="#cb86-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<pre><code>&lt;Figure size 2000x3000 with 0 Axes&gt;</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-56-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
 <section id="county-by-white_collar_crime_count_per_capita" class="level4">
 <h4 class="anchored" data-anchor-id="county-by-white_collar_crime_count_per_capita">County by white_collar_crime_count_per_capita</h4>
-<div id="cell-126" class="cell">
-<div class="sourceCode cell-code" id="cb81"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.columns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-126" class="cell" data-execution_count="55">
+<div class="sourceCode cell-code" id="cb88"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.columns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="55">
+<pre><code>Index(['Unnamed: 0', 'GEOID', 'population', 'white_collar_est_crime_count',
+       'area_km', 'COUNTY', 'State', 'white_collar_crime_count_per_capita'],
+      dtype='object')</code></pre>
 </div>
-<div id="cell-127" class="cell">
-<div class="sourceCode cell-code" id="cb82"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Value count of white_collar_crime_count_per_capita'</span></span>
-<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>count_crime_count_per_capita_sum <span class="op">=</span> white_collar_crime_data.groupby(<span class="st">'COUNTY'</span>)[<span class="st">'white_collar_crime_count_per_capita'</span>].<span class="bu">sum</span>().reset_index()</span>
-<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a>count_crime_count_per_capita_sum  <span class="op">=</span> count_crime_count_per_capita_sum.sort_values(by<span class="op">=</span><span class="st">'white_collar_crime_count_per_capita'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Estimated white_collar_crime_count_per_capita by county </span><span class="sc">{</span>count_crime_count_per_capita_sum<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="cell-128" class="cell">
-<div class="sourceCode cell-code" id="cb83"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting white_collar_crime_count_per_capita based on County variable </span></span>
-<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">30</span>))</span>
-<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a>count_crime_count_per_capita_sum.plot(kind<span class="op">=</span><span class="st">'bar'</span>, color<span class="op">=</span><span class="st">'skyblue'</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>)</span>
-<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Distribution of count_crime_count_sum based on COUNTY'</span>, fontsize<span class="op">=</span><span class="dv">16</span>)</span>
-<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'COUNTY'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb83-6"><a href="#cb83-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Count'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb83-7"><a href="#cb83-7" aria-hidden="true" tabindex="-1"></a>plt.grid(axis<span class="op">=</span><span class="st">'y'</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
-<span id="cb83-8"><a href="#cb83-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-127" class="cell" data-execution_count="56">
+<div class="sourceCode cell-code" id="cb90"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Value count of white_collar_crime_count_per_capita'</span></span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>count_crime_count_per_capita_sum <span class="op">=</span> white_collar_crime_data.groupby(<span class="st">'COUNTY'</span>)[<span class="st">'white_collar_crime_count_per_capita'</span>].<span class="bu">sum</span>().reset_index()</span>
+<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a>count_crime_count_per_capita_sum  <span class="op">=</span> count_crime_count_per_capita_sum.sort_values(by<span class="op">=</span><span class="st">'white_collar_crime_count_per_capita'</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Estimated white_collar_crime_count_per_capita by county </span><span class="sc">{</span>count_crime_count_per_capita_sum<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Estimated white_collar_crime_count_per_capita by county              COUNTY  white_collar_crime_count_per_capita
+2      Baltimore ci                             0.000456
+16         Wicomico                             0.000306
+1      Anne Arundel                             0.000292
+10  Prince George's                             0.000120
+9        Montgomery                             0.000112
+4         Frederick                             0.000105
+7            Howard                             0.000063
+11     Queen Anne's                             0.000019
+22           harles                             0.000018
+15       Washington                             0.000013
+20           arroll                             0.000011
+18           alvert                             0.000011
+6           Harford                             0.000008
+8              Kent                             0.000000
+5           Garrett                             0.000000
+12         Somerset                             0.000000
+13       St. Mary's                             0.000000
+14           Talbot                             0.000000
+3        Dorchester                             0.000000
+17        Worcester                             0.000000
+19          aroline                             0.000000
+21             ecil                             0.000000
+0          Allegany                             0.000000</code></pre>
+</div>
+</div>
+<div id="cell-128" class="cell" data-execution_count="57">
+<div class="sourceCode cell-code" id="cb92"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotting white_collar_crime_count_per_capita based on County variable </span></span>
+<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">20</span>, <span class="dv">30</span>))</span>
+<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a>count_crime_count_per_capita_sum.plot(kind<span class="op">=</span><span class="st">'bar'</span>, color<span class="op">=</span><span class="st">'skyblue'</span>, edgecolor<span class="op">=</span><span class="st">'black'</span>)</span>
+<span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Distribution of count_crime_count_sum based on COUNTY'</span>, fontsize<span class="op">=</span><span class="dv">16</span>)</span>
+<span id="cb92-5"><a href="#cb92-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'COUNTY'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb92-6"><a href="#cb92-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Count'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb92-7"><a href="#cb92-7" aria-hidden="true" tabindex="-1"></a>plt.grid(axis<span class="op">=</span><span class="st">'y'</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb92-8"><a href="#cb92-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<pre><code>&lt;Figure size 2000x3000 with 0 Axes&gt;</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-59-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
 </section>
@@ -1712,62 +2024,144 @@ There is a significant difference in race offense values across county groups.</
 <p>The relation between variables are investigated in this section.</p>
 <section id="correlation-analysis-1" class="level3">
 <h3 class="anchored" data-anchor-id="correlation-analysis-1">Correlation Analysis</h3>
-<div id="cell-132" class="cell">
-<div class="sourceCode cell-code" id="cb84"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a>columns <span class="op">=</span> [<span class="st">'population'</span>, <span class="st">'white_collar_est_crime_count'</span>, <span class="st">'area_km'</span>, <span class="st">'white_collar_crime_count_per_capita'</span>]</span>
-<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>numerical_subset <span class="op">=</span> white_collar_crime_data[columns]</span>
-<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a>corr <span class="op">=</span> numerical_subset.corr()</span>
-<span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">10</span>))</span>
-<span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a>sns.heatmap(corr, annot<span class="op">=</span><span class="va">True</span>, cmap<span class="op">=</span><span class="st">'coolwarm'</span>, fmt<span class="op">=</span><span class="st">'.2f'</span>, cbar<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb84-6"><a href="#cb84-6" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Correlation Matrix between gender_offense_value, race_offense_value and population "</span>)</span>
-<span id="cb84-7"><a href="#cb84-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-132" class="cell" data-execution_count="58">
+<div class="sourceCode cell-code" id="cb94"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>columns <span class="op">=</span> [<span class="st">'population'</span>, <span class="st">'white_collar_est_crime_count'</span>, <span class="st">'area_km'</span>, <span class="st">'white_collar_crime_count_per_capita'</span>]</span>
+<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a>numerical_subset <span class="op">=</span> white_collar_crime_data[columns]</span>
+<span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a>corr <span class="op">=</span> numerical_subset.corr()</span>
+<span id="cb94-4"><a href="#cb94-4" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">10</span>))</span>
+<span id="cb94-5"><a href="#cb94-5" aria-hidden="true" tabindex="-1"></a>sns.heatmap(corr, annot<span class="op">=</span><span class="va">True</span>, cmap<span class="op">=</span><span class="st">'coolwarm'</span>, fmt<span class="op">=</span><span class="st">'.2f'</span>, cbar<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb94-6"><a href="#cb94-6" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Correlation Matrix between gender_offense_value, race_offense_value and population "</span>)</span>
+<span id="cb94-7"><a href="#cb94-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-60-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
 <section id="cross-tabulation-1" class="level3">
 <h3 class="anchored" data-anchor-id="cross-tabulation-1">Cross Tabulation</h3>
 <p>The categarical columns were explored using cross tabulation.</p>
-<div id="cell-135" class="cell">
-<div class="sourceCode cell-code" id="cb85"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.columns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-135" class="cell" data-execution_count="59">
+<div class="sourceCode cell-code" id="cb95"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.columns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="59">
+<pre><code>Index(['Unnamed: 0', 'GEOID', 'population', 'white_collar_est_crime_count',
+       'area_km', 'COUNTY', 'State', 'white_collar_crime_count_per_capita'],
+      dtype='object')</code></pre>
+</div>
 </div>
 <section id="county-and-population-and-white-collar-estimated-crime-count" class="level4">
 <h4 class="anchored" data-anchor-id="county-and-population-and-white-collar-estimated-crime-count">county and population and white collar estimated crime count</h4>
 <p>Based on the cross tabulation between population and white collar estimated crime count, the county with the highest population didn’t have the highest crime count but was amongst the highest crime count values. But the county with the higher white collar crime count was Baltimore City.</p>
-<div id="cell-138" class="cell">
-<div class="sourceCode cell-code" id="cb86"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross tabulation of county's population and white_collar_crime_est</span></span>
-<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a>countys_population <span class="op">=</span> white_collar_crime_data.groupby([<span class="st">'State'</span>, <span class="st">'COUNTY'</span>])[[<span class="st">'population'</span>, <span class="st">'white_collar_est_crime_count'</span>]].<span class="bu">sum</span>().unstack(level<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb86-3"><a href="#cb86-3" aria-hidden="true" tabindex="-1"></a>countys_population <span class="op">=</span> countys_population.loc[countys_population.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>).sort_values(ascending<span class="op">=</span><span class="va">False</span>).index]</span>
-<span id="cb86-4"><a href="#cb86-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'white collar crime estimate and population </span><span class="sc">{</span>countys_population<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-138" class="cell" data-execution_count="60">
+<div class="sourceCode cell-code" id="cb97"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross tabulation of county's population and white_collar_crime_est</span></span>
+<span id="cb97-2"><a href="#cb97-2" aria-hidden="true" tabindex="-1"></a>countys_population <span class="op">=</span> white_collar_crime_data.groupby([<span class="st">'State'</span>, <span class="st">'COUNTY'</span>])[[<span class="st">'population'</span>, <span class="st">'white_collar_est_crime_count'</span>]].<span class="bu">sum</span>().unstack(level<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb97-3"><a href="#cb97-3" aria-hidden="true" tabindex="-1"></a>countys_population <span class="op">=</span> countys_population.loc[countys_population.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>).sort_values(ascending<span class="op">=</span><span class="va">False</span>).index]</span>
+<span id="cb97-4"><a href="#cb97-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'white collar crime estimate and population </span><span class="sc">{</span>countys_population<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>white collar crime estimate and population                 population white_collar_est_crime_count
+State             Maryland                     Maryland
+COUNTY                                                 
+Montgomery         1052521                          118
+Prince George's     946971                          114
+Anne Arundel        593286                          173
+Baltimore ci        569931                          260
+Howard              335411                           21
+Frederick           287079                           30
+Harford             263867                            2
+arroll              175305                            2
+harles              170102                            3
+Washington          155590                            2
+St. Mary's          114877                            0
+ecil                104942                            0
+Wicomico            104664                           32
+alvert               94573                            1
+Allegany             67267                            0
+Worcester            53866                            0
+Queen Anne's         51711                            1
+Talbot               37932                            0
+aroline              33433                            0
+Dorchester           32726                            0
+Garrett              28579                            0
+Somerset             24546                            0
+Kent                 19320                            0</code></pre>
 </div>
-<div id="cell-139" class="cell">
-<div class="sourceCode cell-code" id="cb87"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizing population by county</span></span>
-<span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a>countys_population.plot(kind<span class="op">=</span><span class="st">'bar'</span>, stacked<span class="op">=</span><span class="va">False</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), colormap<span class="op">=</span><span class="st">'Set2'</span>)</span>
-<span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Population by County"</span>)</span>
-<span id="cb87-4"><a href="#cb87-4" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"County"</span>)</span>
-<span id="cb87-5"><a href="#cb87-5" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Count"</span>)</span>
-<span id="cb87-6"><a href="#cb87-6" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">'right'</span>)</span>
-<span id="cb87-7"><a href="#cb87-7" aria-hidden="true" tabindex="-1"></a>plt.legend(title<span class="op">=</span><span class="st">'State'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">1.05</span>, <span class="dv">1</span>), loc<span class="op">=</span><span class="st">'upper left'</span>)</span>
-<span id="cb87-8"><a href="#cb87-8" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb87-9"><a href="#cb87-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-139" class="cell" data-execution_count="61">
+<div class="sourceCode cell-code" id="cb99"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizing population by county</span></span>
+<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a>countys_population.plot(kind<span class="op">=</span><span class="st">'bar'</span>, stacked<span class="op">=</span><span class="va">False</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), colormap<span class="op">=</span><span class="st">'Set2'</span>)</span>
+<span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Population by County"</span>)</span>
+<span id="cb99-4"><a href="#cb99-4" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"County"</span>)</span>
+<span id="cb99-5"><a href="#cb99-5" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Count"</span>)</span>
+<span id="cb99-6"><a href="#cb99-6" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">'right'</span>)</span>
+<span id="cb99-7"><a href="#cb99-7" aria-hidden="true" tabindex="-1"></a>plt.legend(title<span class="op">=</span><span class="st">'State'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">1.05</span>, <span class="dv">1</span>), loc<span class="op">=</span><span class="st">'upper left'</span>)</span>
+<span id="cb99-8"><a href="#cb99-8" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb99-9"><a href="#cb99-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-63-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
 <section id="county-and-population-and-white-collar-estimated-crime-count-1" class="level4">
 <h4 class="anchored" data-anchor-id="county-and-population-and-white-collar-estimated-crime-count-1">county and population and white collar estimated crime count</h4>
 <p>Based on the cross tabulation between population and white collar crime count per capita, the county with the highest population didn’t have the highest crime count per capita but was amongst the highest crime count values. But the county with the higher white collar crime count was Baltimore City.</p>
-<div id="cell-142" class="cell">
-<div class="sourceCode cell-code" id="cb88"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross tabulation of county's population and crime_per_capita_by_county</span></span>
-<span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a>crime_per_capita_by_county <span class="op">=</span> white_collar_crime_data.groupby([<span class="st">'State'</span>, <span class="st">'COUNTY'</span>])[[<span class="st">'population'</span>, <span class="st">'white_collar_crime_count_per_capita'</span>]].<span class="bu">sum</span>().unstack(level<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb88-3"><a href="#cb88-3" aria-hidden="true" tabindex="-1"></a>crime_per_capita_by_county <span class="op">=</span> crime_per_capita_by_county.loc[crime_per_capita_by_county.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>).sort_values(ascending<span class="op">=</span><span class="va">False</span>).index]</span>
-<span id="cb88-4"><a href="#cb88-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'crime_per_capita_by_county and population </span><span class="sc">{</span>crime_per_capita_by_county<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-142" class="cell" data-execution_count="62">
+<div class="sourceCode cell-code" id="cb100"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross tabulation of county's population and crime_per_capita_by_county</span></span>
+<span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a>crime_per_capita_by_county <span class="op">=</span> white_collar_crime_data.groupby([<span class="st">'State'</span>, <span class="st">'COUNTY'</span>])[[<span class="st">'population'</span>, <span class="st">'white_collar_crime_count_per_capita'</span>]].<span class="bu">sum</span>().unstack(level<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a>crime_per_capita_by_county <span class="op">=</span> crime_per_capita_by_county.loc[crime_per_capita_by_county.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>).sort_values(ascending<span class="op">=</span><span class="va">False</span>).index]</span>
+<span id="cb100-4"><a href="#cb100-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'crime_per_capita_by_county and population </span><span class="sc">{</span>crime_per_capita_by_county<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>crime_per_capita_by_county and population                 population white_collar_crime_count_per_capita
+State             Maryland                            Maryland
+COUNTY                                                        
+Montgomery         1052521                            0.000112
+Prince George's     946971                            0.000120
+Anne Arundel        593286                            0.000292
+Baltimore ci        569931                            0.000456
+Howard              335411                            0.000063
+Frederick           287079                            0.000105
+Harford             263867                            0.000008
+arroll              175305                            0.000011
+harles              170102                            0.000018
+Washington          155590                            0.000013
+St. Mary's          114877                            0.000000
+ecil                104942                            0.000000
+Wicomico            104664                            0.000306
+alvert               94573                            0.000011
+Allegany             67267                            0.000000
+Worcester            53866                            0.000000
+Queen Anne's         51711                            0.000019
+Talbot               37932                            0.000000
+aroline              33433                            0.000000
+Dorchester           32726                            0.000000
+Garrett              28579                            0.000000
+Somerset             24546                            0.000000
+Kent                 19320                            0.000000</code></pre>
 </div>
-<div id="cell-143" class="cell">
-<div class="sourceCode cell-code" id="cb89"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizing crime per county by county</span></span>
-<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a>crime_per_capita_by_county.plot(kind<span class="op">=</span><span class="st">'bar'</span>, stacked<span class="op">=</span><span class="va">False</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), colormap<span class="op">=</span><span class="st">'Set2'</span>)</span>
-<span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Crime per Capita by County"</span>)</span>
-<span id="cb89-4"><a href="#cb89-4" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"County"</span>)</span>
-<span id="cb89-5"><a href="#cb89-5" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Count"</span>)</span>
-<span id="cb89-6"><a href="#cb89-6" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">'right'</span>)</span>
-<span id="cb89-7"><a href="#cb89-7" aria-hidden="true" tabindex="-1"></a>plt.legend(title<span class="op">=</span><span class="st">'State'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">1.05</span>, <span class="dv">1</span>), loc<span class="op">=</span><span class="st">'upper left'</span>)</span>
-<span id="cb89-8"><a href="#cb89-8" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb89-9"><a href="#cb89-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-143" class="cell" data-execution_count="63">
+<div class="sourceCode cell-code" id="cb102"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizing crime per county by county</span></span>
+<span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a>crime_per_capita_by_county.plot(kind<span class="op">=</span><span class="st">'bar'</span>, stacked<span class="op">=</span><span class="va">False</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>), colormap<span class="op">=</span><span class="st">'Set2'</span>)</span>
+<span id="cb102-3"><a href="#cb102-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Crime per Capita by County"</span>)</span>
+<span id="cb102-4"><a href="#cb102-4" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"County"</span>)</span>
+<span id="cb102-5"><a href="#cb102-5" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Count"</span>)</span>
+<span id="cb102-6"><a href="#cb102-6" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">'right'</span>)</span>
+<span id="cb102-7"><a href="#cb102-7" aria-hidden="true" tabindex="-1"></a>plt.legend(title<span class="op">=</span><span class="st">'State'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">1.05</span>, <span class="dv">1</span>), loc<span class="op">=</span><span class="st">'upper left'</span>)</span>
+<span id="cb102-8"><a href="#cb102-8" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb102-9"><a href="#cb102-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-65-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
 </section>
@@ -1777,29 +2171,43 @@ There is a significant difference in race offense values across county groups.</
 <section id="white-collar-estimated-crime-count-and-county" class="level4">
 <h4 class="anchored" data-anchor-id="white-collar-estimated-crime-count-and-county">White Collar Estimated Crime Count and County</h4>
 <p>Baltimore City looked to have the highest white collar estimated crime count.</p>
-<div id="cell-148" class="cell">
-<div class="sourceCode cell-code" id="cb90"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizing estimated crime count and county</span></span>
-<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>))</span>
-<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a>sns.violinplot(x<span class="op">=</span><span class="st">'COUNTY'</span>, y<span class="op">=</span><span class="st">'white_collar_est_crime_count'</span>, data<span class="op">=</span>white_collar_crime_data)</span>
-<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"White Collar Estimated Count by County"</span>)</span>
-<span id="cb90-5"><a href="#cb90-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"County"</span>)</span>
-<span id="cb90-6"><a href="#cb90-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Estimated White Collar Crime Count"</span>)</span>
-<span id="cb90-7"><a href="#cb90-7" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">90</span>)</span>
-<span id="cb90-8"><a href="#cb90-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-148" class="cell" data-execution_count="64">
+<div class="sourceCode cell-code" id="cb103"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizing estimated crime count and county</span></span>
+<span id="cb103-2"><a href="#cb103-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>))</span>
+<span id="cb103-3"><a href="#cb103-3" aria-hidden="true" tabindex="-1"></a>sns.violinplot(x<span class="op">=</span><span class="st">'COUNTY'</span>, y<span class="op">=</span><span class="st">'white_collar_est_crime_count'</span>, data<span class="op">=</span>white_collar_crime_data)</span>
+<span id="cb103-4"><a href="#cb103-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"White Collar Estimated Count by County"</span>)</span>
+<span id="cb103-5"><a href="#cb103-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"County"</span>)</span>
+<span id="cb103-6"><a href="#cb103-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Estimated White Collar Crime Count"</span>)</span>
+<span id="cb103-7"><a href="#cb103-7" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">90</span>)</span>
+<span id="cb103-8"><a href="#cb103-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-66-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
 <section id="white-collar-estimated-crime-count-per-capita-and-county" class="level4">
 <h4 class="anchored" data-anchor-id="white-collar-estimated-crime-count-per-capita-and-county">White Collar Estimated Crime Count Per Capita and County</h4>
 <p>Baltimore City looked to have the highest white collar estimated crime count per capita.</p>
-<div id="cell-151" class="cell">
-<div class="sourceCode cell-code" id="cb91"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizing white_collar_crime_count_per_capita and county</span></span>
-<span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>))</span>
-<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a>sns.violinplot(x<span class="op">=</span><span class="st">'COUNTY'</span>, y<span class="op">=</span><span class="st">'white_collar_crime_count_per_capita'</span>, data<span class="op">=</span>white_collar_crime_data)</span>
-<span id="cb91-4"><a href="#cb91-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"white_collar_crime_count_per_capita by County"</span>)</span>
-<span id="cb91-5"><a href="#cb91-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"County"</span>)</span>
-<span id="cb91-6"><a href="#cb91-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"white_collar_crime_count_per_capita"</span>)</span>
-<span id="cb91-7"><a href="#cb91-7" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">90</span>)</span>
-<span id="cb91-8"><a href="#cb91-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-151" class="cell" data-execution_count="65">
+<div class="sourceCode cell-code" id="cb104"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizing white_collar_crime_count_per_capita and county</span></span>
+<span id="cb104-2"><a href="#cb104-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>))</span>
+<span id="cb104-3"><a href="#cb104-3" aria-hidden="true" tabindex="-1"></a>sns.violinplot(x<span class="op">=</span><span class="st">'COUNTY'</span>, y<span class="op">=</span><span class="st">'white_collar_crime_count_per_capita'</span>, data<span class="op">=</span>white_collar_crime_data)</span>
+<span id="cb104-4"><a href="#cb104-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"white_collar_crime_count_per_capita by County"</span>)</span>
+<span id="cb104-5"><a href="#cb104-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"County"</span>)</span>
+<span id="cb104-6"><a href="#cb104-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"white_collar_crime_count_per_capita"</span>)</span>
+<span id="cb104-7"><a href="#cb104-7" aria-hidden="true" tabindex="-1"></a>plt.xticks(rotation<span class="op">=</span><span class="dv">90</span>)</span>
+<span id="cb104-8"><a href="#cb104-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-67-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
 </section>
@@ -1810,50 +2218,104 @@ There is a significant difference in race offense values across county groups.</
 <section id="skewness-and-kurtosis-1" class="level3">
 <h3 class="anchored" data-anchor-id="skewness-and-kurtosis-1">Skewness and Kurtosis</h3>
 <p>The Skewness and Kurtosis of the numerical values were investigated. The columns did not look to have a great skewness and kurtosis.</p>
-<div id="cell-156" class="cell">
-<div class="sourceCode cell-code" id="cb92"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>columns <span class="op">=</span> [<span class="st">'population'</span>, <span class="st">'white_collar_est_crime_count'</span>, <span class="st">'white_collar_crime_count_per_capita'</span>]</span>
-<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a>columns_skewness <span class="op">=</span> white_collar_crime_data[columns].skew()</span>
-<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Skewness </span><span class="sc">{</span>columns_skewness<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-156" class="cell" data-execution_count="66">
+<div class="sourceCode cell-code" id="cb105"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a>columns <span class="op">=</span> [<span class="st">'population'</span>, <span class="st">'white_collar_est_crime_count'</span>, <span class="st">'white_collar_crime_count_per_capita'</span>]</span>
+<span id="cb105-2"><a href="#cb105-2" aria-hidden="true" tabindex="-1"></a>columns_skewness <span class="op">=</span> white_collar_crime_data[columns].skew()</span>
+<span id="cb105-3"><a href="#cb105-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Skewness </span><span class="sc">{</span>columns_skewness<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Skewness population                             1.892159
+white_collar_est_crime_count           2.379657
+white_collar_crime_count_per_capita    2.208424
+dtype: float64</code></pre>
 </div>
-<div id="cell-157" class="cell">
-<div class="sourceCode cell-code" id="cb93"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>columns_kurtosis <span class="op">=</span> white_collar_crime_data[columns].kurt()</span>
-<span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Kurtosis </span><span class="sc">{</span>columns_kurtosis<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="cell-158" class="cell">
-<div class="sourceCode cell-code" id="cb94"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Visualizing skewness and kurtosus </span></span>
-<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="dv">6</span>))</span>
-<span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, col <span class="kw">in</span> <span class="bu">enumerate</span>(columns):</span>
-<span id="cb94-4"><a href="#cb94-4" aria-hidden="true" tabindex="-1"></a>    sns.histplot(white_collar_crime_data[col], kde<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>ax[i])</span>
-<span id="cb94-5"><a href="#cb94-5" aria-hidden="true" tabindex="-1"></a>    ax[i].set_title(<span class="ss">f'Distribution plot of </span><span class="sc">{</span>col<span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb94-6"><a href="#cb94-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb94-7"><a href="#cb94-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-157" class="cell" data-execution_count="67">
+<div class="sourceCode cell-code" id="cb107"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a>columns_kurtosis <span class="op">=</span> white_collar_crime_data[columns].kurt()</span>
+<span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Kurtosis </span><span class="sc">{</span>columns_kurtosis<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Kurtosis population                             2.911969
+white_collar_est_crime_count           5.339489
+white_collar_crime_count_per_capita    4.391282
+dtype: float64</code></pre>
+</div>
+</div>
+<div id="cell-158" class="cell" data-execution_count="68">
+<div class="sourceCode cell-code" id="cb109"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Visualizing skewness and kurtosus </span></span>
+<span id="cb109-2"><a href="#cb109-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="dv">6</span>))</span>
+<span id="cb109-3"><a href="#cb109-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, col <span class="kw">in</span> <span class="bu">enumerate</span>(columns):</span>
+<span id="cb109-4"><a href="#cb109-4" aria-hidden="true" tabindex="-1"></a>    sns.histplot(white_collar_crime_data[col], kde<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>ax[i])</span>
+<span id="cb109-5"><a href="#cb109-5" aria-hidden="true" tabindex="-1"></a>    ax[i].set_title(<span class="ss">f'Distribution plot of </span><span class="sc">{</span>col<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb109-6"><a href="#cb109-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb109-7"><a href="#cb109-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/opt/anaconda3/lib/python3.11/site-packages/seaborn/_oldcore.py:1119: FutureWarning: use_inf_as_na option is deprecated and will be removed in a future version. Convert inf values to NaN before operating instead.
+  with pd.option_context('mode.use_inf_as_na', True):
+/opt/anaconda3/lib/python3.11/site-packages/seaborn/_oldcore.py:1119: FutureWarning: use_inf_as_na option is deprecated and will be removed in a future version. Convert inf values to NaN before operating instead.
+  with pd.option_context('mode.use_inf_as_na', True):
+/opt/anaconda3/lib/python3.11/site-packages/seaborn/_oldcore.py:1119: FutureWarning: use_inf_as_na option is deprecated and will be removed in a future version. Convert inf values to NaN before operating instead.
+  with pd.option_context('mode.use_inf_as_na', True):</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-70-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
 <section id="normalization-1" class="level3">
 <h3 class="anchored" data-anchor-id="normalization-1">Normalization</h3>
 <p>Although the data was not too skewed, the log transformation was applied. After the log transfromation, the numerical columns become even more normal and had an even smaller skewness and kurtosis</p>
-<div id="cell-161" class="cell">
-<div class="sourceCode cell-code" id="cb95"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Appplying log transformation to the numerical columns </span></span>
-<span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a>columns <span class="op">=</span> [<span class="st">'population'</span>, <span class="st">'white_collar_est_crime_count'</span>, <span class="st">'white_collar_crime_count_per_capita'</span>]</span>
-<span id="cb95-3"><a href="#cb95-3" aria-hidden="true" tabindex="-1"></a>log_columns <span class="op">=</span> white_collar_crime_data[columns].<span class="bu">apply</span>(<span class="kw">lambda</span> x: x.<span class="bu">apply</span>(<span class="kw">lambda</span> y: np.log(y <span class="op">+</span> <span class="dv">1</span>) <span class="cf">if</span> y <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="dv">0</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-161" class="cell" data-execution_count="69">
+<div class="sourceCode cell-code" id="cb111"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Appplying log transformation to the numerical columns </span></span>
+<span id="cb111-2"><a href="#cb111-2" aria-hidden="true" tabindex="-1"></a>columns <span class="op">=</span> [<span class="st">'population'</span>, <span class="st">'white_collar_est_crime_count'</span>, <span class="st">'white_collar_crime_count_per_capita'</span>]</span>
+<span id="cb111-3"><a href="#cb111-3" aria-hidden="true" tabindex="-1"></a>log_columns <span class="op">=</span> white_collar_crime_data[columns].<span class="bu">apply</span>(<span class="kw">lambda</span> x: x.<span class="bu">apply</span>(<span class="kw">lambda</span> y: np.log(y <span class="op">+</span> <span class="dv">1</span>) <span class="cf">if</span> y <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="dv">0</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="cell-162" class="cell">
-<div class="sourceCode cell-code" id="cb96"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Visualizing columns transformed with logarithm</span></span>
-<span id="cb96-2"><a href="#cb96-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="dv">6</span>))</span>
-<span id="cb96-3"><a href="#cb96-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, col <span class="kw">in</span> <span class="bu">enumerate</span>(log_columns):</span>
-<span id="cb96-4"><a href="#cb96-4" aria-hidden="true" tabindex="-1"></a>    sns.histplot(log_columns[col], kde<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>ax[i])</span>
-<span id="cb96-5"><a href="#cb96-5" aria-hidden="true" tabindex="-1"></a>    ax[i].set_title(<span class="ss">f'Log Transformed Distribution of </span><span class="sc">{</span>col<span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb96-6"><a href="#cb96-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb96-7"><a href="#cb96-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-162" class="cell" data-execution_count="70">
+<div class="sourceCode cell-code" id="cb112"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Visualizing columns transformed with logarithm</span></span>
+<span id="cb112-2"><a href="#cb112-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="dv">6</span>))</span>
+<span id="cb112-3"><a href="#cb112-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, col <span class="kw">in</span> <span class="bu">enumerate</span>(log_columns):</span>
+<span id="cb112-4"><a href="#cb112-4" aria-hidden="true" tabindex="-1"></a>    sns.histplot(log_columns[col], kde<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>ax[i])</span>
+<span id="cb112-5"><a href="#cb112-5" aria-hidden="true" tabindex="-1"></a>    ax[i].set_title(<span class="ss">f'Log Transformed Distribution of </span><span class="sc">{</span>col<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb112-6"><a href="#cb112-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb112-7"><a href="#cb112-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/opt/anaconda3/lib/python3.11/site-packages/seaborn/_oldcore.py:1119: FutureWarning: use_inf_as_na option is deprecated and will be removed in a future version. Convert inf values to NaN before operating instead.
+  with pd.option_context('mode.use_inf_as_na', True):
+/opt/anaconda3/lib/python3.11/site-packages/seaborn/_oldcore.py:1119: FutureWarning: use_inf_as_na option is deprecated and will be removed in a future version. Convert inf values to NaN before operating instead.
+  with pd.option_context('mode.use_inf_as_na', True):
+/opt/anaconda3/lib/python3.11/site-packages/seaborn/_oldcore.py:1119: FutureWarning: use_inf_as_na option is deprecated and will be removed in a future version. Convert inf values to NaN before operating instead.
+  with pd.option_context('mode.use_inf_as_na', True):</code></pre>
 </div>
-<div id="cell-163" class="cell">
-<div class="sourceCode cell-code" id="cb97"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The skewness of the log transformed columns </span></span>
-<span id="cb97-2"><a href="#cb97-2" aria-hidden="true" tabindex="-1"></a>log_columns_skewness <span class="op">=</span> log_columns.skew()</span>
-<span id="cb97-3"><a href="#cb97-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Skewness of log columns </span><span class="sc">{</span>log_columns_skewness<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-72-output-2.png" class="img-fluid figure-img"></p>
+</figure>
 </div>
-<div id="cell-164" class="cell">
-<div class="sourceCode cell-code" id="cb98"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>log_columns_kurtosis <span class="op">=</span> log_columns.kurt()</span>
-<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Kurtosis of log columns </span><span class="sc">{</span>log_columns_kurtosis<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+<div id="cell-163" class="cell" data-execution_count="71">
+<div class="sourceCode cell-code" id="cb114"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The skewness of the log transformed columns </span></span>
+<span id="cb114-2"><a href="#cb114-2" aria-hidden="true" tabindex="-1"></a>log_columns_skewness <span class="op">=</span> log_columns.skew()</span>
+<span id="cb114-3"><a href="#cb114-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Skewness of log columns </span><span class="sc">{</span>log_columns_skewness<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Skewness of log columns population                             0.303765
+white_collar_est_crime_count           0.968155
+white_collar_crime_count_per_capita    2.208234
+dtype: float64</code></pre>
+</div>
+</div>
+<div id="cell-164" class="cell" data-execution_count="72">
+<div class="sourceCode cell-code" id="cb116"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a>log_columns_kurtosis <span class="op">=</span> log_columns.kurt()</span>
+<span id="cb116-2"><a href="#cb116-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Kurtosis of log columns </span><span class="sc">{</span>log_columns_kurtosis<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Kurtosis of log columns population                            -0.897635
+white_collar_est_crime_count          -0.633654
+white_collar_crime_count_per_capita    4.390204
+dtype: float64</code></pre>
+</div>
 </div>
 </section>
 </section>
@@ -1862,67 +2324,511 @@ There is a significant difference in race offense values across county groups.</
 <p>The relationship between the variables was investigated using statistical insights.</p>
 <section id="anova-1" class="level3">
 <h3 class="anchored" data-anchor-id="anova-1">ANOVA</h3>
-<div id="cell-168" class="cell">
-<div class="sourceCode cell-code" id="cb99"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparing population for the counties in the dataset</span></span>
-<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a>grouping_pop_by_county <span class="op">=</span> [u[<span class="st">'population'</span>] <span class="cf">for</span> _, u <span class="kw">in</span> white_collar_crime_data.groupby(<span class="st">'COUNTY'</span>)]</span>
-<span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a>f_statistics, p_value <span class="op">=</span> f_oneway(<span class="op">*</span>grouping_pop_by_county)</span>
-<span id="cb99-4"><a href="#cb99-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&lt;</span> <span class="fl">0.05</span>:</span>
-<span id="cb99-5"><a href="#cb99-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is a significant difference in population groups in the counties of Maryland."</span>)</span>
-<span id="cb99-6"><a href="#cb99-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb99-7"><a href="#cb99-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is no significant difference in population groups in the counties of Maryland"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-168" class="cell" data-execution_count="73">
+<div class="sourceCode cell-code" id="cb118"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparing population for the counties in the dataset</span></span>
+<span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a>grouping_pop_by_county <span class="op">=</span> [u[<span class="st">'population'</span>] <span class="cf">for</span> _, u <span class="kw">in</span> white_collar_crime_data.groupby(<span class="st">'COUNTY'</span>)]</span>
+<span id="cb118-3"><a href="#cb118-3" aria-hidden="true" tabindex="-1"></a>f_statistics, p_value <span class="op">=</span> f_oneway(<span class="op">*</span>grouping_pop_by_county)</span>
+<span id="cb118-4"><a href="#cb118-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&lt;</span> <span class="fl">0.05</span>:</span>
+<span id="cb118-5"><a href="#cb118-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is a significant difference in population groups in the counties of Maryland."</span>)</span>
+<span id="cb118-6"><a href="#cb118-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb118-7"><a href="#cb118-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is no significant difference in population groups in the counties of Maryland"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>There is no significant difference in population groups in the counties of Maryland</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/opt/anaconda3/lib/python3.11/site-packages/scipy/stats/_axis_nan_policy.py:567: SmallSampleWarning: all input arrays have length 1.  f_oneway requires that at least one input has length greater than 1.
+  if is_too_small(samples, kwds):
+/var/folders/86/5f040sy516q4gjdt2zq5d7ph0000gn/T/ipykernel_10238/2497790013.py:3: SmallSampleWarning: One or more sample arguments is too small; all returned values will be NaN. See documentation for sample size requirements.
+  f_statistics, p_value = f_oneway(*grouping_pop_by_county)</code></pre>
+</div>
 </div>
 </section>
 <section id="chi-square-test" class="level3">
 <h3 class="anchored" data-anchor-id="chi-square-test">Chi-Square Test</h3>
 <p>Is there a significant difference in the white collar crime bins when it comes to white_collar_est_crime_count?</p>
-<div id="cell-171" class="cell">
-<div class="sourceCode cell-code" id="cb100"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Chi-square test of crime bins of white collar est crime count </span></span>
-<span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data[<span class="st">'white_collar_crime_bins'</span>] <span class="op">=</span> pd.cut(white_collar_crime_data[<span class="st">'white_collar_est_crime_count'</span>], bins<span class="op">=</span>[<span class="op">-</span><span class="dv">1</span>, <span class="dv">100</span>, <span class="dv">500</span>, <span class="bu">float</span>(<span class="st">'inf'</span>)], labels<span class="op">=</span>[<span class="st">'Low'</span>, <span class="st">'Medium'</span>, <span class="st">'High'</span>])</span>
-<span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a>white_collar_crime_contingency_table <span class="op">=</span> pd.crosstab(white_collar_crime_data[<span class="st">'State'</span>], white_collar_crime_data[<span class="st">'white_collar_crime_bins'</span>])</span>
-<span id="cb100-4"><a href="#cb100-4" aria-hidden="true" tabindex="-1"></a>chi2, p_value, dof, expected <span class="op">=</span> chi2_contingency(white_collar_crime_contingency_table)</span>
-<span id="cb100-5"><a href="#cb100-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb100-6"><a href="#cb100-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&lt;</span> <span class="fl">0.05</span>:</span>
-<span id="cb100-7"><a href="#cb100-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is a significant difference in crime bins' white_collar_est_crime_count."</span>)</span>
-<span id="cb100-8"><a href="#cb100-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb100-9"><a href="#cb100-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is no significant difference in in crime bins' white_collar_est_crime_count"</span>)</span>
-<span id="cb100-10"><a href="#cb100-10" aria-hidden="true" tabindex="-1"></a></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-172" class="cell" data-execution_count="74">
+<div class="sourceCode cell-code" id="cb121"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb121-1"><a href="#cb121-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Chi-square test of crime bins of white collar est crime count </span></span>
+<span id="cb121-2"><a href="#cb121-2" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data[<span class="st">'white_collar_crime_bins'</span>] <span class="op">=</span> pd.cut(white_collar_crime_data[<span class="st">'white_collar_est_crime_count'</span>], bins<span class="op">=</span>[<span class="op">-</span><span class="dv">1</span>, <span class="dv">100</span>, <span class="dv">500</span>, <span class="bu">float</span>(<span class="st">'inf'</span>)], labels<span class="op">=</span>[<span class="st">'Low'</span>, <span class="st">'Medium'</span>, <span class="st">'High'</span>])</span>
+<span id="cb121-3"><a href="#cb121-3" aria-hidden="true" tabindex="-1"></a>white_collar_crime_contingency_table <span class="op">=</span> pd.crosstab(white_collar_crime_data[<span class="st">'State'</span>], white_collar_crime_data[<span class="st">'white_collar_crime_bins'</span>])</span>
+<span id="cb121-4"><a href="#cb121-4" aria-hidden="true" tabindex="-1"></a>chi2, p_value, dof, expected <span class="op">=</span> chi2_contingency(white_collar_crime_contingency_table)</span>
+<span id="cb121-5"><a href="#cb121-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-6"><a href="#cb121-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&lt;</span> <span class="fl">0.05</span>:</span>
+<span id="cb121-7"><a href="#cb121-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is a significant difference in crime bins' white_collar_est_crime_count."</span>)</span>
+<span id="cb121-8"><a href="#cb121-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb121-9"><a href="#cb121-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is no significant difference in in crime bins' white_collar_est_crime_count"</span>)</span>
+<span id="cb121-10"><a href="#cb121-10" aria-hidden="true" tabindex="-1"></a></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>There is no significant difference in in crime bins' white_collar_est_crime_count</code></pre>
+</div>
 </div>
 <p>Is there a significant difference in the white collar crime bins when it comes to white_collar_est_crime_count_per_capita?</p>
-<div id="cell-173" class="cell">
-<div class="sourceCode cell-code" id="cb101"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Chi-square test of crime bins of white collar est crime count per capita</span></span>
-<span id="cb101-2"><a href="#cb101-2" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data[<span class="st">'white_collar_crime_bins'</span>] <span class="op">=</span> pd.cut(white_collar_crime_data[<span class="st">'white_collar_crime_count_per_capita'</span>], bins<span class="op">=</span>[<span class="op">-</span><span class="dv">1</span>, <span class="dv">100</span>, <span class="dv">500</span>, <span class="bu">float</span>(<span class="st">'inf'</span>)], labels<span class="op">=</span>[<span class="st">'Low'</span>, <span class="st">'Medium'</span>, <span class="st">'High'</span>])</span>
-<span id="cb101-3"><a href="#cb101-3" aria-hidden="true" tabindex="-1"></a>white_collar_crime_per_capita_contingency_table <span class="op">=</span> pd.crosstab(white_collar_crime_data[<span class="st">'State'</span>], white_collar_crime_data[<span class="st">'white_collar_crime_bins'</span>])</span>
-<span id="cb101-4"><a href="#cb101-4" aria-hidden="true" tabindex="-1"></a>chi2, p_value, dof, expected <span class="op">=</span> chi2_contingency(white_collar_crime_per_capita_contingency_table)</span>
-<span id="cb101-5"><a href="#cb101-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb101-6"><a href="#cb101-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&lt;</span> <span class="fl">0.05</span>:</span>
-<span id="cb101-7"><a href="#cb101-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is a significant difference in crime bins' white_collar_est_crime_count."</span>)</span>
-<span id="cb101-8"><a href="#cb101-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb101-9"><a href="#cb101-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is no significant difference in in crime bins' white_collar_est_crime_count"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-174" class="cell" data-execution_count="75">
+<div class="sourceCode cell-code" id="cb123"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb123-1"><a href="#cb123-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Chi-square test of crime bins of white collar est crime count per capita</span></span>
+<span id="cb123-2"><a href="#cb123-2" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data[<span class="st">'white_collar_crime_bins'</span>] <span class="op">=</span> pd.cut(white_collar_crime_data[<span class="st">'white_collar_crime_count_per_capita'</span>], bins<span class="op">=</span>[<span class="op">-</span><span class="dv">1</span>, <span class="dv">100</span>, <span class="dv">500</span>, <span class="bu">float</span>(<span class="st">'inf'</span>)], labels<span class="op">=</span>[<span class="st">'Low'</span>, <span class="st">'Medium'</span>, <span class="st">'High'</span>])</span>
+<span id="cb123-3"><a href="#cb123-3" aria-hidden="true" tabindex="-1"></a>white_collar_crime_per_capita_contingency_table <span class="op">=</span> pd.crosstab(white_collar_crime_data[<span class="st">'State'</span>], white_collar_crime_data[<span class="st">'white_collar_crime_bins'</span>])</span>
+<span id="cb123-4"><a href="#cb123-4" aria-hidden="true" tabindex="-1"></a>chi2, p_value, dof, expected <span class="op">=</span> chi2_contingency(white_collar_crime_per_capita_contingency_table)</span>
+<span id="cb123-5"><a href="#cb123-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb123-6"><a href="#cb123-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&lt;</span> <span class="fl">0.05</span>:</span>
+<span id="cb123-7"><a href="#cb123-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is a significant difference in crime bins' white_collar_est_crime_count."</span>)</span>
+<span id="cb123-8"><a href="#cb123-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb123-9"><a href="#cb123-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is no significant difference in in crime bins' white_collar_est_crime_count"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>There is no significant difference in in crime bins' white_collar_est_crime_count</code></pre>
+</div>
+</div>
+<div id="cell-175" class="cell" data-execution_count="80">
+<div class="sourceCode cell-code" id="cb125"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb125-1"><a href="#cb125-1" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data.columns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="80">
+<pre><code>Index(['Unnamed: 0', 'GEOID', 'population', 'white_collar_est_crime_count',
+       'area_km', 'COUNTY', 'State', 'white_collar_crime_count_per_capita',
+       'white_collar_crime_bins'],
+      dtype='object')</code></pre>
+</div>
+</div>
+<p>Is there a difference between crime bins based on counties of Maryland?</p>
+<div id="cell-177" class="cell" data-execution_count="87">
+<div class="sourceCode cell-code" id="cb127"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb127-1"><a href="#cb127-1" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data[<span class="st">'white_collar_crime_bins'</span>] <span class="op">=</span> pd.cut(white_collar_crime_data[<span class="st">'white_collar_est_crime_count'</span>],bins<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">175</span>],labels<span class="op">=</span>[<span class="st">'Low'</span>, <span class="st">'Medium'</span>, <span class="st">'High'</span>])</span>
+<span id="cb127-2"><a href="#cb127-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb127-3"><a href="#cb127-3" aria-hidden="true" tabindex="-1"></a>white_collar_crime_contingency_table <span class="op">=</span> pd.crosstab(white_collar_crime_data[<span class="st">'COUNTY'</span>],white_collar_crime_data[<span class="st">'white_collar_crime_bins'</span>])</span>
+<span id="cb127-4"><a href="#cb127-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb127-5"><a href="#cb127-5" aria-hidden="true" tabindex="-1"></a>chi2, p_value, dof, expected <span class="op">=</span> chi2_contingency(white_collar_crime_contingency_table)</span>
+<span id="cb127-6"><a href="#cb127-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb127-7"><a href="#cb127-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&lt;</span> <span class="fl">0.05</span>:</span>
+<span id="cb127-8"><a href="#cb127-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is a significant difference n crime bins based on the counties of Maryland"</span>)</span>
+<span id="cb127-9"><a href="#cb127-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>( <span class="st">'chi2'</span>, chi2, <span class="st">'p_value'</span>, p_value, <span class="st">'dof'</span>, dof, <span class="st">'expected'</span>, expected)</span>
+<span id="cb127-10"><a href="#cb127-10" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb127-11"><a href="#cb127-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is no significant difference in crime bins based on the counties of Maryland"</span>)</span>
+<span id="cb127-12"><a href="#cb127-12" aria-hidden="true" tabindex="-1"></a></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>There is no significant difference in crime bins based on the counties of Maryland
+chi2 12.0 p_value 0.36364322051682707 dof 11 expected [[0.75 0.25]
+ [0.75 0.25]
+ [0.75 0.25]
+ [0.75 0.25]
+ [0.75 0.25]
+ [0.75 0.25]
+ [0.75 0.25]
+ [0.75 0.25]
+ [0.75 0.25]
+ [0.75 0.25]
+ [0.75 0.25]
+ [0.75 0.25]]</code></pre>
+</div>
+</div>
+<p>Is there a difference between crime bins based on counties of Maryland?</p>
+<div id="cell-179" class="cell" data-execution_count="89">
+<div class="sourceCode cell-code" id="cb129"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb129-1"><a href="#cb129-1" aria-hidden="true" tabindex="-1"></a>white_collar_crime_data[<span class="st">'white_collar_crime_bins'</span>] <span class="op">=</span> pd.cut(white_collar_crime_data[<span class="st">'white_collar_crime_count_per_capita'</span>],bins<span class="op">=</span>[<span class="dv">0</span>, <span class="fl">0.0002</span>, <span class="fl">0.0004</span>, <span class="fl">0.000546</span>],labels<span class="op">=</span>[<span class="st">'Low'</span>, <span class="st">'Medium'</span>, <span class="st">'High'</span>])</span>
+<span id="cb129-2"><a href="#cb129-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb129-3"><a href="#cb129-3" aria-hidden="true" tabindex="-1"></a>white_collar_crime_contingency_table <span class="op">=</span> pd.crosstab(white_collar_crime_data[<span class="st">'COUNTY'</span>],white_collar_crime_data[<span class="st">'white_collar_crime_bins'</span>])</span>
+<span id="cb129-4"><a href="#cb129-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb129-5"><a href="#cb129-5" aria-hidden="true" tabindex="-1"></a>chi2, p_value, dof, expected <span class="op">=</span> chi2_contingency(white_collar_crime_contingency_table)</span>
+<span id="cb129-6"><a href="#cb129-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb129-7"><a href="#cb129-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&lt;</span> <span class="fl">0.05</span>:</span>
+<span id="cb129-8"><a href="#cb129-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is a significant difference in crime per capita bins based on the counties of Maryland"</span>)</span>
+<span id="cb129-9"><a href="#cb129-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>( <span class="st">'chi2'</span>, chi2, <span class="st">'p_value'</span>, p_value, <span class="st">'dof'</span>, dof, <span class="st">'expected'</span>, expected)</span>
+<span id="cb129-10"><a href="#cb129-10" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb129-11"><a href="#cb129-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is no significant difference in crime per capita bins based on the counties of Maryland"</span>)</span>
+<span id="cb129-12"><a href="#cb129-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>( <span class="st">'chi2'</span>, chi2, <span class="st">'p_value'</span>, p_value, <span class="st">'dof'</span>, dof, <span class="st">'expected'</span>, expected)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>There is no significant difference in crime bins based on the counties of Maryland
+chi2 26.0 p_value 0.35316493285127026 dof 24 expected [[0.76923077 0.15384615 0.07692308]
+ [0.76923077 0.15384615 0.07692308]
+ [0.76923077 0.15384615 0.07692308]
+ [0.76923077 0.15384615 0.07692308]
+ [0.76923077 0.15384615 0.07692308]
+ [0.76923077 0.15384615 0.07692308]
+ [0.76923077 0.15384615 0.07692308]
+ [0.76923077 0.15384615 0.07692308]
+ [0.76923077 0.15384615 0.07692308]
+ [0.76923077 0.15384615 0.07692308]
+ [0.76923077 0.15384615 0.07692308]
+ [0.76923077 0.15384615 0.07692308]
+ [0.76923077 0.15384615 0.07692308]]</code></pre>
+</div>
 </div>
 </section>
 </section>
 <section id="uniform-crime-report-and-white-collar-crime-dataset-merged" class="level2">
 <h2 class="anchored" data-anchor-id="uniform-crime-report-and-white-collar-crime-dataset-merged">Uniform Crime Report and White Collar Crime Dataset Merged</h2>
 <p>The relationship between uniform crime crime_count_per_capita and the white_collar crime count per capita was investigated.</p>
-<div id="cell-176" class="cell">
-<div class="sourceCode cell-code" id="cb102"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data <span class="op">=</span> pd.read_csv(<span class="st">'../../data/processed-data/merged_maryland_crime_data.csv'</span>)</span>
-<span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="cell-182" class="cell" data-execution_count="76">
+<div class="sourceCode cell-code" id="cb131"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb131-1"><a href="#cb131-1" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data <span class="op">=</span> pd.read_csv(<span class="st">'../../data/processed-data/merged_maryland_crime_data.csv'</span>)</span>
+<span id="cb131-2"><a href="#cb131-2" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="76">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Unnamed: 0</th>
+<th data-quarto-table-cell-role="th">COUNTY</th>
+<th data-quarto-table-cell-role="th">gender_offense_value</th>
+<th data-quarto-table-cell-role="th">POP</th>
+<th data-quarto-table-cell-role="th">uniform_count_offense_per_capita</th>
+<th data-quarto-table-cell-role="th">GEOID</th>
+<th data-quarto-table-cell-role="th">population</th>
+<th data-quarto-table-cell-role="th">white_collar_est_crime_count</th>
+<th data-quarto-table-cell-role="th">area_km</th>
+<th data-quarto-table-cell-role="th">State</th>
+<th data-quarto-table-cell-role="th">white_collar_crime_count_per_capita</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>0</td>
+<td>Wicomico</td>
+<td>8390</td>
+<td>0</td>
+<td>0.0</td>
+<td>24045.0</td>
+<td>104664.0</td>
+<td>32.0</td>
+<td>6.556199e+05</td>
+<td>Maryland</td>
+<td>0.000306</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>1</td>
+<td>Queen Anne's</td>
+<td>14348</td>
+<td>0</td>
+<td>0.0</td>
+<td>24035.0</td>
+<td>51711.0</td>
+<td>1.0</td>
+<td>1.253512e+06</td>
+<td>Maryland</td>
+<td>0.000019</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>2</td>
+<td>Baltimore</td>
+<td>17583</td>
+<td>0</td>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>3</td>
+<td>Calvert</td>
+<td>11971</td>
+<td>0</td>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>4</td>
+<td>Somerset</td>
+<td>9400</td>
+<td>0</td>
+<td>0.0</td>
+<td>24039.0</td>
+<td>24546.0</td>
+<td>0.0</td>
+<td>9.951567e+05</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">5</td>
+<td>5</td>
+<td>Cecil</td>
+<td>21173</td>
+<td>0</td>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">6</td>
+<td>6</td>
+<td>Charles</td>
+<td>12203</td>
+<td>0</td>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">7</td>
+<td>7</td>
+<td>Dorchester</td>
+<td>7410</td>
+<td>0</td>
+<td>0.0</td>
+<td>24019.0</td>
+<td>32726.0</td>
+<td>0.0</td>
+<td>9.746902e+05</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">8</td>
+<td>8</td>
+<td>Frederick</td>
+<td>11992</td>
+<td>0</td>
+<td>0.0</td>
+<td>24021.0</td>
+<td>287079.0</td>
+<td>30.0</td>
+<td>1.040566e+06</td>
+<td>Maryland</td>
+<td>0.000105</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">9</td>
+<td>9</td>
+<td>Harford</td>
+<td>8352</td>
+<td>0</td>
+<td>0.0</td>
+<td>24025.0</td>
+<td>263867.0</td>
+<td>2.0</td>
+<td>1.512650e+06</td>
+<td>Maryland</td>
+<td>0.000008</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10</td>
+<td>10</td>
+<td>Howard</td>
+<td>7280</td>
+<td>0</td>
+<td>0.0</td>
+<td>24027.0</td>
+<td>335411.0</td>
+<td>21.0</td>
+<td>1.162996e+06</td>
+<td>Maryland</td>
+<td>0.000063</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">11</td>
+<td>11</td>
+<td>Kent</td>
+<td>3380</td>
+<td>0</td>
+<td>0.0</td>
+<td>24029.0</td>
+<td>19320.0</td>
+<td>0.0</td>
+<td>1.607444e+06</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">12</td>
+<td>12</td>
+<td>Caroline</td>
+<td>11050</td>
+<td>22036520</td>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">13</td>
+<td>13</td>
+<td>Talbot</td>
+<td>19620</td>
+<td>400437840</td>
+<td>0.0</td>
+<td>24041.0</td>
+<td>37932.0</td>
+<td>0.0</td>
+<td>8.437687e+05</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">14</td>
+<td>14</td>
+<td>Anne Arundel</td>
+<td>31625</td>
+<td>688129068</td>
+<td>0.0</td>
+<td>24003.0</td>
+<td>593286.0</td>
+<td>173.0</td>
+<td>1.311831e+06</td>
+<td>Maryland</td>
+<td>0.000292</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">15</td>
+<td>15</td>
+<td>Garrett</td>
+<td>10420</td>
+<td>283908900</td>
+<td>0.0</td>
+<td>24023.0</td>
+<td>28579.0</td>
+<td>0.0</td>
+<td>6.151264e+05</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">16</td>
+<td>16</td>
+<td>St. Mary's</td>
+<td>31450</td>
+<td>1237209600</td>
+<td>0.0</td>
+<td>24037.0</td>
+<td>114877.0</td>
+<td>0.0</td>
+<td>1.702131e+06</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">17</td>
+<td>17</td>
+<td>Washington</td>
+<td>33276</td>
+<td>1865478120</td>
+<td>0.0</td>
+<td>24043.0</td>
+<td>155590.0</td>
+<td>2.0</td>
+<td>1.106997e+06</td>
+<td>Maryland</td>
+<td>0.000013</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">18</td>
+<td>18</td>
+<td>Allegany</td>
+<td>84438</td>
+<td>7405321440</td>
+<td>0.0</td>
+<td>24001.0</td>
+<td>67267.0</td>
+<td>0.0</td>
+<td>1.167727e+06</td>
+<td>Maryland</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">19</td>
+<td>19</td>
+<td>Baltimore City</td>
+<td>145758</td>
+<td>13659147920</td>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">20</td>
+<td>20</td>
+<td>Prince George's</td>
+<td>61556</td>
+<td>12018380000</td>
+<td>0.0</td>
+<td>24033.0</td>
+<td>946971.0</td>
+<td>114.0</td>
+<td>7.803926e+05</td>
+<td>Maryland</td>
+<td>0.000120</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">21</td>
+<td>21</td>
+<td>Carroll</td>
+<td>5700</td>
+<td>1147252920</td>
+<td>0.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">22</td>
+<td>22</td>
+<td>Montgomery</td>
+<td>61061</td>
+<td>16325002496</td>
+<td>0.0</td>
+<td>24031.0</td>
+<td>1052521.0</td>
+<td>118.0</td>
+<td>1.022359e+06</td>
+<td>Maryland</td>
+<td>0.000112</td>
+</tr>
+</tbody>
+</table>
+
 </div>
-<div id="cell-177" class="cell">
-<div class="sourceCode cell-code" id="cb103"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data.columns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="cell-178" class="cell">
-<div class="sourceCode cell-code" id="cb104"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> ttest_ind</span>
-<span id="cb104-2"><a href="#cb104-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb104-3"><a href="#cb104-3" aria-hidden="true" tabindex="-1"></a>uniform_crime_count_per_capita <span class="op">=</span> merged_maryland_crime_data[<span class="st">'uniform_count_offense_per_capita'</span>]</span>
-<span id="cb104-4"><a href="#cb104-4" aria-hidden="true" tabindex="-1"></a>white_collar_count_per_capta <span class="op">=</span> merged_maryland_crime_data[<span class="st">'white_collar_crime_count_per_capita'</span>]</span>
-<span id="cb104-5"><a href="#cb104-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb104-6"><a href="#cb104-6" aria-hidden="true" tabindex="-1"></a>t_statistics, p_value <span class="op">=</span> ttest_ind(uniform_crime_count_per_capita, white_collar_count_per_capta, nan_policy<span class="op">=</span><span class="st">'omit'</span>)</span>
-<span id="cb104-7"><a href="#cb104-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb104-8"><a href="#cb104-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&lt;</span> <span class="fl">0.05</span>:</span>
-<span id="cb104-9"><a href="#cb104-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is a significant between count offense per capita for uniform report and white collar crime"</span>)</span>
-<span id="cb104-10"><a href="#cb104-10" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb104-11"><a href="#cb104-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is no significant between count offense per capita for uniform report and white collar crime"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-183" class="cell" data-execution_count="77">
+<div class="sourceCode cell-code" id="cb132"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb132-1"><a href="#cb132-1" aria-hidden="true" tabindex="-1"></a>merged_maryland_crime_data.columns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="77">
+<pre><code>Index(['Unnamed: 0', 'COUNTY', 'gender_offense_value', 'POP',
+       'uniform_count_offense_per_capita', 'GEOID', 'population',
+       'white_collar_est_crime_count', 'area_km', 'State',
+       'white_collar_crime_count_per_capita'],
+      dtype='object')</code></pre>
+</div>
+</div>
+<div id="cell-184" class="cell" data-execution_count="78">
+<div class="sourceCode cell-code" id="cb134"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb134-1"><a href="#cb134-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> ttest_ind</span>
+<span id="cb134-2"><a href="#cb134-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb134-3"><a href="#cb134-3" aria-hidden="true" tabindex="-1"></a>uniform_crime_count_per_capita <span class="op">=</span> merged_maryland_crime_data[<span class="st">'uniform_count_offense_per_capita'</span>]</span>
+<span id="cb134-4"><a href="#cb134-4" aria-hidden="true" tabindex="-1"></a>white_collar_count_per_capta <span class="op">=</span> merged_maryland_crime_data[<span class="st">'white_collar_crime_count_per_capita'</span>]</span>
+<span id="cb134-5"><a href="#cb134-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb134-6"><a href="#cb134-6" aria-hidden="true" tabindex="-1"></a>t_statistics, p_value <span class="op">=</span> ttest_ind(uniform_crime_count_per_capita, white_collar_count_per_capta, nan_policy<span class="op">=</span><span class="st">'omit'</span>)</span>
+<span id="cb134-7"><a href="#cb134-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb134-8"><a href="#cb134-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&lt;</span> <span class="fl">0.05</span>:</span>
+<span id="cb134-9"><a href="#cb134-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is a significant between count offense per capita for uniform report and white collar crime"</span>)</span>
+<span id="cb134-10"><a href="#cb134-10" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb134-11"><a href="#cb134-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"There is no significant between count offense per capita for uniform report and white collar crime"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>There is a significant between count offense per capita for uniform report and white collar crime</code></pre>
+</div>
 </div>
 
 
