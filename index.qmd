@@ -1,8 +1,7 @@
 ---
 title: "A Tale of Two Crimes"
 subtitle: "Insights into Blue Collar and White Collar Offenses"
-bibliography: 
-  - ./assets/references.bib
+bibliography: assets/references.bib
 csl: ./assets/nature.csl
 format:
   html:
