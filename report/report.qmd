@@ -20,7 +20,7 @@ output:
 
 # Introduction
 
-Imagine a world where everyone receives equal treatment, a world where the criminal justice system is impartial to all offenders, regardless of race, gender, or even the nature of their crimes. Unfortunately, our society has not yet achieved such ideal treatment of defendants. Unequal treatment persists in the court system so exploring these disparities is crucial because they affect countless lives. Implicit biases among jurors, police, and society as a whole significantly impact offenders in a positive and negative way. This study, titled *"The Tale of Two Crimes: Insights into Blue-Collar and White-Collar Offenses,"* seeks to explore whether race, gender, or the type of crime typology affects the treatment of offenders in cases involving white-collar and blue-collar crimes.
+Imagine a world where everyone receives equal treatment, a world where the criminal justice system is impartial to all offenders, regardless of race, gender, or even the nature of their crimes. Unfortunately, our society has not yet achieved such ideal treatment of defendants. Unequal treatment persists in the court system so exploring these disparities is crucial because they affect countless lives. Implicit biases among jurors, police, and society as a whole significantly impact offenders in a positive and negative way. This study, titled *"The Tale of Two Crimes: Insights into Blue-Collar and White-Collar Offenses,"* seeks to explore whether we can classify counties within Maryland as low, medium, or hish risk areas for both blue-collar or white-collar offenses.
 
 # Race in the Criminal Justice System
 
@@ -173,6 +173,13 @@ These results indicated that there is no significant difference in crime count p
 
 
 **Supervised Learning**
+- Data Source
+
+The data that we are using for our supervised learning methods are merged datasets from the Uniform Crime Report database and white collar crime data acquired from http://whitecollar.thenewinquiry.com. After merging the two datasets we are left with the population counts and area (measured in kilometers) of the individual counties within Maryland. 
+
+- 
+
+
 
 **Unsupervised Learning**
 
