@@ -24,4 +24,5 @@ LLM tools were used in the following way for the tasks below
 ## Code: 
 
 * Code commenting and explanatory documentation 
-* Debug code 
+* Troubleshoot errors suggestions 
+
