@@ -18,7 +18,7 @@ We combine **exploratory analysis**, **classical inference (ANOVA, t-tests, chi-
 
 ---
 
-## Key Findings (plain English)
+## Key Findings
 
 * **Race & gender (blue-collar):** Arrest counts and offense values differ by race and by gender, with **males substantially higher** than females. Reported tests (e.g., one-way ANOVA and t-tests) show **p < .001** in multiple slices, indicating statistically detectable differences in the UCR data.
 * **Age & county effects (blue-collar):** Offense values vary **significantly across age groups and across counties** (ANOVA p < .001).
@@ -52,7 +52,7 @@ We combine **exploratory analysis**, **classical inference (ANOVA, t-tests, chi-
 
 ---
 
-## Methods (what we actually did)
+## Methods 
 
 **Classical inference**
 
@@ -89,7 +89,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### Project structure (suggested)
+### Project structure 
 
 ```
 .
@@ -142,7 +142,7 @@ Assess whether Maryland counties can be labeled **low/mid/high risk** for blue- 
 
 ---
 
-## Limitations & Ethics (read before using the results)
+## Limitations & Ethics 
 
 * **Under-reporting and detection bias** for white-collar crime → weak signals, noisy labels.
 * County-level analysis risks **ecological fallacy**; do not infer individual culpability.
@@ -154,7 +154,7 @@ Assess whether Maryland counties can be labeled **low/mid/high risk** for blue- 
 
 ## Report & Materials
 
-* Full narrative write-up (PDF) and figures: add under `reports/` when finalized.
+* Full narrative write-up (PDF) and figures: add under `reports/` .
 * Selected visualizations are generated in the notebooks.
 
 ---
